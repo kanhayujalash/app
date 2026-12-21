@@ -70,6 +70,15 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .btn-outline {
       background: transparent;
       color: #fff;
@@ -103,6 +112,17 @@
       color: #78350f;
       font-size: 13px;
     }
+    .uid-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--emerald);
+      font-size: 13px;
+      display: none;
+      word-break: break-all;
+    }
     input, select {
       width: 100%;
       padding: 10px 12px;
@@ -119,7 +139,8 @@
       <div class="sub">Kanha Yujalash Pvt. Ltd. • LSP / DSA Operations v2</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
-      <span id="sessionBadge" class="sub">Offline Mode</span>
+      <span id="sessionBadge" class="sub">Not Signed In</span>
+      <button class="btn-outline" id="signOutBtn" type="button" style="display:none;">Sign Out</button>
       <button class="btn-outline" id="resetViewBtn" type="button">Refresh</button>
     </div>
   </header>
@@ -131,9 +152,10 @@
         Requires active <code>users_team/{uid}</code> record in Firebase <code>kanhakredit</code> (Super Admin / Department Head).
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <button class="btn-gold" id="demoEnterBtn" type="button">Preview Command Queues</button>
-        <span style="font-size:12.5px;color:var(--muted);">Firebase Auth + Firestore SDK wiring next step.</span>
+        <button class="btn-gold" id="googleSignInBtn" type="button">Sign in with Google</button>
+        <button class="btn-emerald" id="demoEnterBtn" type="button">Preview Command Queues</button>
       </div>
+      <div class="uid-box" id="uidBox"></div>
     </section>
 
     <div class="tabs" id="tabs">
@@ -242,6 +264,63 @@
 
     document.getElementById('eodDate').valueAsDate = new Date();
     hydrateLocal();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Yahan apni Firebase Project Settings -> Your apps se 3 values replace karna
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "kanhakredit.firebaseapp.com",
+      projectId: "kanhakredit",
+      storageBucket: "kanhakredit.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    const signInBtn = document.getElementById('googleSignInBtn');
+    const signOutBtn = document.getElementById('signOutBtn');
+    const badge = document.getElementById('sessionBadge');
+    const uidBox = document.getElementById('uidBox');
+
+    signInBtn.addEventListener('click', async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        uidBox.style.display = 'block';
+        uidBox.textContent = 'Sign-in error: ' + err.message;
+      }
+    });
+
+    signOutBtn.addEventListener('click', () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        badge.textContent = user.email;
+        signOutBtn.style.display = 'inline-block';
+        signInBtn.style.display = 'none';
+        uidBox.style.display = 'block';
+        uidBox.innerHTML = `<strong>Signed in!</strong> Copy this UID for Firestore <code>users_team</code>:<br><code>${user.uid}</code>`;
+        console.log('ADMIN UID:', user.uid);
+      } else {
+        badge.textContent = 'Not Signed In';
+        signOutBtn.style.display = 'none';
+        signInBtn.style.display = 'inline-block';
+        uidBox.style.display = 'none';
+      }
+    });
   </script>
 </body>
 </html>
