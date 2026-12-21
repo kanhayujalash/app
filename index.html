@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanha Kredit | Instant Loan &amp; Partner Platform</title>
+  <meta name="description" content="Kanha Kredit by Kanha Yujalash Pvt. Ltd. — Personal & Business Loan eligibility, digital consent, and partner matching." />
+  <meta name="theme-color" content="#064e3b" />
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    :root {
+      --navy: #0f172a;
+      --emerald: #064e3b;
+      --emerald-2: #047857;
+      --gold: #eab308;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+    }
+    header {
+      background: linear-gradient(90deg, var(--navy), var(--emerald));
+      color: #fff;
+      padding: 14px 18px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { font-weight: 800; font-size: 17px; }
+    .sub { font-size: 11.5px; color: #d1fae5; }
+    .btn-sm {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wrap { max-width: 760px; margin: 20px auto; padding: 0 14px; }
+    .hero {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-2));
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hero h1 { margin: 10px 0 6px; font-size: 24px; }
+    .hero p { margin: 0; color: #d1fae5; font-size: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 17px; color: var(--emerald); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .consent input { width: auto; margin-top: 3px; }
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--emerald);
+      font-size: 13px;
+      display: none;
+    }
+    .partners { display: grid; gap: 10px; margin-top: 10px; }
+    .partner {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .partner a {
+      background: var(--emerald);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px;
+      z-index: 20;
+    }
+    .bottom-nav button {
+      background: none;
+      border: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--emerald); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 18px 14px 28px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">Kanha Kredit</div>
+      <div class="sub">Kanha Yujalash Pvt. Ltd. • UDYAM-CG-15-0041488</div>
+    </div>
+    <button class="btn-sm" id="langBtn" type="button">हिंदी / EN</button>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">LSP &amp; DSA v2</span>
+      <h1 id="heroTitle">Fast, Transparent Loan Matching</h1>
+      <p id="heroSub">Check Personal &amp; Business Loan options with digital consent and direct partner routing.</p>
+    </section>
+
+    <section class="card" id="applyCard">
+      <h2 id="formTitle">Loan Eligibility Form</h2>
+      <form id="loanForm">
+        <div class="grid">
+          <div>
+            <label for="fullName">Full Name</label>
+            <input id="fullName" name="fullName" type="text" required placeholder="Enter full name" />
+          </div>
+          <div>
+            <label for="phone">Mobile Number</label>
+            <input id="phone" name="phone" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile" />
+          </div>
+          <div>
+            <label for="loanType">Loan Type</label>
+            <select id="loanType" name="loanType">
+              <option value="PL">Personal Loan (PL)</option>
+              <option value="BL">Business Loan (BL)</option>
+            </select>
+          </div>
+          <div>
+            <label for="amount">Required Amount (₹)</label>
+            <input id="amount" name="amount" type="number" min="25000" step="5000" required placeholder="e.g. 200000" />
+          </div>
+          <div>
+            <label for="city">City / District</label>
+            <input id="city" name="city" type="text" required placeholder="e.g. Rajnandgaon / Dongargarh" />
+          </div>
+          <div>
+            <label for="income">Monthly Income / Turnover (₹)</label>
+            <input id="income" name="income" type="number" min="10000" step="1000" required placeholder="e.g. 35000" />
+          </div>
+        </div>
+
+        <label class="consent">
+          <input id="consentCheck" type="checkbox" required />
+          <span>
+            I authorize Kanha Yujalash Pvt. Ltd. (kanhayujalash.in) and its lending partners to process my inquiry,
+            verify eligibility, and contact me regarding my loan request.
+          </span>
+        </label>
+
+        <button class="btn-primary" type="submit">Check Eligible Partners</button>
+      </form>
+
+      <div class="status" id="statusBox"></div>
+    </section>
+
+    <section class="card" id="partnersCard" style="display:none;">
+      <h2>Matched Lending Partners</h2>
+      <div class="partners" id="partnerList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" data-nav="apply" type="button">Apply</button>
+    <button data-nav="partners" type="button">Partners</button>
+    <a href="https://kanhayujalash.in" style="text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;">Company</a>
+  </nav>
+
+  <footer>
+    Kanha Yujalash Pvt. Ltd. • Shop No. 01, Ward No. 16, Dongargarh, Rajnandgaon, CG • 8109010056
+  </footer>
+
+  <script>
+    const DRAFT_KEY = 'kanhakredit_v2_draft';
+    const PARTNER_REF = 'MMP-1873ae8c';
+    const form = document.getElementById('loanForm');
+    const statusBox = document.getElementById('statusBox');
+    const partnersCard = document.getElementById('partnersCard');
+    const partnerList = document.getElementById('partnerList');
+    const langBtn = document.getElementById('langBtn');
+
+    let isHindi = false;
+    langBtn.addEventListener('click', () => {
+      isHindi = !isHindi;
+      document.getElementById('heroTitle').textContent = isHindi
+        ? 'तेज़ और पारदर्शी लोन विकल्प'
+        : 'Fast, Transparent Loan Matching';
+      document.getElementById('heroSub').textContent = isHindi
+        ? 'पर्सनल और बिज़नेस लोन के लिए डिजिटल सहमति के साथ सही पार्टनर चुनें।'
+        : 'Check Personal & Business Loan options with digital consent and direct partner routing.';
+      document.getElementById('formTitle').textContent = isHindi
+        ? 'लोन पात्रता फ़ॉर्म'
+        : 'Loan Eligibility Form';
+    });
+
+    // Restore draft
+    try {
+      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+      Object.entries(saved).forEach(([k, v]) => {
+        if (form.elements[k]) form.elements[k].value = v;
+      });
+    } catch (_) {}
+
+    // Save draft on input
+    form.addEventListener('input', () => {
+      const data = {};
+      Array.from(form.elements).forEach((el) => {
+        if (el.name && el.type !== 'checkbox') data[el.name] = el.value;
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    });
+
+    function renderPartners(loanType) {
+      const catalog = loanType === 'BL'
+        ? [
+            { name: 'Business Growth Line', tag: 'BL • Unsecured', url: `https://kanhakredit.com/?product=BL&ref=${PARTNER_REF}` },
+            { name: 'MSME Working Capital', tag: 'BL • Fast Track', url: `https://kanhakredit.com/?product=BL_MSME&ref=${PARTNER_REF}` }
+          ]
+        : [
+            { name: 'Salaried Personal Loan', tag: 'PL • Instant', url: `https://kanhakredit.com/?product=PL&ref=${PARTNER_REF}` },
+            { name: 'Flexi Credit Option', tag: 'PL • Low EMI', url: `https://kanhakredit.com/?product=PL_FLEXI&ref=${PARTNER_REF}` }
+          ];
+
+      partnerList.innerHTML = catalog.map((p) => `
+        <div class="partner">
+          <div>
+            <div style="font-weight:800;">${p.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${p.tag}</div>
+          </div>
+          <a href="${p.url}" rel="noopener noreferrer">Continue</a>
+        </div>
+      `).join('');
+      partnersCard.style.display = 'block';
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const loanType = form.loanType.value;
+      const payload = {
+        fullName: form.fullName.value.trim(),
+        phone: form.phone.value.trim(),
+        loanType,
+        amount: Number(form.amount.value),
+        city: form.city.value.trim(),
+        income: Number(form.income.value),
+        consentAt: new Date().toISOString()
+      };
+      localStorage.setItem('kanhakredit_v2_last_lead', JSON.stringify(payload));
+      statusBox.style.display = 'block';
+      statusBox.textContent = `Draft & consent recorded locally for ${payload.fullName} (${payload.loanType} • ₹${payload.amount.toLocaleString('en-IN')}). Connect Firebase SDK next to sync leads & consent_logs.`;
+      renderPartners(loanType);
+      partnersCard.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('.bottom-nav button[data-nav]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.nav === 'partners') {
+          renderPartners(form.loanType?.value || 'PL');
+          partnersCard.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          document.getElementById('applyCard').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
