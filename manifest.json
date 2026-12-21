@@ -1,0 +1,10 @@
+{
+  "name": "Kanha Kredit",
+  "short_name": "Kanha Kredit",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#064e3b",
+  "description": "Digital lending & financial distribution PWA by Kanha Yujalash Pvt. Ltd."
+}
