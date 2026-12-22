@@ -275,18 +275,25 @@
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDOuqEgXCUQzINZuVLz-ymI-Qv524dLCEQ",
+      apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
       authDomain: "kanhakredit.firebaseapp.com",
       projectId: "kanhakredit",
       storageBucket: "kanhakredit.firebasestorage.app",
       messagingSenderId: "1072843934824",
-      appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd"
+      appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
+      measurementId: "G-H0GH68M4WN"
     };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
     const signInBtn = document.getElementById('googleSignInBtn');
@@ -305,13 +312,25 @@
 
     signOutBtn.addEventListener('click', () => signOut(auth));
 
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, async (user) => {
       if (user) {
         badge.textContent = user.email;
         signOutBtn.style.display = 'inline-block';
         signInBtn.style.display = 'none';
         uidBox.style.display = 'block';
-        uidBox.innerHTML = `<strong>Signed in!</strong> Copy this UID for Firestore <code>users_team</code>:<br><code>${user.uid}</code>`;
+
+        let roleInfo = 'Pending Firestore users_team seed';
+        try {
+          const snap = await getDoc(doc(db, 'users_team', user.uid));
+          if (snap.exists()) {
+            const d = snap.data();
+            roleInfo = `Role: ${d.role || 'member'} • Status: ${d.status || 'unknown'}`;
+          }
+        } catch (err) {
+          roleInfo = `Firestore check: ${err.code || err.message}`;
+        }
+
+        uidBox.innerHTML = `<strong>Signed in!</strong> Copy this UID for Firestore <code>users_team</code>:<br><code>${user.uid}</code><br><span style="font-size:12px;">${roleInfo}</span>`;
         console.log('ADMIN UID:', user.uid);
       } else {
         badge.textContent = 'Not Signed In';
