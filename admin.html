@@ -3,341 +3,208 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit v2 | Admin Command Center</title>
-  <meta name="theme-color" content="#0f172a" />
+  <title>Admin Panel | Kanha Kredit — Kanha Yujalash Pvt. Ltd.</title>
+  <meta name="theme-color" content="#07132a" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
-    :root {
-      --navy: #0f172a;
-      --emerald: #064e3b;
-      --emerald-2: #047857;
-      --gold: #eab308;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    header {
-      background: linear-gradient(90deg, var(--navy), var(--emerald));
-      color: #fff;
-      padding: 14px 20px;
-      border-bottom: 3px solid var(--gold);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand { font-weight: 800; font-size: 18px; }
-    .sub { font-size: 12px; color: #d1fae5; }
-    .wrap { max-width: 1120px; margin: 20px auto; padding: 0 16px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .tab {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--emerald);
-      color: #fff;
-      border-color: var(--emerald);
-    }
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-      border: 0;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-emerald {
-      background: var(--emerald);
-      color: #fff;
-      border: 0;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
-      padding: 8px 12px;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-    .kpi {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #f8fafc;
-    }
-    .kpi .label { font-size: 12px; color: var(--muted); font-weight: 700; }
-    .kpi .val { font-size: 22px; font-weight: 800; color: var(--emerald); margin-top: 4px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
-    .notice {
-      padding: 12px;
-      border-radius: 10px;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #78350f;
-      font-size: 13px;
-    }
-    .uid-box {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: var(--emerald);
-      font-size: 13px;
-      display: none;
-      word-break: break-all;
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 13.5px;
-    }
+    :root{--navy:#07132a;--royal:#143a7b;--gold:#f5b700;--gold-bright:#ffd147;--bg:#eef3fa;--line:#dbe4f0;--muted:#475569;--ok:#0f766e}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--navy)}
+    header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{width:40px;height:40px;background:#fff;border-radius:10px;padding:4px;object-fit:contain}
+    .wrap{max-width:1160px;margin:20px auto;padding:0 16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(7,19,42,.06)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);border:0;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer}
+    .btn-soft{background:#eff6ff;color:var(--royal);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .kpi{background:#f8fafc;border:1px solid var(--line);border-top:4px solid var(--royal);border-radius:12px;padding:14px}
+    .kpi strong{display:block;font-size:24px}
+    input,select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    th{background:#f8fafc;font-size:12px;text-transform:uppercase}
+    .auth-box{max-width:420px;margin:48px auto;text-align:center}
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <div class="brand">Kanha Kredit Command Center</div>
-      <div class="sub">Kanha Yujalash Pvt. Ltd. • LSP / DSA Operations v2</div>
+    <div class="brand">
+      <img src="logo.png" alt="Logo" />
+      <div>
+        <div style="font-weight:900;">Kanha Kredit Admin</div>
+        <div style="font-size:11.5px;color:var(--gold-bright);">UDYAM-CG-15-0041488 &bull; Restricted Desk</div>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <span id="sessionBadge" class="sub">Not Signed In</span>
-      <button class="btn-outline" id="signOutBtn" type="button" style="display:none;">Sign Out</button>
-      <button class="btn-outline" id="resetViewBtn" type="button">Refresh</button>
+    <div id="hdrMeta" style="display:none;gap:8px;align-items:center;">
+      <span id="adminBadge" style="font-size:12.5px;font-weight:700;"></span>
+      <button class="btn-soft" id="exportJsonBtn" type="button">Export JSON</button>
+      <button class="btn-gold" id="logoutBtn" type="button">Logout</button>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="card" id="authCard">
-      <h2 style="margin:0 0 6px;color:var(--emerald);">Team Access Gate</h2>
-      <p style="margin:0 0 12px;color:var(--muted);font-size:13.5px;">
-        Requires active <code>users_team/{uid}</code> record in Firebase <code>kanhakredit</code> (Super Admin / Department Head).
-      </p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <button class="btn-gold" id="googleSignInBtn" type="button">Sign in with Google</button>
-        <button class="btn-emerald" id="demoEnterBtn" type="button">Preview Command Queues</button>
+    <section class="card auth-box" id="authCard">
+      <h2 style="margin:0 0 8px;">Admin Sign In</h2>
+      <p style="color:var(--muted);font-size:13.5px;">Verify via Firebase Phone OTP. Access requires <code>users_team/{uid}</code> with active admin role.</p>
+      <input id="adminPhone" type="tel" placeholder="10-digit Admin Mobile" style="width:100%;margin-bottom:10px;" />
+      <div id="recaptcha-admin" style="display:flex;justify-content:center;margin-bottom:10px;"></div>
+      <button class="btn-gold" id="sendCodeBtn" style="width:100%;" type="button">Send OTP</button>
+      <div id="otpRow" style="display:none;margin-top:10px;">
+        <input id="adminOtp" type="tel" maxlength="6" placeholder="6-digit OTP" style="width:100%;margin-bottom:10px;" />
+        <button class="btn-gold" id="verifyCodeBtn" style="width:100%;" type="button">Verify &amp; Open Panel</button>
       </div>
-      <div class="uid-box" id="uidBox"></div>
+      <div id="authErr" style="color:#b91c1c;font-size:13px;font-weight:700;margin-top:10px;"></div>
     </section>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-tab="sales">Sales Leads</button>
-      <button class="tab" data-tab="ops">Operations</button>
-      <button class="tab" data-tab="finance">Finance EOD</button>
-      <button class="tab" data-tab="tech">Tech Tickets</button>
-      <button class="tab" data-tab="team">Team &amp; Roles</button>
-    </div>
+    <section id="panelSec" style="display:none;">
+      <div class="card kpis">
+        <div class="kpi"><strong id="kTotal">0</strong><span>Total Leads</span></div>
+        <div class="kpi"><strong id="kSubmitted">0</strong><span>Submitted</span></div>
+        <div class="kpi"><strong id="kReview">0</strong><span>In Review</span></div>
+        <div class="kpi"><strong id="kApproved">0</strong><span>Approved</span></div>
+      </div>
 
-    <section class="grid" style="margin-bottom:14px;">
-      <div class="kpi"><div class="label">Sales Pipeline</div><div class="val" id="kpiSales">0</div></div>
-      <div class="kpi"><div class="label">Ops Verification</div><div class="val" id="kpiOps">0</div></div>
-      <div class="kpi"><div class="label">Finance EOD</div><div class="val" id="kpiFin">₹0</div></div>
-      <div class="kpi"><div class="label">Open Tech Tickets</div><div class="val" id="kpiTech">0</div></div>
-    </section>
-
-    <section class="card" id="panel-sales">
-      <h3 style="margin:0 0 10px;color:var(--emerald);">Sales Queue (<code>leads</code>)</h3>
-      <div class="notice" id="lastLeadNotice">No local lead captured yet. Submit a test on index.html to verify.</div>
-    </section>
-
-    <section class="card" id="panel-ops" style="display:none;">
-      <h3 style="margin:0 0 10px;color:var(--emerald);">Operations Queue (<code>consent_logs</code> &amp; Docs)</h3>
-      <table>
-        <thead><tr><th>Check</th><th>Collection</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>Digital Consent Audit</td><td><code>consent_logs</code></td><td>Append-only v2 ready</td></tr>
-          <tr><td>PL / BL Partner Tag</td><td><code>MMP-1873ae8c</code></td><td>Filtered</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card" id="panel-finance" style="display:none;">
-      <h3 style="margin:0 0 10px;color:var(--emerald);">Finance EOD (<code>finance_eod</code>)</h3>
-      <form id="eodForm" class="grid">
-        <div><label>Date</label><input type="date" id="eodDate" required /></div>
-        <div><label>Collections / Payouts (₹)</label><input type="number" id="eodAmount" min="0" step="100" required /></div>
-        <div><label>Notes</label><input type="text" id="eodNote" placeholder="Dongargarh / Rajnandgaon EOD" /></div>
-        <div style="display:flex;align-items:flex-end;"><button class="btn-gold" type="submit" style="width:100%;">Record Local EOD</button></div>
-      </form>
-    </section>
-
-    <section class="card" id="panel-tech" style="display:none;">
-      <h3 style="margin:0 0 10px;color:var(--emerald);">Tech Tickets (<code>tech_tickets</code>)</h3>
-      <p style="margin:0;color:var(--muted);font-size:13.5px;">
-        Track domain SSL, App Check enforcement, and Firestore rules sync across <code>kanhakredit.com</code> and <code>kanhayujalash.in</code>.
-      </p>
-    </section>
-
-    <section class="card" id="panel-team" style="display:none;">
-      <h3 style="margin:0 0 10px;color:var(--emerald);">Leadership &amp; Access (<code>users_team</code>)</h3>
-      <table>
-        <thead><tr><th>Name</th><th>Role</th><th>Share</th></tr></thead>
-        <tbody>
-          <tr><td>Rajesh Kumar Dewangan</td><td>Director &amp; MD</td><td>—</td></tr>
-          <tr><td>Yuvraj Dewangan</td><td>Director &amp; CEO (Super Admin)</td><td>40%</td></tr>
-          <tr><td>Jagmohan Dewangan</td><td>Director &amp; CFO</td><td>20%</td></tr>
-          <tr><td>Laxminarayan Sahu</td><td>Co-Founder &amp; COO</td><td>20%</td></tr>
-          <tr><td>Shubham Yadav</td><td>Co-Founder &amp; CTO</td><td>20%</td></tr>
-        </tbody>
-      </table>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;">Live Customer Leads Queue</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="searchBox" placeholder="Search name / phone / route..." />
+            <select id="statusFilter">
+              <option value="all">All Status</option>
+              <option value="Submitted">Submitted</option>
+              <option value="In Review">In Review</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Customer</th><th>Phone</th><th>CIBIL</th><th>Route</th><th>City</th><th>Status</th></tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    const tabs = document.querySelectorAll('.tab');
-    const panels = ['sales', 'ops', 'finance', 'tech', 'team'];
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        tabs.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        panels.forEach((p) => {
-          document.getElementById('panel-' + p).style.display = p === btn.dataset.tab ? 'block' : 'none';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, query, orderBy, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "REPLACE_WITH_API_KEY",
+      authDomain: "REPLACE_WITH_AUTH_DOMAIN",
+      projectId: "REPLACE_WITH_PROJECT_ID",
+      storageBucket: "REPLACE_WITH_STORAGE_BUCKET",
+      messagingSenderId: "REPLACE_WITH_SENDER_ID",
+      appId: "REPLACE_WITH_APP_ID"
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let confirmRef = null;
+    let allLeads = [];
+    let unsub = null;
+
+    const showErr = (m) => { document.getElementById("authErr").textContent = m || ""; };
+
+    document.getElementById("sendCodeBtn").addEventListener("click", async () => {
+      showErr("");
+      const d = document.getElementById("adminPhone").value.replace(/\D/g, "");
+      if (d.length < 10) return showErr("Valid 10-digit mobile number dalein.");
+      try {
+        if (!window.__adminRecaptcha) window.__adminRecaptcha = new RecaptchaVerifier(auth, "recaptcha-admin", { size: "normal" });
+        confirmRef = await signInWithPhoneNumber(auth, "+91" + d.slice(-10), window.__adminRecaptcha);
+        document.getElementById("otpRow").style.display = "block";
+      } catch (e) { showErr(e.message); }
+    });
+
+    document.getElementById("verifyCodeBtn").addEventListener("click", async () => {
+      showErr("");
+      const code = document.getElementById("adminOtp").value.trim();
+      if (!confirmRef || code.length < 6) return showErr("6-digit OTP dalein.");
+      try { await confirmRef.confirm(code); } catch (e) { showErr(e.message); }
+    });
+
+    function renderTable() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const st = document.getElementById("statusFilter").value;
+      const rows = allLeads.filter(r => {
+        const matchSt = st === "all" || (r.status || "Submitted") === st;
+        const text = `${r.customerName || ""} ${r.phone || ""} ${r.routeName || ""} ${r.city || ""}`.toLowerCase();
+        return matchSt && (!q || text.includes(q));
+      });
+
+      document.getElementById("kTotal").textContent = String(allLeads.length);
+      document.getElementById("kSubmitted").textContent = String(allLeads.filter(x => (x.status || "Submitted") === "Submitted").length);
+      document.getElementById("kReview").textContent = String(allLeads.filter(x => x.status === "In Review").length);
+      document.getElementById("kApproved").textContent = String(allLeads.filter(x => x.status === "Approved").length);
+
+      document.getElementById("leadsBody").innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.customerName || "Customer"}</strong></td>
+          <td>${r.phone || "-"}</td>
+          <td><strong>${r.cibil || "KN"}</strong></td>
+          <td>${r.routeName || "-"}</td>
+          <td>${r.city || "-"}</td>
+          <td>
+            <select data-id="${r.id}" class="st-sel">
+              ${["Submitted","In Review","Approved","Rejected"].map(opt => `<option ${((r.status||"Submitted")===opt)?"selected":""}>${opt}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".st-sel").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          await updateDoc(doc(db, "leads", sel.dataset.id), { status: sel.value });
         });
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (unsub) { unsub(); unsub = null; }
+      if (!user) {
+        document.getElementById("authCard").style.display = "block";
+        document.getElementById("panelSec").style.display = "none";
+        document.getElementById("hdrMeta").style.display = "none";
+        return;
+      }
+      const teamSnap = await getDoc(doc(db, "users_team", user.uid));
+      const role = teamSnap.exists() ? teamSnap.data().role : "";
+      const active = teamSnap.exists() && teamSnap.data().status === "active";
+      if (!active || !["super_admin", "admin"].includes(role)) {
+        showErr("Access denied: UID " + user.uid + " is not an active admin in users_team.");
+        await signOut(auth);
+        return;
+      }
+      document.getElementById("authCard").style.display = "none";
+      document.getElementById("panelSec").style.display = "block";
+      document.getElementById("hdrMeta").style.display = "flex";
+      document.getElementById("adminBadge").textContent = `${teamSnap.data().name || "Admin"} (${role})`;
+
+      unsub = onSnapshot(query(collection(db, "leads"), orderBy("createdAt", "desc")), (qs) => {
+        allLeads = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderTable();
       });
     });
 
-    function hydrateLocal() {
-      const raw = localStorage.getItem('kanhakredit_v2_last_lead');
-      if (raw) {
-        try {
-          const lead = JSON.parse(raw);
-          document.getElementById('kpiSales').textContent = '1';
-          document.getElementById('kpiOps').textContent = '1';
-          document.getElementById('lastLeadNotice').textContent =
-            `${lead.fullName} (${lead.phone}) • ${lead.loanType} • ₹${Number(lead.amount || 0).toLocaleString('en-IN')} • ${lead.city}`;
-        } catch (_) {}
-      }
-      const eod = Number(localStorage.getItem('kanhakredit_v2_eod') || 0);
-      document.getElementById('kpiFin').textContent = '₹' + eod.toLocaleString('en-IN');
-    }
-
-    document.getElementById('eodForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const amt = Number(document.getElementById('eodAmount').value || 0);
-      localStorage.setItem('kanhakredit_v2_eod', String(amt));
-      hydrateLocal();
-    });
-
-    document.getElementById('resetViewBtn').addEventListener('click', hydrateLocal);
-    document.getElementById('demoEnterBtn').addEventListener('click', () => {
-      document.getElementById('sessionBadge').textContent = 'Preview Active';
-      hydrateLocal();
-    });
-
-    document.getElementById('eodDate').valueAsDate = new Date();
-    hydrateLocal();
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
-      authDomain: "kanhakredit.firebaseapp.com",
-      projectId: "kanhakredit",
-      storageBucket: "kanhakredit.firebasestorage.app",
-      messagingSenderId: "1072843934824",
-      appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
-      measurementId: "G-H0GH68M4WN"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    const signInBtn = document.getElementById('googleSignInBtn');
-    const signOutBtn = document.getElementById('signOutBtn');
-    const badge = document.getElementById('sessionBadge');
-    const uidBox = document.getElementById('uidBox');
-
-    signInBtn.addEventListener('click', async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        uidBox.style.display = 'block';
-        uidBox.textContent = 'Sign-in error: ' + err.message;
-      }
-    });
-
-    signOutBtn.addEventListener('click', () => signOut(auth));
-
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        badge.textContent = user.email;
-        signOutBtn.style.display = 'inline-block';
-        signInBtn.style.display = 'none';
-        uidBox.style.display = 'block';
-
-        let roleInfo = 'Pending Firestore users_team seed';
-        try {
-          const snap = await getDoc(doc(db, 'users_team', user.uid));
-          if (snap.exists()) {
-            const d = snap.data();
-            roleInfo = `Role: ${d.role || 'member'} • Status: ${d.status || 'unknown'}`;
-          }
-        } catch (err) {
-          roleInfo = `Firestore check: ${err.code || err.message}`;
-        }
-
-        uidBox.innerHTML = `<strong>Signed in!</strong> Copy this UID for Firestore <code>users_team</code>:<br><code>${user.uid}</code><br><span style="font-size:12px;">${roleInfo}</span>`;
-        console.log('ADMIN UID:', user.uid);
-      } else {
-        badge.textContent = 'Not Signed In';
-        signOutBtn.style.display = 'none';
-        signInBtn.style.display = 'inline-block';
-        uidBox.style.display = 'none';
-      }
+    document.getElementById("searchBox").addEventListener("input", renderTable);
+    document.getElementById("statusFilter").addEventListener("change", renderTable);
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(allLeads, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kanhakredit-leads-export.json";
+      a.click();
     });
   </script>
 </body>
