@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Services | Kanha Yujalash Pvt. Ltd.</title>
+  <meta name="description" content="Explore Kanha Yujalash Private Limited products: LSP/DSA Online App (kanhakredit.com) and Microfinance BC JLG Loans across Chhattisgarh." />
+  <meta name="theme-color" content="#0b1736" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <style>
+    :root {
+      --ink: #0b1736;
+      --royal: #143a7b;
+      --teal: #0f766e;
+      --emerald: #065f46;
+      --gold: #eab308;
+      --gold-soft: #fef08a;
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.11);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 14px 36px rgba(11, 23, 54, 0.11);
+      --shadow-lg: 0 24px 55px rgba(11, 23, 54, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(20, 58, 123, 0.14), transparent 42%),
+        radial-gradient(circle at 92% 12%, rgba(15, 118, 110, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(234, 179, 8, 0.08), transparent 48%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 60;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 23, 54, 0.94);
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(11, 23, 54, 0.18);
+    }
+    .hdr-inner {
+      max-width: 1160px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .brand img { width: 46px; height: 46px; object-fit: contain; background: #fff; border-radius: 11px; padding: 4px; }
+    .brand-name { display: block; font-size: 17px; font-weight: 800; }
+    .brand-meta { display: block; font-size: 11.5px; color: #cbd5e1; }
+    .desktop-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 600; }
+    .desktop-nav a { color: #e2e8f0; text-decoration: none; transition: color 0.18s; }
+    .desktop-nav a:hover, .desktop-nav a.active { color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047, var(--gold));
+      color: var(--ink) !important; padding: 10px 16px; border-radius: 11px;
+      font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+    }
+    .btn-outline {
+      border: 1px solid var(--royal); color: var(--royal);
+      padding: 10px 16px; border-radius: 11px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-teal {
+      background: var(--teal); color: #fff;
+      padding: 10px 16px; border-radius: 11px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .menu-toggle {
+      display: none; background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; padding: 8px 12px; font-weight: 700; cursor: pointer;
+    }
+    .mobile-drawer { display: none; background: var(--ink); border-top: 1px solid rgba(255,255,255,0.14); padding: 14px 18px 18px; }
+    .mobile-drawer a { display: block; padding: 10px 4px; color: #e2e8f0; text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .mobile-drawer.open { display: block; }
+    @media (max-width: 900px) { .desktop-nav { display: none; } .menu-toggle { display: inline-flex; } }
+
+    .container { max-width: 1120px; margin: 28px auto; padding: 0 16px; }
+    .section-block { margin-bottom: 24px; }
+    .page-hero {
+      background: linear-gradient(135deg, var(--ink) 0%, var(--royal) 58%, var(--teal) 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 40px 32px; box-shadow: var(--shadow-lg);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.85px;
+      text-transform: uppercase; color: var(--gold-soft); background: rgba(255,255,255,0.12);
+      padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(253,224,71,0.35);
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+    .page-hero p { margin: 0 0 18px; color: #dbeafe; max-width: 68ch; font-size: 15.5px; }
+
+    .jump-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 18px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .jump-bar a {
+      text-decoration: none; font-size: 13px; font-weight: 700; color: var(--royal);
+      background: #eff6ff; padding: 7px 13px; border-radius: 999px; border: 1px solid #bfdbfe;
+    }
+    .jump-bar a:hover { background: var(--royal); color: #fff; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+      padding: 30px; box-shadow: var(--shadow-sm);
+    }
+    .sec-kicker { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; color: var(--teal); margin-bottom: 6px; }
+    h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 28px); color: var(--ink); line-height: 1.22; }
+    h3 { margin: 0 0 8px; font-size: 19px; color: var(--royal); }
+    p { margin: 0 0 12px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+
+    .product-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--line); border-top: 4px solid var(--royal);
+      border-radius: var(--radius-md); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .product-card.bc { border-top-color: var(--teal); }
+    .product-card.app { border-top-color: var(--gold); }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.6px; padding: 4px 10px; border-radius: 999px;
+      background: #eff6ff; color: var(--royal); margin-bottom: 8px;
+    }
+    .product-card.bc .tag { background: #ecfdf5; color: var(--emerald); }
+    .product-card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .product-card li { margin-bottom: 6px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14.5px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-alt); color: var(--ink); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+    td { color: var(--muted); }
+
+    .step-box {
+      background: var(--surface-alt); border: 1px solid var(--line);
+      border-radius: var(--radius-sm); padding: 18px;
+    }
+    .step-num { font-size: 11.5px; font-weight: 800; color: var(--teal); text-transform: uppercase; }
+    .step-box h3 { font-size: 16.5px; margin: 6px 0; color: var(--ink); }
+    .step-box p { font-size: 13.5px; margin: 0; }
+
+    .bridge-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+      background: linear-gradient(120deg, #ecfdf5, #f0fdf4);
+      border: 1px solid #a7f3d0; border-radius: var(--radius-lg); padding: 26px 28px;
+    }
+    .bridge-strip h2 { color: var(--emerald); margin-bottom: 4px; }
+    .bridge-strip p { margin: 0; color: #065f46; max-width: 60ch; }
+
+    .notice {
+      background: #fffbeb; border: 1px solid #fde68a; color: #78350f;
+      padding: 16px 20px; border-radius: var(--radius-md); font-size: 14px;
+    }
+
+    details {
+      border: 1px solid var(--line); border-radius: var(--radius-sm);
+      padding: 14px 18px; margin-bottom: 10px; background: #fff;
+    }
+    summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+    details p { margin: 8px 0 0; font-size: 14px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+    .site-footer {
+      background: var(--ink); color: #cbd5e1; border-top: 4px solid var(--gold);
+      margin-top: 38px; padding: 38px 18px 24px;
+    }
+    .footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .site-footer h4 { margin: 0 0 10px; color: #fff; font-size: 14px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .site-footer a { display: block; color: #cbd5e1; text-decoration: none; font-size: 13.5px; margin-bottom: 6px; }
+    .site-footer a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1120px; margin: 24px auto 0; padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px; font-size: 12.5px; color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="hdr-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Kanha Yujalash Logo" />
+        <span>
+          <span class="brand-name">Kanha Yujalash Pvt. Ltd.</span>
+          <span class="brand-meta">UDYAM-CG-15-0041488 &bull; Chhattisgarh</span>
+        </span>
+      </a>
+      <nav class="desktop-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact Us</a>
+        <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Customer App</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button">Menu &#9776;</button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Company</a>
+      <a href="team.html">Leadership Team</a>
+      <a href="products.html">Kanha Yujalash Products</a>
+      <a href="careers.html">Careers</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="https://kanhakredit.com/" rel="noopener">Kanha Kredit - Customer App &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-block page-hero">
+      <span class="eyebrow">Dual Business Strategy &bull; Credit Portfolio</span>
+      <h1>Kanha Yujalash Products</h1>
+      <p>
+        Structured credit pathways across two complementary channels: our digital
+        <strong>LSP / DSA Online App</strong> powered by <strong>kanhakredit.com</strong> and our grassroots
+        <strong>Microfinance BC (JLG Loans)</strong> program currently operating in Chhattisgarh.
+      </p>
+      <div class="actions" style="margin-top:0;">
+        <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Apply via Kanha Kredit App</a>
+        <a class="btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);" href="contact.html">Enquire for JLG BC</a>
+      </div>
+    </section>
+
+    <nav class="section-block jump-bar" aria-label="Products Sections">
+      <a href="#digital">LSP / DSA Online App</a>
+      <a href="#jlg">Microfinance BC (JLG)</a>
+      <a href="#compare">Channel Comparison</a>
+      <a href="#process">How It Works</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+
+    <!-- Engine 1: Digital LSP/DSA -->
+    <section class="section-block card" id="digital">
+      <div class="sec-kicker">Strategy 01 &bull; Digital Distribution</div>
+      <h2>LSP / DSA Online App (kanhakredit.com)</h2>
+      <p>
+        Designed for salaried professionals, self-employed individuals, and MSMEs seeking fast,
+        consent-driven digital onboarding and partner routing.
+      </p>
+      <div class="grid-3">
+        <article class="product-card app">
+          <div>
+            <span class="tag">Personal Credit</span>
+            <h3>Personal Loan Routing</h3>
+            <p>Digital eligibility screening and structured routing for personal financial needs.</p>
+            <ul>
+              <li>Online inquiry &amp; basic profile capture</li>
+              <li>Clear disclosures &amp; consent logging</li>
+              <li>Partner-matched credit pathways</li>
+            </ul>
+          </div>
+          <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Start on App &rarr;</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="tag">MSME &amp; Trade</span>
+            <h3>Business &amp; Working Capital</h3>
+            <p>Credit facilitation for shopkeepers, traders, and growing regional enterprises.</p>
+            <ul>
+              <li>Simplified documentation checklist</li>
+              <li>Fast internal ops verification queue</li>
+              <li>Transparent escalation support</li>
+            </ul>
+          </div>
+          <a class="btn-outline" href="https://kanhakredit.com/" rel="noopener">Check Options &rarr;</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="tag">Credit Tools</span>
+            <h3>Digital Onboarding Support</h3>
+            <p>Guided intake, document readiness checks, and status visibility via our Customer App.</p>
+            <ul>
+              <li>Mobile-friendly progressive web experience</li>
+              <li>Timestamped digital consent audit trail</li>
+              <li>Dedicated corporate support desk</li>
+            </ul>
+          </div>
+          <a class="btn-outline" href="https://kanhakredit.com/" rel="noopener">Open kanhakredit.com</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Engine 2: Microfinance BC (JLG Loans) -->
+    <section class="section-block card" id="jlg">
+      <div class="sec-kicker">Strategy 02 &bull; Grassroots Field BC</div>
+      <h2>Microfinance BC &mdash; JLG Loans (Chhattisgarh)</h2>
+      <p>
+        Currently active across <strong>Dongargarh, Rajnandgaon, and surrounding rural blocks of Chhattisgarh</strong>,
+        our Business Correspondent (BC) vertical delivers group-based Joint Liability Group (JLG) lending
+        support with doorstep guidance and disciplined servicing.
+      </p>
+      <div class="grid-2">
+        <article class="product-card bc">
+          <div>
+            <span class="tag">Community Lending</span>
+            <h3>Joint Liability Group (JLG) Loans</h3>
+            <p>Peer-supported group lending designed to strengthen household stability and local livelihoods.</p>
+            <ul>
+              <li>Structured group formation &amp; orientation</li>
+              <li>Doorstep KYC verification by field officers</li>
+              <li>Regular centre meetings &amp; transparent schedules</li>
+              <li>Dedicated Chhattisgarh cluster supervision</li>
+            </ul>
+          </div>
+          <a class="btn-teal" href="contact.html">Contact Field Desk &rarr;</a>
+        </article>
+
+        <article class="product-card bc">
+          <div>
+            <span class="tag">Field Discipline</span>
+            <h3>Basic Documentation &amp; Readiness</h3>
+            <p>Keep the following standard records ready when meeting our field relationship team.</p>
+            <ul>
+              <li>Valid identity &amp; address proof (KYC)</li>
+              <li>Active bank account details for disbursement</li>
+              <li>Mobile number linked for verification &amp; alerts</li>
+              <li>Group member participation &amp; orientation sign-off</li>
+            </ul>
+          </div>
+          <a class="btn-outline" href="contact.html">Locate Office Hub</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section-block card" id="compare">
+      <div class="sec-kicker">Side-by-Side Overview</div>
+      <h2>Channel Comparison</h2>
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>LSP / DSA Online App</th><th>Microfinance BC (JLG Loans)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Primary Platform</strong></td><td>kanhakredit.com (Web / Customer App)</td><td>On-ground field teams &amp; centre meetings</td></tr>
+          <tr><td><strong>Geography</strong></td><td>Digital reach with CG operational hub</td><td>Currently active across Chhattisgarh</td></tr>
+          <tr><td><strong>Target Segment</strong></td><td>Salaried, self-employed &amp; MSME borrowers</td><td>Joint Liability Groups (JLG) &amp; rural households</td></tr>
+          <tr><td><strong>Verification</strong></td><td>Digital consent logs &amp; ops review</td><td>Doorstep KYC &amp; group peer accountability</td></tr>
+          <tr><td><strong>Support Desk</strong></td><td>8109010056 / kanhayujalash@gmail.com</td><td>8109010056 / Dongargarh &amp; Rajnandgaon Hub</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Process Steps -->
+    <section class="section-block card" id="process">
+      <div class="sec-kicker">End-to-End Flow</div>
+      <h2>How Our Credit Facilitation Works</h2>
+      <div class="grid-4">
+        <div class="step-box">
+          <div class="step-num">Step 01</div>
+          <h3>Inquiry</h3>
+          <p>Submit online on kanhakredit.com or join a local JLG orientation meeting.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 02</div>
+          <h3>Consent &amp; KYC</h3>
+          <p>Provide explicit consent and basic identity verification documents.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 03</div>
+          <h3>Review &amp; Routing</h3>
+          <p>Operations aligns eligible applications with partner lending criteria.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">Step 04</div>
+          <h3>Servicing</h3>
+          <p>Clear repayment reminders, status updates, and grievance support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block bridge-strip">
+      <div>
+        <div class="sec-kicker" style="color:var(--emerald);">Direct Customer Access</div>
+        <h2>Kanha Kredit - Customer App</h2>
+        <p>Start a digital inquiry, review disclosures, or track your submission on <strong>kanhakredit.com</strong>.</p>
+      </div>
+      <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Launch kanhakredit.com &rarr;</a>
+    </section>
+
+    <section class="section-block notice">
+      <strong>Disclosure:</strong> Kanha Yujalash Private Limited operates as a corporate lending distribution
+      (LSP/DSA) and Business Correspondent (BC) organization. Final loan approvals, interest rates, fees, and
+      disbursement terms are determined by respective lending partners based on applicant eligibility and policies.
+    </section>
+
+    <section class="section-block card" id="faq">
+      <div class="sec-kicker">Common Questions</div>
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>Where do I apply for online personal or business loans?</summary>
+        <p>All online inquiries and digital onboarding are handled on <strong>kanhakredit.com</strong> (Kanha Kredit - Customer App).</p>
+      </details>
+      <details>
+        <summary>Where are JLG Microfinance BC loans currently available?</summary>
+        <p>Our Microfinance BC (JLG loan) field operations are currently active in Chhattisgarh, centered around Dongargarh and Rajnandgaon.</p>
+      </details>
+      <details>
+        <summary>How can I verify official company communication?</summary>
+        <p>Official communication comes only from <strong>kanhayujalash@gmail.com</strong>, helpline <strong>8109010056</strong>, or our domains <strong>kanhayujalash.in</strong> and <strong>kanhakredit.com</strong>.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo.png" alt="Logo" style="width:52px;background:#fff;border-radius:10px;padding:4px;margin-bottom:8px;" />
+        <div style="color:#fff;font-weight:800;">Kanha Yujalash Private Limited</div>
+        <div style="font-size:12.5px;">UDYAM-CG-15-0041488</div>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="products.html">Products</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div>
+        <h4>Customer App</h4>
+        <a href="https://kanhakredit.com/" rel="noopener">Kanha Kredit - Customer App</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+918109010056">8109010056</a>
+        <a href="mailto:kanhayujalash@gmail.com">kanhayujalash@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kanha Yujalash Private Limited.</span>
+      <span>kanhayujalash.in &bull; kanhakredit.com</span>
+    </div>
+  </footer>
+
+  <script>
+    const t = document.getElementById("menuToggle");
+    const d = document.getElementById("mobileDrawer");
+    if (t && d) t.addEventListener("click", () => d.classList.toggle("open"));
+  </script>
+</body>
+</html>
