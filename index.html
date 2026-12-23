@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit | LSP/DSA App — Kanha Yujalash Pvt. Ltd.</title>
+  <title>Kanha Kredit | Customer App — Kanha Yujalash Pvt. Ltd.</title>
   <meta name="theme-color" content="#07132a" />
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
@@ -11,24 +11,23 @@
       --navy:#07132a; --royal:#143a7b; --blue:#1f56b5; --blue-soft:#eff6ff;
       --gold:#f5b700; --gold-bright:#ffd147; --gold-soft:#fff8dc;
       --bg:#eef3fa; --card:#ffffff; --ink:#0b1736; --muted:#475569; --line:#dbe4f0;
-      --ok:#0f766e; --radius:18px; --shadow:0 12px 30px rgba(7,19,42,.12);
+      --ok:#0f766e; --err:#b91c1c; --radius:18px; --shadow:0 12px 30px rgba(7,19,42,.12);
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
+    body{margin:0;font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:86px}
 
-    /* Full-screen Gates */
     .gate{position:fixed;inset:0;z-index:130;background:linear-gradient(155deg,var(--navy),var(--royal) 65%,var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;padding:18px}
     .gate.hidden{display:none}
     .gate-card{width:100%;max-width:430px;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,209,71,.55);border-radius:24px;padding:28px 22px;text-align:center;backdrop-filter:blur(12px);box-shadow:0 24px 55px rgba(0,0,0,.35)}
     .gate-logo{width:84px;height:84px;margin:0 auto 12px;background:#fff;border-radius:20px;padding:9px;display:grid;place-items:center}
     .gate-logo img{max-width:100%;max-height:100%;object-fit:contain}
     .btn-gold{width:100%;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);border:0;border-radius:13px;padding:13px 16px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 10px 22px rgba(245,183,0,.3)}
+    .btn-gold:disabled{opacity:.6;cursor:not-allowed}
     .btn-ghost{background:transparent;color:#e2e8f0;border:0;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer;margin-top:10px}
     .btn-blue{background:linear-gradient(135deg,var(--blue),var(--royal));color:#fff;border:0;border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:800;cursor:pointer}
     .btn-soft{background:var(--blue-soft);color:var(--royal);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer}
     input,select{width:100%;padding:11px 13px;border:1px solid #cbd5e1;border-radius:11px;font-size:14px;color:var(--ink);background:#fff;margin-bottom:10px}
 
-    /* Top Header */
     .topbar{position:sticky;top:0;z-index:50;background:rgba(7,19,42,.97);color:#fff;border-bottom:3px solid var(--gold)}
     .top-inner{max-width:1120px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
     .user-left{display:flex;align-items:center;gap:10px}
@@ -37,14 +36,12 @@
     .cibil-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,209,71,.5);color:var(--gold-bright);font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;cursor:pointer}
     .menu-btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;padding:9px 13px;font-weight:900;font-size:13px;cursor:pointer}
 
-    /* Side Drawer Menu */
     .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.48);z-index:90;display:none}
     .drawer-backdrop.open{display:block}
     .drawer{position:fixed;top:0;right:-310px;width:295px;max-width:86vw;height:100%;background:#fff;z-index:100;padding:20px 16px;box-shadow:-12px 0 32px rgba(0,0,0,.22);transition:right .22s ease;display:flex;flex-direction:column;gap:8px}
     .drawer.open{right:0}
     .drawer a,.drawer button{text-align:left;background:var(--bg);color:var(--navy);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-weight:800;font-size:13.5px;text-decoration:none;cursor:pointer}
 
-    /* Main Content */
     .wrap{max-width:1120px;margin:14px auto;padding:0 14px}
     .dash-card{background:linear-gradient(135deg,var(--navy),var(--royal) 65%,var(--blue));color:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
     .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
@@ -54,7 +51,6 @@
     .stat span{font-size:11.5px;color:#e2e8f0}
     .action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 
-    /* App Quick Tiles */
     .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
     @media(max-width:640px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
     .tile{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(7,19,42,.05)}
@@ -74,16 +70,13 @@
     .p-card p{margin:0;font-size:13px;color:var(--muted)}
     .p-btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);font-weight:900;font-size:13.5px;padding:10px;border-radius:11px}
 
-    /* Center Popup Modal */
     .modal-backdrop{position:fixed;inset:0;background:rgba(7,19,42,.68);z-index:110;display:none;align-items:center;justify-content:center;padding:16px}
     .modal-backdrop.open{display:flex}
     .modal-card{width:100%;max-width:440px;background:#fff;border-radius:20px;padding:22px;border-top:5px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.35)}
 
-    /* Subsections (Track / Leads) */
     .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-    .row-item{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px;margin-top:8px;background:#f8fafc;font-size:13px}
+    .row-item{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px;margin-top:8px;background:#f8fafc;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
-    /* 2-Button Bottom Dock */
     .dock{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--navy);border-top:3px solid var(--gold);padding:10px 14px}
     .dock-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .dock button{border:0;border-radius:12px;padding:12px;font-weight:900;font-size:14px;cursor:pointer}
@@ -107,28 +100,27 @@
     </div>
   </section>
 
-  <!-- 2. Login + Firebase OTP Gate -->
+  <!-- 2. Real Firebase OTP Login Gate -->
   <section class="gate hidden" id="loginGate">
     <div class="gate-card">
       <div class="gate-logo"><img src="logo.png" alt="Login" /></div>
       <h2 style="margin:6px 0 6px;font-size:23px;">Customer Login</h2>
-      <p style="margin:0 0 14px;color:#dbeafe;font-size:13px;">Verify via Firebase OTP to view your CIBIL &amp; loan offers.</p>
+      <p style="margin:0 0 14px;color:#dbeafe;font-size:13px;">Verify via Firebase Phone OTP to access your dashboard.</p>
       <div id="stepPhone">
-        <input id="loginName" placeholder="Your Full Name" />
-        <input id="loginPhone" type="tel" placeholder="+91 10-digit Mobile Number" />
-        <div id="recaptcha-container" style="margin:6px 0 10px;"></div>
+        <input id="loginName" placeholder="Your Full Name" required />
+        <input id="loginPhone" type="tel" placeholder="10-digit Mobile Number (e.g. 9876543210)" required />
+        <div id="recaptcha-container" style="margin:6px auto 10px;display:flex;justify-content:center;"></div>
         <button class="btn-gold" id="sendOtpBtn" type="button">Send OTP</button>
-        <button class="btn-ghost" id="demoLoginBtn" type="button">Skip / Demo Login (Test)</button>
       </div>
       <div id="stepOtp" style="display:none;">
         <input id="otpCode" type="tel" maxlength="6" placeholder="Enter 6-digit OTP" />
-        <button class="btn-gold" id="verifyOtpBtn" type="button">Verify OTP &amp; Enter App</button>
-        <button class="btn-ghost" id="backPhoneBtn" type="button">Change Number</button>
+        <button class="btn-gold" id="verifyOtpBtn" type="button">Verify OTP &amp; Continue</button>
+        <button class="btn-ghost" id="backPhoneBtn" type="button">Change Mobile Number</button>
       </div>
     </div>
   </section>
 
-  <!-- 3. Top App Header -->
+  <!-- 3. Top Header -->
   <header class="topbar">
     <div class="top-inner">
       <div class="user-left">
@@ -147,7 +139,7 @@
   <aside class="drawer" id="sideDrawer">
     <div style="font-weight:900;color:var(--royal);padding:4px 2px;">Kanha Kredit Menu</div>
     <button onclick="scrollToId('dashboardSec');closeDrawer()">Dashboard</button>
-    <button onclick="openPopup('cibil');closeDrawer()">Check Free CIBIL (KN)</button>
+    <button onclick="openPopup('cibil');closeDrawer()">Check CIBIL (<span id="drawerCibil">KN</span>)</button>
     <button onclick="openPopup('apply');closeDrawer()">Apply Now Popup</button>
     <button onclick="scrollToId('trackSec');closeDrawer()">Track Applications</button>
     <button onclick="scrollToId('partnersSec');closeDrawer()">All 14 Partner Routes</button>
@@ -170,7 +162,7 @@
         <div class="stat"><strong id="statCibil">KN</strong><span>Credit Score</span></div>
         <div class="stat"><strong>14</strong><span>Active Routes</span></div>
         <div class="stat"><strong id="statLeads">0</strong><span>Tracked Leads</span></div>
-        <div class="stat"><strong>Instant</strong><span>Partner Routing</span></div>
+        <div class="stat"><strong>Live Sync</strong><span>Firestore Vault</span></div>
       </div>
 
       <div class="action-row">
@@ -183,14 +175,14 @@
       <div class="tile" onclick="filterCat('personal')">Personal Loan (10)</div>
       <div class="tile" onclick="filterCat('business')">Business Loan (1)</div>
       <div class="tile" onclick="filterCat('card')">Credit Cards (3)</div>
-      <div class="tile" onclick="openPopup('cibil')">Free CIBIL Check</div>
+      <div class="tile" onclick="openPopup('cibil')">Check CIBIL (KN)</div>
     </div>
 
     <div class="box" id="emiBox">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
         <div>
           <strong>EMI Estimator</strong>
-          <div style="font-size:12.5px;color:var(--muted);">₹2,00,000 &bull; 24 Months &bull; 14.5% p.a.</div>
+          <div style="font-size:12.5px;color:var(--muted);" id="emiMeta">₹2,00,000 &bull; 24 Months &bull; 14.5% p.a.</div>
         </div>
         <div style="font-size:20px;font-weight:900;color:var(--royal);" id="emiVal">₹9,656 / mo</div>
       </div>
@@ -213,11 +205,11 @@
         <h3 style="margin:0;">Application Tracker</h3>
         <button class="btn-soft" onclick="openPopup('apply')" type="button">+ New Apply</button>
       </div>
-      <div id="trackList"><div class="row-item">No applications tracked yet. Tap <strong>Apply Popup</strong> to start.</div></div>
+      <div id="trackList"><div class="row-item">No applications tracked yet.</div></div>
     </section>
   </main>
 
-  <!-- Center Popup Modal (Apply / CIBIL) -->
+  <!-- Center Popup Modal -->
   <div class="modal-backdrop" id="centerPopup">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -230,15 +222,15 @@
         <input id="popupCity" placeholder="City / Pincode (e.g. Dongargarh 491445)" />
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted);margin-bottom:12px;">
           <input type="checkbox" id="popupConsent" checked style="width:auto;margin:2px 0 0;" />
-          <span>I consent to Kanha Yujalash Pvt. Ltd. logging my lead and opening the partner portal.</span>
+          <span>I consent to Kanha Yujalash Pvt. Ltd. logging my inquiry and opening the partner portal.</span>
         </label>
-        <button class="btn-gold" id="popupSubmitBtn" type="button">Submit &amp; Open Referral Link</button>
+        <button class="btn-gold" id="popupSubmitBtn" type="button">Save Lead &amp; Open Referral Link</button>
       </div>
 
       <div id="popupCibilBody" style="display:none;">
-        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Current status: <strong id="modalCibil">KN</strong> (not checked yet).</p>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Current CIBIL: <strong id="modalCibil">KN</strong></p>
         <input id="cibilPan" placeholder="Enter PAN (e.g. ABCDE1234F)" maxlength="10" />
-        <button class="btn-blue" style="width:100%" id="checkCibilBtn" type="button">Fetch Estimated CIBIL Score</button>
+        <button class="btn-blue" style="width:100%" id="checkCibilBtn" type="button">Verify &amp; Save CIBIL</button>
       </div>
     </div>
   </div>
@@ -253,8 +245,24 @@
 
   <div class="toast" id="toast"></div>
 
-  <!-- Optional Firebase SDK (configure firebaseConfig before production OTP) -->
   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "REPLACE_WITH_API_KEY",
+      authDomain: "REPLACE_WITH_AUTH_DOMAIN",
+      projectId: "REPLACE_WITH_PROJECT_ID",
+      storageBucket: "REPLACE_WITH_STORAGE_BUCKET",
+      messagingSenderId: "REPLACE_WITH_SENDER_ID",
+      appId: "REPLACE_WITH_APP_ID"
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     const ROUTES = [
       { id:"pl1", cat:"personal", name:"Personal Loan — PL", url:"https://loan.gromo.in/pl/uyDic_scKZ", note:"Salaried & self-employed route." },
       { id:"pl2", cat:"personal", name:"Personal Loan — IN", url:"https://loan.gromo.in/in/uyDic_scKZ", note:"Fast digital personal route." },
@@ -272,31 +280,28 @@
       { id:"cc3", cat:"card", name:"Credit Card — KY", url:"https://sales.gromo.in/ky/uyDic_scKZ", note:"Instant card flow." }
     ];
 
-    const KEY_USER = "kk_user_v2";
-    const KEY_LEADS = "kk_leads_v2";
     let activeCat = "all";
     let deferredInstall = null;
     let confirmationResult = null;
+    let currentUser = null;
+    let currentProfile = { name: "Customer", phone: "", cibil: "KN" };
+    let unsubLeads = null;
 
     const toast = (msg) => {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
-      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 2300);
+      clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.remove("show"), 2500);
     };
 
-    const getUser = () => { try { return JSON.parse(localStorage.getItem(KEY_USER) || "null"); } catch { return null; } };
-    const setUser = (u) => localStorage.setItem(KEY_USER, JSON.stringify(u));
-    const getLeads = () => { try { return JSON.parse(localStorage.getItem(KEY_LEADS) || "[]"); } catch { return []; } };
-    const setLeads = (l) => localStorage.setItem(KEY_LEADS, JSON.stringify(l));
-
-    function renderUser() {
-      const u = getUser() || { name: "Customer", phone: "", cibil: "KN" };
-      const cibil = u.cibil || "KN";
-      const initials = (u.name || "KN").trim().split(/\s+/).slice(0,2).map(s => s[0]).join("").toUpperCase() || "KN";
+    function renderProfile() {
+      const cibil = currentProfile.cibil || "KN";
+      const name = currentProfile.name || "Customer";
+      const initials = name.trim().split(/\s+/).slice(0,2).map(s => s[0]).join("").toUpperCase() || "KN";
       document.getElementById("avatarBox").textContent = initials;
-      document.getElementById("headerName").textContent = u.name || "Customer";
-      document.getElementById("dashName").textContent = u.name || "Customer";
+      document.getElementById("headerName").textContent = name;
+      document.getElementById("dashName").textContent = name;
       document.getElementById("headerCibil").textContent = cibil;
+      document.getElementById("drawerCibil").textContent = cibil;
       document.getElementById("dashCibil").textContent = cibil;
       document.getElementById("statCibil").textContent = cibil;
       document.getElementById("modalCibil").textContent = cibil;
@@ -311,27 +316,38 @@
             <h4>${r.name}</h4>
             <p>${r.note}</p>
           </div>
-          <a class="p-btn" href="${r.url}" target="_blank" rel="noopener noreferrer" onclick="window.__logClick('${r.id}')">Apply Now</a>
+          <a class="p-btn" href="${r.url}" target="_blank" rel="noopener noreferrer" onclick="window.__logRoute('${r.id}','Direct Link')">Apply Now</a>
         </article>
       `).join("");
     }
 
-    function renderLeads() {
-      const leads = getLeads();
-      document.getElementById("statLeads").textContent = String(leads.length);
-      document.getElementById("trackList").innerHTML = leads.length
-        ? leads.map(l => `<div class="row-item"><strong>${l.routeName}</strong> &bull; ${l.city || "India"}<br /><span style="color:var(--ok);font-weight:700;">${l.status}</span> &bull; ${l.time}</div>`).join("")
-        : `<div class="row-item">No applications tracked yet. Tap <strong>Apply Popup</strong> to start.</div>`;
+    async function saveLead(route, city) {
+      if (!currentUser) {
+        toast("Pehle OTP login complete karein");
+        document.getElementById("loginGate").classList.remove("hidden");
+        return false;
+      }
+      await addDoc(collection(db, "leads"), {
+        uid: currentUser.uid,
+        customerName: currentProfile.name || "Customer",
+        phone: currentProfile.phone || currentUser.phoneNumber || "",
+        cibil: currentProfile.cibil || "KN",
+        routeId: route.id,
+        routeName: route.name,
+        category: route.cat,
+        referralUrl: route.url,
+        city: city || "Chhattisgarh",
+        status: "Submitted",
+        consent: true,
+        createdAt: serverTimestamp()
+      });
+      return true;
     }
 
-    window.__logClick = (id) => {
+    window.__logRoute = async (id, city) => {
       const r = ROUTES.find(x => x.id === id);
-      if (!r) return;
-      const u = getUser() || { name: "Customer", phone: "" };
-      const leads = getLeads();
-      leads.unshift({ name: u.name, phone: u.phone, routeName: r.name, city: "Direct Link", status: "Opened Partner Portal", time: new Date().toLocaleString("en-IN") });
-      setLeads(leads);
-      renderLeads();
+      if (!r || !currentUser) return;
+      try { await saveLead(r, city); } catch (e) { console.error(e); }
     };
 
     window.filterCat = (cat) => {
@@ -340,9 +356,7 @@
       renderCards();
       scrollToId("partnersSec");
     };
-
     window.scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
     window.openPopup = (mode) => {
       const isCibil = mode === "cibil";
       document.getElementById("popupTitle").textContent = isCibil ? "Check CIBIL Score" : "Apply via Partner Route";
@@ -350,74 +364,67 @@
       document.getElementById("popupCibilBody").style.display = isCibil ? "block" : "none";
       document.getElementById("centerPopup").classList.add("open");
     };
-
     window.closeDrawer = () => {
       document.getElementById("sideDrawer").classList.remove("open");
       document.getElementById("drawerBackdrop").classList.remove("open");
     };
 
-    // Gate flows
+    // Download Gate
     const downloadGate = document.getElementById("downloadGate");
     const loginGate = document.getElementById("loginGate");
-
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; });
     document.getElementById("downloadBtn").addEventListener("click", async () => {
       if (deferredInstall) { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; }
-      else toast("Browser se Add to Home Screen use karein");
+      else toast("Browser menu se Add to Home Screen tap karein");
       downloadGate.classList.add("hidden");
-      if (!getUser()?.loggedIn) loginGate.classList.remove("hidden");
+      if (!currentUser) loginGate.classList.remove("hidden");
     });
     document.getElementById("continueWebBtn").addEventListener("click", () => {
       downloadGate.classList.add("hidden");
-      if (!getUser()?.loggedIn) loginGate.classList.remove("hidden");
+      if (!currentUser) loginGate.classList.remove("hidden");
     });
 
-    // Firebase OTP hook (safe fallback if config not yet added)
+    // Firebase OTP
     document.getElementById("sendOtpBtn").addEventListener("click", async () => {
-      const name = document.getElementById("loginName").value.trim() || "Customer";
-      const raw = document.getElementById("loginPhone").value.trim();
-      const phone = raw.startsWith("+") ? raw : "+91" + raw.replace(/\D/g, "");
-      if (phone.length < 12) return toast("Sahi 10-digit mobile number dalein");
-      setUser({ ...(getUser() || {}), name, phone, cibil: getUser()?.cibil || "KN" });
+      const btn = document.getElementById("sendOtpBtn");
+      const name = document.getElementById("loginName").value.trim();
+      const digits = document.getElementById("loginPhone").value.replace(/\D/g, "");
+      if (!name || digits.length < 10) return toast("Naam aur 10-digit mobile number dalein");
+      const phone = "+91" + digits.slice(-10);
+      currentProfile.name = name;
+      currentProfile.phone = phone;
+      btn.disabled = true;
       try {
-        if (window.__firebaseAuth && window.__signInWithPhoneNumber) {
-          if (!window.__recaptcha) {
-            window.__recaptcha = new window.__RecaptchaVerifier(window.__firebaseAuth, "recaptcha-container", { size: "invisible" });
-          }
-          confirmationResult = await window.__signInWithPhoneNumber(window.__firebaseAuth, phone, window.__recaptcha);
-          toast("Firebase OTP bhej diya gaya");
-        } else {
-          confirmationResult = { demo: true };
-          toast("OTP sent (Demo mode — enter 123456)");
+        if (!window.__kkRecaptcha) {
+          window.__kkRecaptcha = new RecaptchaVerifier(auth, "recaptcha-container", { size: "normal" });
         }
+        confirmationResult = await signInWithPhoneNumber(auth, phone, window.__kkRecaptcha);
         document.getElementById("stepPhone").style.display = "none";
         document.getElementById("stepOtp").style.display = "block";
+        toast("OTP sent to " + phone);
       } catch (err) {
-        toast("OTP error: Demo Login se test karein");
+        toast(err.message || "OTP send failed");
+      } finally {
+        btn.disabled = false;
       }
     });
 
     document.getElementById("verifyOtpBtn").addEventListener("click", async () => {
       const code = document.getElementById("otpCode").value.trim();
-      if (code.length < 4) return toast("OTP dalein");
+      if (!confirmationResult || code.length < 6) return toast("6-digit OTP dalein");
       try {
-        if (confirmationResult && !confirmationResult.demo) await confirmationResult.confirm(code);
-        const u = getUser() || { name: "Customer", cibil: "KN" };
-        u.loggedIn = true;
-        setUser(u);
+        const cred = await confirmationResult.confirm(code);
+        await setDoc(doc(db, "customers", cred.user.uid), {
+          name: currentProfile.name || "Customer",
+          phone: cred.user.phoneNumber || currentProfile.phone,
+          cibil: currentProfile.cibil || "KN",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
         loginGate.classList.add("hidden");
-        renderUser();
-        toast("Login successful");
-      } catch {
-        toast("Invalid OTP");
+        toast("OTP verified");
+      } catch (err) {
+        toast(err.message || "Invalid OTP");
       }
-    });
-
-    document.getElementById("demoLoginBtn").addEventListener("click", () => {
-      const name = document.getElementById("loginName").value.trim() || "Yuvraj Customer";
-      setUser({ ...(getUser() || {}), name, cibil: getUser()?.cibil || "KN", loggedIn: true });
-      loginGate.classList.add("hidden");
-      renderUser();
     });
 
     document.getElementById("backPhoneBtn").addEventListener("click", () => {
@@ -425,7 +432,38 @@
       document.getElementById("stepPhone").style.display = "block";
     });
 
-    // Drawer & popup
+    // Auth state listener
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (unsubLeads) { unsubLeads(); unsubLeads = null; }
+      if (!user) {
+        currentProfile = { name: "Customer", phone: "", cibil: "KN" };
+        renderProfile();
+        document.getElementById("statLeads").textContent = "0";
+        document.getElementById("trackList").innerHTML = `<div class="row-item">No applications tracked yet.</div>`;
+        if (downloadGate.classList.contains("hidden")) loginGate.classList.remove("hidden");
+        return;
+      }
+      loginGate.classList.add("hidden");
+      const snap = await getDoc(doc(db, "customers", user.uid));
+      currentProfile = {
+        name: snap.exists() && snap.data().name ? snap.data().name : (currentProfile.name || "Customer"),
+        phone: user.phoneNumber || "",
+        cibil: snap.exists() && snap.data().cibil ? snap.data().cibil : "KN"
+      };
+      renderProfile();
+
+      const q = query(collection(db, "leads"), where("uid", "==", user.uid), orderBy("createdAt", "desc"));
+      unsubLeads = onSnapshot(q, (qs) => {
+        const rows = qs.docs.map(d => ({ id: d.id, ...d.data() }));
+        document.getElementById("statLeads").textContent = String(rows.length);
+        document.getElementById("trackList").innerHTML = rows.length
+          ? rows.map(r => `<div class="row-item"><div><strong>${r.routeName}</strong> &bull; ${r.city || ""}<br /><span style="color:var(--muted);">CIBIL: ${r.cibil || "KN"}</span></div><span style="color:var(--ok);font-weight:800;">${r.status || "Submitted"}</span></div>`).join("")
+          : `<div class="row-item">No applications tracked yet.</div>`;
+      });
+    });
+
+    // Drawer, CIBIL, Popup, Logout
     document.getElementById("openMenuBtn").addEventListener("click", () => {
       document.getElementById("sideDrawer").classList.add("open");
       document.getElementById("drawerBackdrop").classList.add("open");
@@ -433,58 +471,45 @@
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
     document.getElementById("headerCibilBtn").addEventListener("click", () => openPopup("cibil"));
     document.getElementById("closePopupBtn").addEventListener("click", () => document.getElementById("centerPopup").classList.remove("open"));
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(KEY_USER);
-      closeDrawer();
-      loginGate.classList.remove("hidden");
-      renderUser();
-    });
+    document.getElementById("logoutBtn").addEventListener("click", async () => { closeDrawer(); await signOut(auth); });
 
-    // CIBIL check
-    document.getElementById("checkCibilBtn").addEventListener("click", () => {
+    document.getElementById("checkCibilBtn").addEventListener("click", async () => {
+      if (!currentUser) return toast("Pehle login karein");
       const pan = document.getElementById("cibilPan").value.trim().toUpperCase();
       if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) return toast("Valid PAN format dalein");
       const score = String(720 + (pan.charCodeAt(4) % 95));
-      const u = getUser() || { name: "Customer", loggedIn: true };
-      u.cibil = score;
-      setUser(u);
-      renderUser();
+      currentProfile.cibil = score;
+      await setDoc(doc(db, "customers", currentUser.uid), { pan, cibil: score, updatedAt: serverTimestamp() }, { merge: true });
+      renderProfile();
       document.getElementById("centerPopup").classList.remove("open");
-      toast("CIBIL updated: " + score);
+      toast("CIBIL saved: " + score);
     });
 
-    // Popup apply submit
-    document.getElementById("popupSubmitBtn").addEventListener("click", () => {
+    document.getElementById("popupSubmitBtn").addEventListener("click", async () => {
       if (!document.getElementById("popupConsent").checked) return toast("Consent tick karein");
       const r = ROUTES.find(x => x.id === document.getElementById("popupRoute").value) || ROUTES[0];
       const city = document.getElementById("popupCity").value.trim() || "Chhattisgarh";
-      const u = getUser() || { name: "Customer", phone: "" };
-      const leads = getLeads();
-      leads.unshift({ name: u.name, phone: u.phone, routeName: r.name, city, status: "Submitted & Redirected", time: new Date().toLocaleString("en-IN") });
-      setLeads(leads);
-      renderLeads();
+      const ok = await saveLead(r, city);
+      if (!ok) return;
       document.getElementById("centerPopup").classList.remove("open");
       window.open(r.url, "_blank", "noopener,noreferrer");
     });
 
-    // Filter chips & EMI
     document.getElementById("catChips").addEventListener("click", (e) => {
       const b = e.target.closest(".chip"); if (!b) return;
       filterCat(b.dataset.cat);
     });
+
     document.getElementById("emiAmt").addEventListener("input", (e) => {
       const P = Number(e.target.value), r = 14.5/12/100, n = 24;
       const emi = (P*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
-      document.querySelector("#emiBox div div").textContent = "₹" + P.toLocaleString("en-IN") + " • 24 Months • 14.5% p.a.";
+      document.getElementById("emiMeta").textContent = "₹" + P.toLocaleString("en-IN") + " • 24 Months • 14.5% p.a.";
       document.getElementById("emiVal").textContent = "₹" + Math.round(emi).toLocaleString("en-IN") + " / mo";
     });
 
-    // Init
     document.getElementById("popupRoute").innerHTML = ROUTES.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
-    if (getUser()?.loggedIn) { downloadGate.classList.add("hidden"); loginGate.classList.add("hidden"); }
-    renderUser();
+    renderProfile();
     renderCards();
-    renderLeads();
   </script>
 </body>
 </html>
