@@ -3,355 +3,107 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit | Instant Loan &amp; Partner Platform</title>
-  <meta name="description" content="Kanha Kredit by Kanha Yujalash Pvt. Ltd. — Personal & Business Loan eligibility, digital consent, and partner matching." />
-  <meta name="theme-color" content="#064e3b" />
-  <link rel="manifest" href="/manifest.json" />
+  <title>Kanha Yujalash Pvt. Ltd. | Official Corporate Home</title>
+  <meta name="description" content="Kanha Yujalash Private Limited (UDYAM-CG-15-0041488) — LSP/DSA Online App (kanhakredit.com) and Microfinance BC JLG Loans in Chhattisgarh." />
+  <meta name="theme-color" content="#0b1736" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
-    :root {
-      --navy: #0f172a;
-      --emerald: #064e3b;
-      --emerald-2: #047857;
-      --gold: #eab308;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 76px;
-    }
-    header {
-      background: linear-gradient(90deg, var(--navy), var(--emerald));
-      color: #fff;
-      padding: 14px 18px;
-      border-bottom: 3px solid var(--gold);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .brand { font-weight: 800; font-size: 17px; }
-    .sub { font-size: 11.5px; color: #d1fae5; }
-    .btn-sm {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .wrap { max-width: 760px; margin: 20px auto; padding: 0 14px; }
-    .hero {
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-2));
-      color: #fff;
-      border-radius: 16px;
-      padding: 22px 20px;
-      margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--navy);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .hero h1 { margin: 10px 0 6px; font-size: 24px; }
-    .hero p { margin: 0; color: #d1fae5; font-size: 14px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .card h2 { margin: 0 0 12px; font-size: 17px; color: var(--emerald); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-    label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--muted); }
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      background: #fff;
-    }
-    .consent {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-top: 12px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .consent input { width: auto; margin-top: 3px; }
-    .btn-primary {
-      width: 100%;
-      margin-top: 14px;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--gold);
-      color: var(--navy);
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .status {
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: var(--emerald);
-      font-size: 13px;
-      display: none;
-    }
-    .partners { display: grid; gap: 10px; margin-top: 10px; }
-    .partner {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .partner a {
-      background: var(--emerald);
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 6px;
-      z-index: 20;
-    }
-    .bottom-nav button {
-      background: none;
-      border: 0;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .bottom-nav button.active { color: var(--emerald); }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 18px 14px 28px;
-    }
+    :root { --ink:#0b1736; --royal:#143a7b; --teal:#0f766e; --emerald:#065f46; --gold:#eab308; --bg:#eef2f7; --surface:#fff; --muted:#475569; --line:rgba(15,23,42,.11); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Segoe UI",system-ui,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    header { position:sticky; top:0; z-index:50; background:rgba(11,23,54,.95); border-bottom:3px solid var(--gold); }
+    .hdr { max-width:1140px; margin:0 auto; padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+    .brand { display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; }
+    .brand img { width:44px; height:44px; object-fit:contain; background:#fff; border-radius:10px; padding:4px; }
+    .brand strong { display:block; font-size:17px; }
+    .brand span { font-size:11.5px; color:#cbd5e1; }
+    nav { display:flex; flex-wrap:wrap; align-items:center; gap:16px; font-size:13.5px; font-weight:600; }
+    nav a { color:#e2e8f0; text-decoration:none; }
+    nav a:hover, nav a.active { color:var(--gold); }
+    .btn-gold { background:linear-gradient(135deg,#fde047,var(--gold)); color:var(--ink)!important; padding:9px 15px; border-radius:10px; font-weight:800; text-decoration:none; display:inline-flex; }
+    .btn-ghost { border:1px solid rgba(255,255,255,.35); color:#fff; padding:9px 15px; border-radius:10px; font-weight:700; text-decoration:none; display:inline-flex; }
+    .wrap { max-width:1120px; margin:26px auto; padding:0 16px; }
+    .hero { background:linear-gradient(135deg,var(--ink),var(--royal) 62%,var(--teal)); color:#fff; border-radius:22px; padding:36px 30px; display:grid; grid-template-columns:1.4fr .6fr; gap:24px; align-items:center; margin-bottom:22px; }
+    @media (max-width:820px){ .hero{grid-template-columns:1fr;} }
+    h1 { margin:10px 0; font-size:clamp(28px,4vw,40px); line-height:1.15; }
+    .logo-box { background:#fff; border-radius:18px; padding:20px; text-align:center; color:var(--ink); }
+    .logo-box img { max-width:170px; width:100%; height:auto; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:26px; margin-bottom:20px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+    .box { background:#f8fafc; border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .kpi { font-size:24px; font-weight:800; color:var(--royal); }
+    .chips { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .chip { background:#f1f5f9; border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:13px; font-weight:600; }
+    .bridge { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; background:#ecfdf5; border:1px solid #a7f3d0; border-radius:20px; padding:24px; margin-bottom:20px; }
+    footer { background:var(--ink); color:#cbd5e1; border-top:4px solid var(--gold); padding:32px 18px; margin-top:34px; }
+    .ft { max-width:1120px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:20px; }
+    footer a { display:block; color:#cbd5e1; text-decoration:none; font-size:13.5px; margin-bottom:6px; }
+    footer a:hover { color:var(--gold); }
   </style>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"Kanha Yujalash Private Limited","url":"https://kanhayujalash.in","logo":"https://kanhayujalash.in/logo.png","sameAs":["https://kanhakredit.com"],"telephone":"+91-8109010056","email":"kanhayujalash@gmail.com"}
+  </script>
 </head>
 <body>
   <header>
-    <div>
-      <div class="brand">Kanha Kredit</div>
-      <div class="sub">Kanha Yujalash Pvt. Ltd. • UDYAM-CG-15-0041488</div>
+    <div class="hdr">
+      <a class="brand" href="index.html"><img src="logo.png" alt="Logo" /><div><strong>Kanha Yujalash Pvt. Ltd.</strong><span>UDYAM-CG-15-0041488</span></div></a>
+      <nav>
+        <a class="active" href="index.html">Home</a><a href="about.html">About</a><a href="team.html">Team</a>
+        <a href="products.html">Products</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a>
+        <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Customer App</a>
+      </nav>
     </div>
-    <button class="btn-sm" id="langBtn" type="button">हिंदी / EN</button>
   </header>
-
   <main class="wrap">
     <section class="hero">
-      <span class="badge">LSP &amp; DSA v2</span>
-      <h1 id="heroTitle">Fast, Transparent Loan Matching</h1>
-      <p id="heroSub">Check Personal &amp; Business Loan options with digital consent and direct partner routing.</p>
-    </section>
-
-    <section class="card" id="applyCard">
-      <h2 id="formTitle">Loan Eligibility Form</h2>
-      <form id="loanForm">
-        <div class="grid">
-          <div>
-            <label for="fullName">Full Name</label>
-            <input id="fullName" name="fullName" type="text" required placeholder="Enter full name" />
-          </div>
-          <div>
-            <label for="phone">Mobile Number</label>
-            <input id="phone" name="phone" type="tel" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile" />
-          </div>
-          <div>
-            <label for="loanType">Loan Type</label>
-            <select id="loanType" name="loanType">
-              <option value="PL">Personal Loan (PL)</option>
-              <option value="BL">Business Loan (BL)</option>
-            </select>
-          </div>
-          <div>
-            <label for="amount">Required Amount (₹)</label>
-            <input id="amount" name="amount" type="number" min="25000" step="5000" required placeholder="e.g. 200000" />
-          </div>
-          <div>
-            <label for="city">City / District</label>
-            <input id="city" name="city" type="text" required placeholder="e.g. Rajnandgaon / Dongargarh" />
-          </div>
-          <div>
-            <label for="income">Monthly Income / Turnover (₹)</label>
-            <input id="income" name="income" type="number" min="10000" step="1000" required placeholder="e.g. 35000" />
-          </div>
+      <div>
+        <div style="color:#fde047;font-size:12px;font-weight:800;text-transform:uppercase;">Incorporated Oct 5, 2026 &bull; Chhattisgarh</div>
+        <h1>Kanha Yujalash Private Limited</h1>
+        <p style="color:#dbeafe;">Dual-engine financial enterprise uniting our LSP/DSA Online App (<strong>kanhakredit.com</strong>) with Microfinance BC (JLG Loans) across Chhattisgarh.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+          <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Kanha Kredit - Customer App</a>
+          <a class="btn-ghost" href="about.html">About Company</a>
         </div>
-
-        <label class="consent">
-          <input id="consentCheck" type="checkbox" required />
-          <span>
-            I authorize Kanha Yujalash Pvt. Ltd. (kanhayujalash.in) and its lending partners to process my inquiry,
-            verify eligibility, and contact me regarding my loan request.
-          </span>
-        </label>
-
-        <button class="btn-primary" type="submit">Check Eligible Partners</button>
-      </form>
-
-      <div class="status" id="statusBox"></div>
+      </div>
+      <div class="logo-box"><img src="logo.png" alt="Kanha Yujalash Emblem" /><div style="font-size:12px;font-weight:700;color:var(--royal);margin-top:8px;">Official Brand Mark</div></div>
     </section>
-
-    <section class="card" id="partnersCard" style="display:none;">
-      <h2>Matched Lending Partners</h2>
-      <div class="partners" id="partnerList"></div>
+    <section class="card">
+      <h2 style="margin:0 0 12px;">Two Business Strategies</h2>
+      <div class="grid-2">
+        <div class="box"><h3>1. LSP / DSA Online App</h3><p style="margin:0;color:var(--muted);">Digital onboarding, consent capture, and partner routing via <strong>kanhakredit.com</strong>.</p></div>
+        <div class="box"><h3>2. Microfinance BC (JLG Loans)</h3><p style="margin:0;color:var(--muted);">Group-based Joint Liability Group (JLG) lending and field operations active in Chhattisgarh.</p></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="grid-4">
+        <div class="box"><div class="kpi">2 Engines</div><div style="color:var(--muted);font-size:13px;">App + BC Model</div></div>
+        <div class="box"><div class="kpi">7 Leaders</div><div style="color:var(--muted);font-size:13px;">Executive Team</div></div>
+        <div class="box"><div class="kpi">CG Active</div><div style="color:var(--muted);font-size:13px;">Dongargarh &amp; Rajnandgaon</div></div>
+        <div class="box"><div class="kpi">UDYAM-CG</div><div style="color:var(--muted);font-size:13px;">15-0041488</div></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2 style="margin:0 0 6px;">Executive Leadership Snapshot</h2>
+      <div class="chips">
+        <span class="chip">Rajesh Kumar Dewangan (CEO)</span><span class="chip">Jagmohan Dewangan (CFO &amp; Director)</span>
+        <span class="chip">Yuvraj Dewangan (CTO &amp; Director)</span><span class="chip">Laxminarayan Sahu (COO)</span>
+        <span class="chip">Bhishekh Kumar (Head of Business &amp; Development)</span><span class="chip">Shubham Yadav (Head of Admin &amp; Compliance)</span>
+        <span class="chip">Rajeshwari Dewangan (Head of HR)</span>
+      </div>
+    </section>
+    <section class="bridge">
+      <div><h2 style="margin:0;color:var(--emerald);">Kanha Kredit - Customer App</h2><p style="margin:4px 0 0;color:#065f46;">Direct loan routing and tracking at <strong>kanhakredit.com</strong>.</p></div>
+      <a class="btn-gold" href="https://kanhakredit.com/" rel="noopener">Launch App &rarr;</a>
     </section>
   </main>
-
-  <nav class="bottom-nav">
-    <button class="active" data-nav="apply" type="button">Apply</button>
-    <button data-nav="partners" type="button">Partners</button>
-    <a href="https://kanhayujalash.in" style="text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;">Company</a>
-  </nav>
-
   <footer>
-    Kanha Yujalash Pvt. Ltd. • Shop No. 01, Ward No. 16, Dongargarh, Rajnandgaon, CG • 8109010056
+    <div class="ft">
+      <div><img src="logo.png" alt="Logo" style="width:50px;background:#fff;border-radius:8px;padding:4px;" /><div style="color:#fff;font-weight:800;margin-top:8px;">Kanha Yujalash Pvt. Ltd.</div><div style="font-size:12.5px;">UDYAM-CG-15-0041488</div></div>
+      <div><a href="index.html">Home</a><a href="about.html">About</a><a href="team.html">Team</a><a href="products.html">Products</a><a href="careers.html">Careers</a><a href="contact.html">Contact Us</a></div>
+      <div><a href="https://kanhakredit.com/" rel="noopener">Kanha Kredit - Customer App</a><a href="tel:+918109010056">8109010056</a><a href="mailto:kanhayujalash@gmail.com">kanhayujalash@gmail.com</a></div>
+    </div>
   </footer>
-
-  <script>
-    const DRAFT_KEY = 'kanhakredit_v2_draft';
-    const PARTNER_REF = 'MMP-1873ae8c';
-    const form = document.getElementById('loanForm');
-    const statusBox = document.getElementById('statusBox');
-    const partnersCard = document.getElementById('partnersCard');
-    const partnerList = document.getElementById('partnerList');
-    const langBtn = document.getElementById('langBtn');
-
-    let isHindi = false;
-    langBtn.addEventListener('click', () => {
-      isHindi = !isHindi;
-      document.getElementById('heroTitle').textContent = isHindi
-        ? 'तेज़ और पारदर्शी लोन विकल्प'
-        : 'Fast, Transparent Loan Matching';
-      document.getElementById('heroSub').textContent = isHindi
-        ? 'पर्सनल और बिज़नेस लोन के लिए डिजिटल सहमति के साथ सही पार्टनर चुनें।'
-        : 'Check Personal & Business Loan options with digital consent and direct partner routing.';
-      document.getElementById('formTitle').textContent = isHindi
-        ? 'लोन पात्रता फ़ॉर्म'
-        : 'Loan Eligibility Form';
-    });
-
-    // Restore draft
-    try {
-      const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
-      Object.entries(saved).forEach(([k, v]) => {
-        if (form.elements[k]) form.elements[k].value = v;
-      });
-    } catch (_) {}
-
-    // Save draft on input
-    form.addEventListener('input', () => {
-      const data = {};
-      Array.from(form.elements).forEach((el) => {
-        if (el.name && el.type !== 'checkbox') data[el.name] = el.value;
-      });
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
-    });
-
-    function renderPartners(loanType) {
-      const catalog = loanType === 'BL'
-        ? [
-            { name: 'Business Growth Line', tag: 'BL • Unsecured', url: `https://kanhakredit.com/?product=BL&ref=${PARTNER_REF}` },
-            { name: 'MSME Working Capital', tag: 'BL • Fast Track', url: `https://kanhakredit.com/?product=BL_MSME&ref=${PARTNER_REF}` }
-          ]
-        : [
-            { name: 'Salaried Personal Loan', tag: 'PL • Instant', url: `https://kanhakredit.com/?product=PL&ref=${PARTNER_REF}` },
-            { name: 'Flexi Credit Option', tag: 'PL • Low EMI', url: `https://kanhakredit.com/?product=PL_FLEXI&ref=${PARTNER_REF}` }
-          ];
-
-      partnerList.innerHTML = catalog.map((p) => `
-        <div class="partner">
-          <div>
-            <div style="font-weight:800;">${p.name}</div>
-            <div style="font-size:12px;color:var(--muted);">${p.tag}</div>
-          </div>
-          <a href="${p.url}" rel="noopener noreferrer">Continue</a>
-        </div>
-      `).join('');
-      partnersCard.style.display = 'block';
-    }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const loanType = form.loanType.value;
-      const payload = {
-        fullName: form.fullName.value.trim(),
-        phone: form.phone.value.trim(),
-        loanType,
-        amount: Number(form.amount.value),
-        city: form.city.value.trim(),
-        income: Number(form.income.value),
-        consentAt: new Date().toISOString()
-      };
-      localStorage.setItem('kanhakredit_v2_last_lead', JSON.stringify(payload));
-      statusBox.style.display = 'block';
-      statusBox.textContent = `Draft & consent recorded locally for ${payload.fullName} (${payload.loanType} • ₹${payload.amount.toLocaleString('en-IN')}). Connect Firebase SDK next to sync leads & consent_logs.`;
-      renderPartners(loanType);
-      partnersCard.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    document.querySelectorAll('.bottom-nav button[data-nav]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (btn.dataset.nav === 'partners') {
-          renderPartners(form.loanType?.value || 'PL');
-          partnersCard.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          document.getElementById('applyCard').scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
-      });
-    }
-  </script>
 </body>
 </html>
