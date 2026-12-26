@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanha Kredit Admin</title>
+  <title>Kanha Kredit Admin — RBAC Console</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root { --navy:#0b1736; --royal:#143a7b; --gold:#f5b700; --bg:#f4f6fa; --line:#dbe3ef; --muted:#475569; }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--navy); }
     .hdr { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 3px solid var(--gold); }
-    .chip { background: rgba(255,255,255,.12); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .chip { background: rgba(255,255,255,.14); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .chip.gold { background: var(--gold); color: var(--navy); }
-    .wrap { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
+    .wrap { max-width: 1200px; margin: 18px auto; padding: 0 16px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--royal); border-radius: 12px; padding: 14px; }
     .kpi .val { font-size: 24px; font-weight: 900; margin-top: 4px; }
@@ -20,24 +20,24 @@
     .nav-tabs button { border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 10px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; }
     .nav-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: center; }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: var(--muted); }
-    .btn { border: 0; border-radius: 9px; padding: 10px 15px; font-weight: 800; cursor: pointer; }
+    .btn { border: 0; border-radius: 9px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-dark { background: var(--navy); color: #fff; }
     .hidden { display: none !important; }
-    select { padding: 6px 8px; border-radius: 7px; border: 1px solid #cbd5e1; }
+    select, input { padding: 7px 9px; border-radius: 8px; border: 1px solid #cbd5e1; }
   </style>
 </head>
 <body>
   <header class="hdr">
     <div>
       <div style="font-weight:900;font-size:17px;">Kanha Kredit Admin</div>
-      <div style="font-size:11.5px;opacity:.8;">Kanha Yujalash Pvt. Ltd. &bull; Restricted Portal</div>
+      <div style="font-size:11.5px;opacity:.8;">Super Admin + Head 1 / Head 2 / Head 3 RBAC</div>
     </div>
-    <div id="adminMeta" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+    <div id="adminBadges" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button id="adminLogout" class="btn btn-gold hidden" type="button">Logout</button>
     </div>
   </header>
@@ -45,71 +45,67 @@
   <main id="adminLogin" class="wrap" style="max-width:460px;">
     <div class="panel" style="text-align:center;">
       <h2 style="margin:0 0 8px;">Admin Google Sign-In</h2>
-      <p style="color:var(--muted);font-size:13.5px;">Sirf approved team Google IDs ko access milega.</p>
+      <p style="color:var(--muted);font-size:13.5px;">Sirf 1 Super Admin aur approved Heads (1, 2, 3) login kar sakte hain.</p>
       <button id="adminGoogleBtn" class="btn btn-dark" style="width:100%;" type="button">Continue with Google</button>
       <div id="adminErr" style="color:#b91c1c;font-weight:700;margin-top:12px;font-size:13px;"></div>
     </div>
   </main>
 
-  <main id="adminDashboard" class="wrap hidden">
+  <main id="adminShell" class="wrap hidden">
     <div class="kpis">
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL APPLICATIONS</div><div id="kpiApps" class="val">0</div></div>
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kpiVol" class="val">&#8377;0</div></div>
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kpiUsers" class="val">0</div></div>
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ADMIN TEAM</div><div id="kpiTeam" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL APPLICATIONS</div><div id="kApps" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kVol" class="val">&#8377;0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kUsers" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">YOUR LEVEL</div><div id="kLevel" class="val">—</div></div>
     </div>
 
     <div class="nav-tabs">
-      <button class="active" onclick="openAdminTab('secReports', this)">All Reports</button>
-      <button onclick="openAdminTab('secUsers', this)">Users</button>
-      <button onclick="openAdminTab('secOperations', this)">Operations</button>
-      <button onclick="openAdminTab('secTeam', this)">Hierarchy &amp; Team</button>
+      <button id="tabReports" data-perm="canViewReports" onclick="openTab('secReports', this)">All Reports</button>
+      <button id="tabUsers" data-perm="canViewUsers" onclick="openTab('secUsers', this)">Users</button>
+      <button id="tabOps" data-perm="canViewOperations" onclick="openTab('secOps', this)">Operations</button>
+      <button id="tabTeam" data-perm="canViewTeam" onclick="openTab('secTeam', this)">Hierarchy &amp; Team</button>
     </div>
 
-    <!-- 1. ALL REPORTS (DONUT CHARTS) -->
-    <section id="secReports" class="panel">
-      <h2 style="margin:0 0 14px;">All Reports — Donut Overview</h2>
+    <!-- ALL REPORTS (DONUT CHARTS) -->
+    <section id="secReports" class="panel hidden">
+      <h2 style="margin:0 0 14px;">All Reports — Donut Charts</h2>
       <div class="chart-grid">
-        <div style="max-width:340px;margin:0 auto;width:100%;">
-          <canvas id="categoryDonut"></canvas>
-        </div>
-        <div style="max-width:340px;margin:0 auto;width:100%;">
-          <canvas id="statusDonut"></canvas>
-        </div>
+        <div style="max-width:340px;margin:0 auto;width:100%;"><canvas id="donutCat"></canvas></div>
+        <div style="max-width:340px;margin:0 auto;width:100%;"><canvas id="donutStatus"></canvas></div>
       </div>
     </section>
 
-    <!-- 2. USERS (KITNE LOG LOGIN KIYE) -->
+    <!-- USERS -->
     <section id="secUsers" class="panel hidden">
-      <h2 style="margin:0 0 12px;">Logged-In Users (<span id="usersCountText">0</span>)</h2>
+      <h2 style="margin:0 0 12px;">Users Logged In (<span id="usersTotal">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table><thead><tr><th>Name</th><th>Email</th><th>UID</th></tr></thead><tbody id="usersBody"></tbody></table>
+      </div>
+    </section>
+
+    <!-- OPERATIONS -->
+    <section id="secOps" class="panel hidden">
+      <h2 style="margin:0 0 12px;">Operations — Form Submissions</h2>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Name</th><th>Email</th><th>UID</th></tr></thead>
-          <tbody id="usersTbody"></tbody>
+          <thead><tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr></thead>
+          <tbody id="opsBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- 3. OPERATIONS (NORMAL FORM SUBMISSIONS) -->
-    <section id="secOperations" class="panel hidden">
-      <h2 style="margin:0 0 12px;">Operations — Loan Form Submissions</h2>
+    <!-- HIERARCHY & TEAM + SUPER ADMIN ACCESS MATRIX -->
+    <section id="secTeam" class="panel hidden">
+      <h2 style="margin:0 0 12px;">Hierarchy &amp; Team (Super Admin + Head 1, 2, 3)</h2>
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr>
+            <tr>
+              <th>Head / Role</th><th>Name</th><th>Email</th>
+              <th>Reports</th><th>Users</th><th>Ops</th><th>Edit Status</th><th>Save</th>
+            </tr>
           </thead>
-          <tbody id="opsTbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 4. HIERARCHY & TEAM -->
-    <section id="secTeam" class="panel hidden">
-      <h2 style="margin:0 0 12px;">Hierarchy &amp; Team (Admin Panel Users)</h2>
-      <div style="overflow-x:auto;">
-        <table>
-          <thead><tr><th>Name</th><th>Role</th><th>Office / Scope</th><th>Email</th><th>Status</th></tr></thead>
-          <tbody id="teamTbody"></tbody>
+          <tbody id="teamBody"></tbody>
         </table>
       </div>
     </section>
@@ -118,7 +114,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "REPLACE_API_KEY",
@@ -129,17 +125,17 @@
       appId: "REPLACE_APP_ID"
     };
 
-    // Limited Google IDs allowlist (lowercase)
-    const ALLOWED_ADMINS = [
-      "dewanganyuraj223@gmail.com"
-    ];
+    // Single Super Admin Email
+    const SUPER_ADMIN_EMAIL = "dewanganyuraj223@gmail.com";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let catChart = null, statusChart = null;
+    let currentProfile = null;
+    let isSuperAdmin = false;
+    let chartCat = null, chartStatus = null;
 
     document.getElementById("adminGoogleBtn").addEventListener("click", async () => {
       document.getElementById("adminErr").textContent = "";
@@ -151,111 +147,166 @@
     onAuthStateChanged(auth, async (user) => {
       if (!user) {
         document.getElementById("adminLogin").classList.remove("hidden");
-        document.getElementById("adminDashboard").classList.add("hidden");
+        document.getElementById("adminShell").classList.add("hidden");
         document.getElementById("adminLogout").classList.add("hidden");
         return;
       }
-      const email = (user.email || "").toLowerCase();
-      const teamSnap = await getDoc(doc(db, "users_team", user.uid));
-      const allowed = ALLOWED_ADMINS.includes(email) || (teamSnap.exists() && teamSnap.data().active !== false);
 
-      if (!allowed) {
+      const email = (user.email || "").toLowerCase();
+      const teamSnap = await getDocs(collection(db, "users_team"));
+      const matched = teamSnap.docs.map(d => ({ id: d.id, ...d.data() })).find(m => (m.email || "").toLowerCase() === email);
+
+      isSuperAdmin = email === SUPER_ADMIN_EMAIL.toLowerCase() || matched?.level === "super_admin";
+      if (!isSuperAdmin && (!matched || matched.active === false)) {
         await signOut(auth);
-        document.getElementById("adminErr").textContent = "Access denied: Yeh Google ID admin list mein nahi hai.";
+        document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin ya assigned Head 1/2/3 login kar sakte hain.";
         return;
       }
 
-      const role = teamSnap.exists() ? (teamSnap.data().role || "Super Admin") : "Super Admin";
-      const scope = teamSnap.exists() ? (teamSnap.data().scope || "Head Office") : "Head Office";
-      document.getElementById("adminMeta").insertAdjacentHTML("afterbegin",
-        `<span class="chip">${user.displayName || email}</span><span class="chip gold">${role}</span><span class="chip">${scope}</span>`
+      currentProfile = isSuperAdmin
+        ? { level: "super_admin", label: "Super Admin", canViewReports: true, canViewUsers: true, canViewOperations: true, canViewTeam: true, canEditStatus: true }
+        : {
+            level: matched.level || "head_1",
+            label: matched.label || "Head",
+            canViewReports: Boolean(matched.canViewReports),
+            canViewUsers: Boolean(matched.canViewUsers),
+            canViewOperations: Boolean(matched.canViewOperations),
+            canViewTeam: false,
+            canEditStatus: Boolean(matched.canEditStatus)
+          };
+
+      document.getElementById("adminBadges").insertAdjacentHTML("afterbegin",
+        `<span class="chip">${user.displayName || email}</span><span class="chip gold">${currentProfile.label}</span>`
       );
+      document.getElementById("kLevel").textContent = currentProfile.label;
       document.getElementById("adminLogin").classList.add("hidden");
-      document.getElementById("adminDashboard").classList.remove("hidden");
+      document.getElementById("adminShell").classList.remove("hidden");
       document.getElementById("adminLogout").classList.remove("hidden");
 
-      await loadAllData();
+      applyPermissionsToTabs();
+      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
     });
 
-    window.openAdminTab = (secId, btn) => {
-      ["secReports", "secUsers", "secOperations", "secTeam"].forEach(id =>
+    function applyPermissionsToTabs() {
+      let firstVisibleBtn = null;
+      document.querySelectorAll(".nav-tabs button").forEach(btn => {
+        const key = btn.dataset.perm;
+        const allowed = Boolean(currentProfile[key]);
+        btn.classList.toggle("hidden", !allowed);
+        if (allowed && !firstVisibleBtn) firstVisibleBtn = btn;
+      });
+      if (firstVisibleBtn) {
+        const targetMap = { tabReports: "secReports", tabUsers: "secUsers", tabOps: "secOps", tabTeam: "secTeam" };
+        openTab(targetMap[firstVisibleBtn.id], firstVisibleBtn);
+      }
+    }
+
+    window.openTab = (secId, btn) => {
+      ["secReports", "secUsers", "secOps", "secTeam"].forEach(id =>
         document.getElementById(id).classList.toggle("hidden", id !== secId)
       );
       document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
     };
 
-    async function loadAllData() {
-      const [appsSnap, usersSnap, teamSnap] = await Promise.all([
+    async function hydrateDashboard(teamDocs) {
+      const [appsSnap, usersSnap] = await Promise.all([
         getDocs(collection(db, "loan_applications")),
-        getDocs(collection(db, "users_app")),
-        getDocs(collection(db, "users_team"))
+        getDocs(collection(db, "users_app"))
       ]);
-
       const apps = appsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const team = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-      const totalVol = apps.reduce((s, x) => s + Number(x.amount || 0), 0);
-      document.getElementById("kpiApps").textContent = apps.length;
-      document.getElementById("kpiVol").textContent = "₹" + totalVol.toLocaleString("en-IN");
-      document.getElementById("kpiUsers").textContent = users.length;
-      document.getElementById("kpiTeam").textContent = team.length;
-      document.getElementById("usersCountText").textContent = users.length;
+      const vol = apps.reduce((s, x) => s + Number(x.amount || 0), 0);
+      document.getElementById("kApps").textContent = apps.length;
+      document.getElementById("kVol").textContent = "₹" + vol.toLocaleString("en-IN");
+      document.getElementById("kUsers").textContent = users.length;
+      document.getElementById("usersTotal").textContent = users.length;
 
-      // Donut 1: Personal vs Business
-      const plCount = apps.filter(x => x.category === "personal").length;
-      const blCount = apps.filter(x => x.category === "business").length;
-      if (catChart) catChart.destroy();
-      catChart = new Chart(document.getElementById("categoryDonut"), {
+      // Donuts
+      const pl = apps.filter(x => x.category === "personal").length;
+      const bl = apps.filter(x => x.category === "business").length;
+      if (chartCat) chartCat.destroy();
+      chartCat = new Chart(document.getElementById("donutCat"), {
         type: "doughnut",
-        data: { labels: ["Personal Loan", "Business Loan"], datasets: [{ data: [plCount, blCount], backgroundColor: ["#143a7b", "#f5b700"] }] },
-        options: { plugins: { title: { display: true, text: "Loan Category Split" } } }
+        data: { labels: ["Personal Loan", "Business Loan"], datasets: [{ data: [pl, bl], backgroundColor: ["#143a7b", "#f5b700"] }] },
+        options: { plugins: { title: { display: true, text: "Personal vs Business" } } }
       });
 
-      // Donut 2: Status Split
       const statuses = ["New", "Verified", "Routed", "Rejected"];
-      const sCounts = statuses.map(st => apps.filter(x => (x.status || "New") === st).length);
-      if (statusChart) statusChart.destroy();
-      statusChart = new Chart(document.getElementById("statusDonut"), {
+      if (chartStatus) chartStatus.destroy();
+      chartStatus = new Chart(document.getElementById("donutStatus"), {
         type: "doughnut",
-        data: { labels: statuses, datasets: [{ data: sCounts, backgroundColor: ["#0f766e", "#2563eb", "#16a34a", "#dc2626"] }] },
+        data: {
+          labels: statuses,
+          datasets: [{ data: statuses.map(s => apps.filter(a => (a.status || "New") === s).length), backgroundColor: ["#0f766e", "#2563eb", "#16a34a", "#dc2626"] }]
+        },
         options: { plugins: { title: { display: true, text: "Operations Status" } } }
       });
 
-      // Users Table
-      document.getElementById("usersTbody").innerHTML = users.map(u =>
+      // Users
+      document.getElementById("usersBody").innerHTML = users.map(u =>
         `<tr><td>${u.name || "-"}</td><td>${u.email || "-"}</td><td><code>${u.uid || u.id}</code></td></tr>`
       ).join("") || `<tr><td colspan="3">No logins yet</td></tr>`;
 
-      // Operations Table
-      document.getElementById("opsTbody").innerHTML = apps.map(a => {
+      // Operations
+      document.getElementById("opsBody").innerHTML = apps.map(a => {
         const req = a.category === "business"
-          ? `${a.requirements?.businessName || "-"} | ${a.requirements?.vintage || "-"} | Turnover ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
-          : `${a.requirements?.employment || "-"} | Income ₹${Number(a.requirements?.monthlyIncome || 0).toLocaleString("en-IN")}`;
+          ? `${a.requirements?.businessName || "-"} • ${a.requirements?.vintage || "-"} • ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
+          : `${a.requirements?.employment || "-"} • ₹${Number(a.requirements?.monthlyIncome || 0).toLocaleString("en-IN")}/mo`;
+        const statusCell = currentProfile.canEditStatus
+          ? `<select onchange="updStatus('${a.id}', this.value)">${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
+          : `<span>${a.status || "New"}</span>`;
         return `<tr>
-          <td><strong>${a.applicantName || "-"}</strong><br><span style="color:var(--muted);font-size:12px;">${a.email || ""}</span></td>
-          <td>${(a.category || "personal").toUpperCase()}</td>
+          <td><strong>${a.applicantName || "-"}</strong><br><span style="font-size:12px;color:var(--muted);">${a.email || ""}</span></td>
+          <td>${(a.category || "").toUpperCase()}</td>
           <td>${a.phone || "-"}<br>${a.pan || "-"}</td>
-          <td>&#8377;${Number(a.amount || 0).toLocaleString("en-IN")}</td>
+          <td>₹${Number(a.amount || 0).toLocaleString("en-IN")}</td>
           <td style="font-size:12.5px;">${req}</td>
-          <td>
-            <select onchange="changeStatus('${a.id}', this.value)">
-              ${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}
-            </select>
-          </td>
+          <td>${statusCell}</td>
         </tr>`;
-      }).join("") || `<tr><td colspan="6">No applications yet</td></tr>`;
+      }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
 
-      // Hierarchy & Team Table
-      document.getElementById("teamTbody").innerHTML = team.map(t =>
-        `<tr><td><strong>${t.name || "-"}</strong></td><td>${t.role || "-"}</td><td>${t.scope || "Head Office"}</td><td>${t.email || "-"}</td><td>${t.active === false ? "Inactive" : "Active"}</td></tr>`
-      ).join("") || `<tr><td colspan="5">users_team mein documents seed karein</td></tr>`;
+      // Hierarchy & Team (Super Admin manages Head 1, 2, 3)
+      const headSlots = ["head_1", "head_2", "head_3"].map(lvl => {
+        const found = teamDocs.find(t => t.level === lvl) || { id: lvl, level: lvl, label: lvl.replace("_", " ").toUpperCase(), name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false };
+        return found;
+      });
+
+      document.getElementById("teamBody").innerHTML = headSlots.map(h => `
+        <tr data-lvl="${h.level}">
+          <td><strong>${h.label || h.level}</strong></td>
+          <td><input class="t-name" value="${h.name || ""}" placeholder="Name" ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input class="t-email" value="${h.email || ""}" placeholder="head@gmail.com" ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-rep" ${h.canViewReports ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-usr" ${h.canViewUsers ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-ops" ${h.canViewOperations ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-edt" ${h.canEditStatus ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${h.level}', this.closest('tr'))">Save</button>` : "View Only"}</td>
+        </tr>
+      `).join("");
     }
 
-    window.changeStatus = async (id, status) => {
+    window.updStatus = async (id, status) => {
+      if (!currentProfile?.canEditStatus) return;
       await updateDoc(doc(db, "loan_applications", id), { status });
-      await loadAllData();
+    };
+
+    window.saveHead = async (level, tr) => {
+      if (!isSuperAdmin) return;
+      const payload = {
+        level,
+        label: level === "head_1" ? "Head 1" : level === "head_2" ? "Head 2" : "Head 3",
+        name: tr.querySelector(".t-name").value.trim(),
+        email: tr.querySelector(".t-email").value.trim().toLowerCase(),
+        canViewReports: tr.querySelector(".t-rep").checked,
+        canViewUsers: tr.querySelector(".t-usr").checked,
+        canViewOperations: tr.querySelector(".t-ops").checked,
+        canEditStatus: tr.querySelector(".t-edt").checked,
+        active: true
+      };
+      await setDoc(doc(db, "users_team", level), payload, { merge: true });
+      alert(`${payload.label} permissions saved.`);
     };
   </script>
 </body>
