@@ -3,209 +3,260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | Kanha Kredit — Kanha Yujalash Pvt. Ltd.</title>
-  <meta name="theme-color" content="#07132a" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <title>Kanha Kredit Admin</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    :root{--navy:#07132a;--royal:#143a7b;--gold:#f5b700;--gold-bright:#ffd147;--bg:#eef3fa;--line:#dbe4f0;--muted:#475569;--ok:#0f766e}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--navy)}
-    header{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
-    .brand{display:flex;align-items:center;gap:10px}
-    .brand img{width:40px;height:40px;background:#fff;border-radius:10px;padding:4px;object-fit:contain}
-    .wrap{max-width:1160px;margin:20px auto;padding:0 16px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(7,19,42,.06)}
-    .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:var(--navy);border:0;border-radius:10px;padding:10px 14px;font-weight:900;cursor:pointer}
-    .btn-soft{background:#eff6ff;color:var(--royal);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-    .kpi{background:#f8fafc;border:1px solid var(--line);border-top:4px solid var(--royal);border-radius:12px;padding:14px}
-    .kpi strong{display:block;font-size:24px}
-    input,select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
-    table{width:100%;border-collapse:collapse;font-size:13.5px}
-    th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-    th{background:#f8fafc;font-size:12px;text-transform:uppercase}
-    .auth-box{max-width:420px;margin:48px auto;text-align:center}
+    :root { --navy:#0b1736; --royal:#143a7b; --gold:#f5b700; --bg:#f4f6fa; --line:#dbe3ef; --muted:#475569; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--navy); }
+    .hdr { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 3px solid var(--gold); }
+    .chip { background: rgba(255,255,255,.12); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .chip.gold { background: var(--gold); color: var(--navy); }
+    .wrap { max-width: 1180px; margin: 18px auto; padding: 0 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--royal); border-radius: 12px; padding: 14px; }
+    .kpi .val { font-size: 24px; font-weight: 900; margin-top: 4px; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .nav-tabs button { border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 10px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; }
+    .nav-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: center; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    .btn { border: 0; border-radius: 9px; padding: 10px 15px; font-weight: 800; cursor: pointer; }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .hidden { display: none !important; }
+    select { padding: 6px 8px; border-radius: 7px; border: 1px solid #cbd5e1; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <img src="logo.png" alt="Logo" />
-      <div>
-        <div style="font-weight:900;">Kanha Kredit Admin</div>
-        <div style="font-size:11.5px;color:var(--gold-bright);">UDYAM-CG-15-0041488 &bull; Restricted Desk</div>
-      </div>
+  <header class="hdr">
+    <div>
+      <div style="font-weight:900;font-size:17px;">Kanha Kredit Admin</div>
+      <div style="font-size:11.5px;opacity:.8;">Kanha Yujalash Pvt. Ltd. &bull; Restricted Portal</div>
     </div>
-    <div id="hdrMeta" style="display:none;gap:8px;align-items:center;">
-      <span id="adminBadge" style="font-size:12.5px;font-weight:700;"></span>
-      <button class="btn-soft" id="exportJsonBtn" type="button">Export JSON</button>
-      <button class="btn-gold" id="logoutBtn" type="button">Logout</button>
+    <div id="adminMeta" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button id="adminLogout" class="btn btn-gold hidden" type="button">Logout</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="card auth-box" id="authCard">
-      <h2 style="margin:0 0 8px;">Admin Sign In</h2>
-      <p style="color:var(--muted);font-size:13.5px;">Verify via Firebase Phone OTP. Access requires <code>users_team/{uid}</code> with active admin role.</p>
-      <input id="adminPhone" type="tel" placeholder="10-digit Admin Mobile" style="width:100%;margin-bottom:10px;" />
-      <div id="recaptcha-admin" style="display:flex;justify-content:center;margin-bottom:10px;"></div>
-      <button class="btn-gold" id="sendCodeBtn" style="width:100%;" type="button">Send OTP</button>
-      <div id="otpRow" style="display:none;margin-top:10px;">
-        <input id="adminOtp" type="tel" maxlength="6" placeholder="6-digit OTP" style="width:100%;margin-bottom:10px;" />
-        <button class="btn-gold" id="verifyCodeBtn" style="width:100%;" type="button">Verify &amp; Open Panel</button>
+  <main id="adminLogin" class="wrap" style="max-width:460px;">
+    <div class="panel" style="text-align:center;">
+      <h2 style="margin:0 0 8px;">Admin Google Sign-In</h2>
+      <p style="color:var(--muted);font-size:13.5px;">Sirf approved team Google IDs ko access milega.</p>
+      <button id="adminGoogleBtn" class="btn btn-dark" style="width:100%;" type="button">Continue with Google</button>
+      <div id="adminErr" style="color:#b91c1c;font-weight:700;margin-top:12px;font-size:13px;"></div>
+    </div>
+  </main>
+
+  <main id="adminDashboard" class="wrap hidden">
+    <div class="kpis">
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL APPLICATIONS</div><div id="kpiApps" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kpiVol" class="val">&#8377;0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kpiUsers" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ADMIN TEAM</div><div id="kpiTeam" class="val">0</div></div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="active" onclick="openAdminTab('secReports', this)">All Reports</button>
+      <button onclick="openAdminTab('secUsers', this)">Users</button>
+      <button onclick="openAdminTab('secOperations', this)">Operations</button>
+      <button onclick="openAdminTab('secTeam', this)">Hierarchy &amp; Team</button>
+    </div>
+
+    <!-- 1. ALL REPORTS (DONUT CHARTS) -->
+    <section id="secReports" class="panel">
+      <h2 style="margin:0 0 14px;">All Reports — Donut Overview</h2>
+      <div class="chart-grid">
+        <div style="max-width:340px;margin:0 auto;width:100%;">
+          <canvas id="categoryDonut"></canvas>
+        </div>
+        <div style="max-width:340px;margin:0 auto;width:100%;">
+          <canvas id="statusDonut"></canvas>
+        </div>
       </div>
-      <div id="authErr" style="color:#b91c1c;font-size:13px;font-weight:700;margin-top:10px;"></div>
     </section>
 
-    <section id="panelSec" style="display:none;">
-      <div class="card kpis">
-        <div class="kpi"><strong id="kTotal">0</strong><span>Total Leads</span></div>
-        <div class="kpi"><strong id="kSubmitted">0</strong><span>Submitted</span></div>
-        <div class="kpi"><strong id="kReview">0</strong><span>In Review</span></div>
-        <div class="kpi"><strong id="kApproved">0</strong><span>Approved</span></div>
+    <!-- 2. USERS (KITNE LOG LOGIN KIYE) -->
+    <section id="secUsers" class="panel hidden">
+      <h2 style="margin:0 0 12px;">Logged-In Users (<span id="usersCountText">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>UID</th></tr></thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
       </div>
+    </section>
 
-      <div class="card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px;">
-          <h3 style="margin:0;">Live Customer Leads Queue</h3>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="searchBox" placeholder="Search name / phone / route..." />
-            <select id="statusFilter">
-              <option value="all">All Status</option>
-              <option value="Submitted">Submitted</option>
-              <option value="In Review">In Review</option>
-              <option value="Approved">Approved</option>
-              <option value="Rejected">Rejected</option>
-            </select>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Customer</th><th>Phone</th><th>CIBIL</th><th>Route</th><th>City</th><th>Status</th></tr>
-            </thead>
-            <tbody id="leadsBody"></tbody>
-          </table>
-        </div>
+    <!-- 3. OPERATIONS (NORMAL FORM SUBMISSIONS) -->
+    <section id="secOperations" class="panel hidden">
+      <h2 style="margin:0 0 12px;">Operations — Loan Form Submissions</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr>
+          </thead>
+          <tbody id="opsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. HIERARCHY & TEAM -->
+    <section id="secTeam" class="panel hidden">
+      <h2 style="margin:0 0 12px;">Hierarchy &amp; Team (Admin Panel Users)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Office / Scope</th><th>Email</th><th>Status</th></tr></thead>
+          <tbody id="teamTbody"></tbody>
+        </table>
       </div>
     </section>
   </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, collection, query, orderBy, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const FIREBASE_CONFIG = {
-      apiKey: "REPLACE_WITH_API_KEY",
-      authDomain: "REPLACE_WITH_AUTH_DOMAIN",
-      projectId: "REPLACE_WITH_PROJECT_ID",
-      storageBucket: "REPLACE_WITH_STORAGE_BUCKET",
-      messagingSenderId: "REPLACE_WITH_SENDER_ID",
-      appId: "REPLACE_WITH_APP_ID"
+    const firebaseConfig = {
+      apiKey: "REPLACE_API_KEY",
+      authDomain: "REPLACE_AUTH_DOMAIN",
+      projectId: "REPLACE_PROJECT_ID",
+      storageBucket: "REPLACE_STORAGE_BUCKET",
+      messagingSenderId: "REPLACE_SENDER_ID",
+      appId: "REPLACE_APP_ID"
     };
 
-    const app = initializeApp(FIREBASE_CONFIG);
+    // Limited Google IDs allowlist (lowercase)
+    const ALLOWED_ADMINS = [
+      "dewanganyuraj223@gmail.com"
+    ];
+
+    const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-    let confirmRef = null;
-    let allLeads = [];
-    let unsub = null;
+    let catChart = null, statusChart = null;
 
-    const showErr = (m) => { document.getElementById("authErr").textContent = m || ""; };
-
-    document.getElementById("sendCodeBtn").addEventListener("click", async () => {
-      showErr("");
-      const d = document.getElementById("adminPhone").value.replace(/\D/g, "");
-      if (d.length < 10) return showErr("Valid 10-digit mobile number dalein.");
-      try {
-        if (!window.__adminRecaptcha) window.__adminRecaptcha = new RecaptchaVerifier(auth, "recaptcha-admin", { size: "normal" });
-        confirmRef = await signInWithPhoneNumber(auth, "+91" + d.slice(-10), window.__adminRecaptcha);
-        document.getElementById("otpRow").style.display = "block";
-      } catch (e) { showErr(e.message); }
+    document.getElementById("adminGoogleBtn").addEventListener("click", async () => {
+      document.getElementById("adminErr").textContent = "";
+      try { await signInWithPopup(auth, provider); }
+      catch (e) { document.getElementById("adminErr").textContent = e.message; }
     });
-
-    document.getElementById("verifyCodeBtn").addEventListener("click", async () => {
-      showErr("");
-      const code = document.getElementById("adminOtp").value.trim();
-      if (!confirmRef || code.length < 6) return showErr("6-digit OTP dalein.");
-      try { await confirmRef.confirm(code); } catch (e) { showErr(e.message); }
-    });
-
-    function renderTable() {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const st = document.getElementById("statusFilter").value;
-      const rows = allLeads.filter(r => {
-        const matchSt = st === "all" || (r.status || "Submitted") === st;
-        const text = `${r.customerName || ""} ${r.phone || ""} ${r.routeName || ""} ${r.city || ""}`.toLowerCase();
-        return matchSt && (!q || text.includes(q));
-      });
-
-      document.getElementById("kTotal").textContent = String(allLeads.length);
-      document.getElementById("kSubmitted").textContent = String(allLeads.filter(x => (x.status || "Submitted") === "Submitted").length);
-      document.getElementById("kReview").textContent = String(allLeads.filter(x => x.status === "In Review").length);
-      document.getElementById("kApproved").textContent = String(allLeads.filter(x => x.status === "Approved").length);
-
-      document.getElementById("leadsBody").innerHTML = rows.map(r => `
-        <tr>
-          <td><strong>${r.customerName || "Customer"}</strong></td>
-          <td>${r.phone || "-"}</td>
-          <td><strong>${r.cibil || "KN"}</strong></td>
-          <td>${r.routeName || "-"}</td>
-          <td>${r.city || "-"}</td>
-          <td>
-            <select data-id="${r.id}" class="st-sel">
-              ${["Submitted","In Review","Approved","Rejected"].map(opt => `<option ${((r.status||"Submitted")===opt)?"selected":""}>${opt}</option>`).join("")}
-            </select>
-          </td>
-        </tr>
-      `).join("");
-
-      document.querySelectorAll(".st-sel").forEach(sel => {
-        sel.addEventListener("change", async () => {
-          await updateDoc(doc(db, "leads", sel.dataset.id), { status: sel.value });
-        });
-      });
-    }
+    document.getElementById("adminLogout").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, async (user) => {
-      if (unsub) { unsub(); unsub = null; }
       if (!user) {
-        document.getElementById("authCard").style.display = "block";
-        document.getElementById("panelSec").style.display = "none";
-        document.getElementById("hdrMeta").style.display = "none";
+        document.getElementById("adminLogin").classList.remove("hidden");
+        document.getElementById("adminDashboard").classList.add("hidden");
+        document.getElementById("adminLogout").classList.add("hidden");
         return;
       }
+      const email = (user.email || "").toLowerCase();
       const teamSnap = await getDoc(doc(db, "users_team", user.uid));
-      const role = teamSnap.exists() ? teamSnap.data().role : "";
-      const active = teamSnap.exists() && teamSnap.data().status === "active";
-      if (!active || !["super_admin", "admin"].includes(role)) {
-        showErr("Access denied: UID " + user.uid + " is not an active admin in users_team.");
+      const allowed = ALLOWED_ADMINS.includes(email) || (teamSnap.exists() && teamSnap.data().active !== false);
+
+      if (!allowed) {
         await signOut(auth);
+        document.getElementById("adminErr").textContent = "Access denied: Yeh Google ID admin list mein nahi hai.";
         return;
       }
-      document.getElementById("authCard").style.display = "none";
-      document.getElementById("panelSec").style.display = "block";
-      document.getElementById("hdrMeta").style.display = "flex";
-      document.getElementById("adminBadge").textContent = `${teamSnap.data().name || "Admin"} (${role})`;
 
-      unsub = onSnapshot(query(collection(db, "leads"), orderBy("createdAt", "desc")), (qs) => {
-        allLeads = qs.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderTable();
+      const role = teamSnap.exists() ? (teamSnap.data().role || "Super Admin") : "Super Admin";
+      const scope = teamSnap.exists() ? (teamSnap.data().scope || "Head Office") : "Head Office";
+      document.getElementById("adminMeta").insertAdjacentHTML("afterbegin",
+        `<span class="chip">${user.displayName || email}</span><span class="chip gold">${role}</span><span class="chip">${scope}</span>`
+      );
+      document.getElementById("adminLogin").classList.add("hidden");
+      document.getElementById("adminDashboard").classList.remove("hidden");
+      document.getElementById("adminLogout").classList.remove("hidden");
+
+      await loadAllData();
+    });
+
+    window.openAdminTab = (secId, btn) => {
+      ["secReports", "secUsers", "secOperations", "secTeam"].forEach(id =>
+        document.getElementById(id).classList.toggle("hidden", id !== secId)
+      );
+      document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    };
+
+    async function loadAllData() {
+      const [appsSnap, usersSnap, teamSnap] = await Promise.all([
+        getDocs(collection(db, "loan_applications")),
+        getDocs(collection(db, "users_app")),
+        getDocs(collection(db, "users_team"))
+      ]);
+
+      const apps = appsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const team = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+      const totalVol = apps.reduce((s, x) => s + Number(x.amount || 0), 0);
+      document.getElementById("kpiApps").textContent = apps.length;
+      document.getElementById("kpiVol").textContent = "₹" + totalVol.toLocaleString("en-IN");
+      document.getElementById("kpiUsers").textContent = users.length;
+      document.getElementById("kpiTeam").textContent = team.length;
+      document.getElementById("usersCountText").textContent = users.length;
+
+      // Donut 1: Personal vs Business
+      const plCount = apps.filter(x => x.category === "personal").length;
+      const blCount = apps.filter(x => x.category === "business").length;
+      if (catChart) catChart.destroy();
+      catChart = new Chart(document.getElementById("categoryDonut"), {
+        type: "doughnut",
+        data: { labels: ["Personal Loan", "Business Loan"], datasets: [{ data: [plCount, blCount], backgroundColor: ["#143a7b", "#f5b700"] }] },
+        options: { plugins: { title: { display: true, text: "Loan Category Split" } } }
       });
-    });
 
-    document.getElementById("searchBox").addEventListener("input", renderTable);
-    document.getElementById("statusFilter").addEventListener("change", renderTable);
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(allLeads, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "kanhakredit-leads-export.json";
-      a.click();
-    });
+      // Donut 2: Status Split
+      const statuses = ["New", "Verified", "Routed", "Rejected"];
+      const sCounts = statuses.map(st => apps.filter(x => (x.status || "New") === st).length);
+      if (statusChart) statusChart.destroy();
+      statusChart = new Chart(document.getElementById("statusDonut"), {
+        type: "doughnut",
+        data: { labels: statuses, datasets: [{ data: sCounts, backgroundColor: ["#0f766e", "#2563eb", "#16a34a", "#dc2626"] }] },
+        options: { plugins: { title: { display: true, text: "Operations Status" } } }
+      });
+
+      // Users Table
+      document.getElementById("usersTbody").innerHTML = users.map(u =>
+        `<tr><td>${u.name || "-"}</td><td>${u.email || "-"}</td><td><code>${u.uid || u.id}</code></td></tr>`
+      ).join("") || `<tr><td colspan="3">No logins yet</td></tr>`;
+
+      // Operations Table
+      document.getElementById("opsTbody").innerHTML = apps.map(a => {
+        const req = a.category === "business"
+          ? `${a.requirements?.businessName || "-"} | ${a.requirements?.vintage || "-"} | Turnover ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
+          : `${a.requirements?.employment || "-"} | Income ₹${Number(a.requirements?.monthlyIncome || 0).toLocaleString("en-IN")}`;
+        return `<tr>
+          <td><strong>${a.applicantName || "-"}</strong><br><span style="color:var(--muted);font-size:12px;">${a.email || ""}</span></td>
+          <td>${(a.category || "personal").toUpperCase()}</td>
+          <td>${a.phone || "-"}<br>${a.pan || "-"}</td>
+          <td>&#8377;${Number(a.amount || 0).toLocaleString("en-IN")}</td>
+          <td style="font-size:12.5px;">${req}</td>
+          <td>
+            <select onchange="changeStatus('${a.id}', this.value)">
+              ${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="6">No applications yet</td></tr>`;
+
+      // Hierarchy & Team Table
+      document.getElementById("teamTbody").innerHTML = team.map(t =>
+        `<tr><td><strong>${t.name || "-"}</strong></td><td>${t.role || "-"}</td><td>${t.scope || "Head Office"}</td><td>${t.email || "-"}</td><td>${t.active === false ? "Inactive" : "Active"}</td></tr>`
+      ).join("") || `<tr><td colspan="5">users_team mein documents seed karein</td></tr>`;
+    }
+
+    window.changeStatus = async (id, status) => {
+      await updateDoc(doc(db, "loan_applications", id), { status });
+      await loadAllData();
+    };
   </script>
 </body>
 </html>
