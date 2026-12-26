@@ -12,8 +12,8 @@
     .hdr { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 3px solid var(--gold); }
     .chip { background: rgba(255,255,255,.14); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .chip.gold { background: var(--gold); color: var(--navy); }
-    .wrap { max-width: 1200px; margin: 18px auto; padding: 0 16px; }
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .wrap { max-width: 1220px; margin: 18px auto; padding: 0 16px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--royal); border-radius: 12px; padding: 14px; }
     .kpi .val { font-size: 24px; font-weight: 900; margin-top: 4px; }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -21,21 +21,25 @@
     .nav-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .lender-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: var(--muted); }
     .btn { border: 0; border-radius: 9px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
     .btn-gold { background: var(--gold); color: var(--navy); }
     .btn-dark { background: var(--navy); color: #fff; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-soft { background: #e2e8f0; color: var(--navy); }
     .hidden { display: none !important; }
-    select, input { padding: 7px 9px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    select, input { padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; width: 100%; }
+    td select { width: auto; }
   </style>
 </head>
 <body>
   <header class="hdr">
     <div>
       <div style="font-weight:900;font-size:17px;">Kanha Kredit Admin</div>
-      <div style="font-size:11.5px;opacity:.8;">Super Admin + Head 1 / Head 2 / Head 3 RBAC</div>
+      <div style="font-size:11.5px;opacity:.8;">Super Admin + Head 1 / Head 2 / Head 3 + Lenders Manager</div>
     </div>
     <div id="adminBadges" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button id="adminLogout" class="btn btn-gold hidden" type="button">Logout</button>
@@ -56,6 +60,7 @@
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL APPLICATIONS</div><div id="kApps" class="val">0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kVol" class="val">&#8377;0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kUsers" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ACTIVE LENDERS</div><div id="kLenders" class="val">0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">YOUR LEVEL</div><div id="kLevel" class="val">—</div></div>
     </div>
 
@@ -64,9 +69,9 @@
       <button id="tabUsers" data-perm="canViewUsers" onclick="openTab('secUsers', this)">Users</button>
       <button id="tabOps" data-perm="canViewOperations" onclick="openTab('secOps', this)">Operations</button>
       <button id="tabTeam" data-perm="canViewTeam" onclick="openTab('secTeam', this)">Hierarchy &amp; Team</button>
+      <button id="tabLenders" data-perm="canManageLenders" onclick="openTab('secLenders', this)">Lenders</button>
     </div>
 
-    <!-- ALL REPORTS (DONUT CHARTS) -->
     <section id="secReports" class="panel hidden">
       <h2 style="margin:0 0 14px;">All Reports — Donut Charts</h2>
       <div class="chart-grid">
@@ -75,7 +80,6 @@
       </div>
     </section>
 
-    <!-- USERS -->
     <section id="secUsers" class="panel hidden">
       <h2 style="margin:0 0 12px;">Users Logged In (<span id="usersTotal">0</span>)</h2>
       <div style="overflow-x:auto;">
@@ -83,7 +87,6 @@
       </div>
     </section>
 
-    <!-- OPERATIONS -->
     <section id="secOps" class="panel hidden">
       <h2 style="margin:0 0 12px;">Operations — Form Submissions</h2>
       <div style="overflow-x:auto;">
@@ -94,7 +97,6 @@
       </div>
     </section>
 
-    <!-- HIERARCHY & TEAM + SUPER ADMIN ACCESS MATRIX -->
     <section id="secTeam" class="panel hidden">
       <h2 style="margin:0 0 12px;">Hierarchy &amp; Team (Super Admin + Head 1, 2, 3)</h2>
       <div style="overflow-x:auto;">
@@ -109,23 +111,44 @@
         </table>
       </div>
     </section>
+
+    <!-- SUPER ADMIN: LENDERS ADD / TOGGLE / REMOVE -->
+    <section id="secLenders" class="panel hidden">
+      <h2 style="margin:0 0 12px;">Lenders Manager (Add / Remove Partner Links)</h2>
+      <form id="lenderForm" class="lender-form">
+        <input id="lName" required placeholder="Lender Name (e.g. HDFC / Bajaj)" />
+        <select id="lCategory">
+          <option value="personal">Personal Loan</option>
+          <option value="business">Business Loan</option>
+          <option value="both">Both (Personal + Business)</option>
+        </select>
+        <input id="lUrl" type="url" required placeholder="https://partner-referral-url" />
+        <button class="btn btn-gold" type="submit">+ Add Lender</button>
+      </form>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Lender Name</th><th>Category</th><th>URL</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="lendersBody"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "REPLACE_API_KEY",
-      authDomain: "REPLACE_AUTH_DOMAIN",
-      projectId: "REPLACE_PROJECT_ID",
-      storageBucket: "REPLACE_STORAGE_BUCKET",
-      messagingSenderId: "REPLACE_SENDER_ID",
-      appId: "REPLACE_APP_ID"
+      apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
+      authDomain: "kanhakredit.firebaseapp.com",
+      projectId: "kanhakredit",
+      storageBucket: "kanhakredit.firebasestorage.app",
+      messagingSenderId: "1072843934824",
+      appId: "1:1072843934824:web:56f7bb40c4bad2dcdc3fdd",
+      measurementId: "G-H0GH68M4WN"
     };
 
-    // Single Super Admin Email
     const SUPER_ADMIN_EMAIL = "dewanganyuraj223@gmail.com";
 
     const app = initializeApp(firebaseConfig);
@@ -154,7 +177,8 @@
 
       const email = (user.email || "").toLowerCase();
       const teamSnap = await getDocs(collection(db, "users_team"));
-      const matched = teamSnap.docs.map(d => ({ id: d.id, ...d.data() })).find(m => (m.email || "").toLowerCase() === email);
+      const teamDocs = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
 
       isSuperAdmin = email === SUPER_ADMIN_EMAIL.toLowerCase() || matched?.level === "super_admin";
       if (!isSuperAdmin && (!matched || matched.active === false)) {
@@ -164,7 +188,16 @@
       }
 
       currentProfile = isSuperAdmin
-        ? { level: "super_admin", label: "Super Admin", canViewReports: true, canViewUsers: true, canViewOperations: true, canViewTeam: true, canEditStatus: true }
+        ? {
+            level: "super_admin",
+            label: "Super Admin",
+            canViewReports: true,
+            canViewUsers: true,
+            canViewOperations: true,
+            canViewTeam: true,
+            canManageLenders: true,
+            canEditStatus: true
+          }
         : {
             level: matched.level || "head_1",
             label: matched.label || "Head",
@@ -172,11 +205,13 @@
             canViewUsers: Boolean(matched.canViewUsers),
             canViewOperations: Boolean(matched.canViewOperations),
             canViewTeam: false,
+            canManageLenders: false,
             canEditStatus: Boolean(matched.canEditStatus)
           };
 
+      document.getElementById("adminBadges").querySelectorAll(".dynamic-chip").forEach(n => n.remove());
       document.getElementById("adminBadges").insertAdjacentHTML("afterbegin",
-        `<span class="chip">${user.displayName || email}</span><span class="chip gold">${currentProfile.label}</span>`
+        `<span class="chip dynamic-chip">${user.displayName || email}</span><span class="chip gold dynamic-chip">${currentProfile.label}</span>`
       );
       document.getElementById("kLevel").textContent = currentProfile.label;
       document.getElementById("adminLogin").classList.add("hidden");
@@ -184,10 +219,17 @@
       document.getElementById("adminLogout").classList.remove("hidden");
 
       applyPermissionsToTabs();
-      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+      await hydrateDashboard(teamDocs);
     });
 
     function applyPermissionsToTabs() {
+      const targetMap = {
+        tabReports: "secReports",
+        tabUsers: "secUsers",
+        tabOps: "secOps",
+        tabTeam: "secTeam",
+        tabLenders: "secLenders"
+      };
       let firstVisibleBtn = null;
       document.querySelectorAll(".nav-tabs button").forEach(btn => {
         const key = btn.dataset.perm;
@@ -195,14 +237,11 @@
         btn.classList.toggle("hidden", !allowed);
         if (allowed && !firstVisibleBtn) firstVisibleBtn = btn;
       });
-      if (firstVisibleBtn) {
-        const targetMap = { tabReports: "secReports", tabUsers: "secUsers", tabOps: "secOps", tabTeam: "secTeam" };
-        openTab(targetMap[firstVisibleBtn.id], firstVisibleBtn);
-      }
+      if (firstVisibleBtn) openTab(targetMap[firstVisibleBtn.id], firstVisibleBtn);
     }
 
     window.openTab = (secId, btn) => {
-      ["secReports", "secUsers", "secOps", "secTeam"].forEach(id =>
+      ["secReports", "secUsers", "secOps", "secTeam", "secLenders"].forEach(id =>
         document.getElementById(id).classList.toggle("hidden", id !== secId)
       );
       document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active"));
@@ -210,20 +249,22 @@
     };
 
     async function hydrateDashboard(teamDocs) {
-      const [appsSnap, usersSnap] = await Promise.all([
+      const [appsSnap, usersSnap, lendersSnap] = await Promise.all([
         getDocs(collection(db, "loan_applications")),
-        getDocs(collection(db, "users_app"))
+        getDocs(collection(db, "users_app")),
+        getDocs(collection(db, "partner_lenders"))
       ]);
       const apps = appsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const lenders = lendersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
       const vol = apps.reduce((s, x) => s + Number(x.amount || 0), 0);
       document.getElementById("kApps").textContent = apps.length;
       document.getElementById("kVol").textContent = "₹" + vol.toLocaleString("en-IN");
       document.getElementById("kUsers").textContent = users.length;
+      document.getElementById("kLenders").textContent = lenders.filter(l => l.active !== false).length;
       document.getElementById("usersTotal").textContent = users.length;
 
-      // Donuts
       const pl = apps.filter(x => x.category === "personal").length;
       const bl = apps.filter(x => x.category === "business").length;
       if (chartCat) chartCat.destroy();
@@ -244,12 +285,10 @@
         options: { plugins: { title: { display: true, text: "Operations Status" } } }
       });
 
-      // Users
       document.getElementById("usersBody").innerHTML = users.map(u =>
         `<tr><td>${u.name || "-"}</td><td>${u.email || "-"}</td><td><code>${u.uid || u.id}</code></td></tr>`
       ).join("") || `<tr><td colspan="3">No logins yet</td></tr>`;
 
-      // Operations
       document.getElementById("opsBody").innerHTML = apps.map(a => {
         const req = a.category === "business"
           ? `${a.requirements?.businessName || "-"} • ${a.requirements?.vintage || "-"} • ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
@@ -267,11 +306,12 @@
         </tr>`;
       }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
 
-      // Hierarchy & Team (Super Admin manages Head 1, 2, 3)
-      const headSlots = ["head_1", "head_2", "head_3"].map(lvl => {
-        const found = teamDocs.find(t => t.level === lvl) || { id: lvl, level: lvl, label: lvl.replace("_", " ").toUpperCase(), name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false };
-        return found;
-      });
+      const headSlots = ["head_1", "head_2", "head_3"].map(lvl =>
+        teamDocs.find(t => t.level === lvl) || {
+          id: lvl, level: lvl, label: lvl.replace("_", " ").toUpperCase(),
+          name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false
+        }
+      );
 
       document.getElementById("teamBody").innerHTML = headSlots.map(h => `
         <tr data-lvl="${h.level}">
@@ -285,7 +325,49 @@
           <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${h.level}', this.closest('tr'))">Save</button>` : "View Only"}</td>
         </tr>
       `).join("");
+
+      document.getElementById("lendersBody").innerHTML = lenders.map(l => `
+        <tr>
+          <td><strong>${l.name || "-"}</strong></td>
+          <td>${(l.category || "both").toUpperCase()}</td>
+          <td style="word-break:break-all;"><a href="${l.url}" target="_blank" rel="noopener">${l.url || "-"}</a></td>
+          <td>${l.active === false ? "Inactive" : "Active"}</td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="toggleLender('${l.id}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
+            <button class="btn btn-danger" onclick="removeLender('${l.id}')">Remove</button>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="5">Abhi koi lender add nahi hua hai.</td></tr>`;
     }
+
+    document.getElementById("lenderForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isSuperAdmin) return;
+      await addDoc(collection(db, "partner_lenders"), {
+        name: document.getElementById("lName").value.trim(),
+        category: document.getElementById("lCategory").value,
+        url: document.getElementById("lUrl").value.trim(),
+        active: true,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      const teamSnap = await getDocs(collection(db, "users_team"));
+      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+    });
+
+    window.toggleLender = async (id, nextActive) => {
+      if (!isSuperAdmin) return;
+      await updateDoc(doc(db, "partner_lenders", id), { active: nextActive });
+      const teamSnap = await getDocs(collection(db, "users_team"));
+      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+    };
+
+    window.removeLender = async (id) => {
+      if (!isSuperAdmin) return;
+      await deleteDoc(doc(db, "partner_lenders", id));
+      const teamSnap = await getDocs(collection(db, "users_team"));
+      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+    };
 
     window.updStatus = async (id, status) => {
       if (!currentProfile?.canEditStatus) return;
