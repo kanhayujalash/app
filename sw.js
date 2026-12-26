@@ -1,4 +1,4 @@
-const CACHE_NAME = "kanha-kredit-lsp-v2026-12-27";
+const CACHE_NAME = "kanha-kredit-lsp-v2026-12-27-lenders";
 const CORE_ASSETS = [
   "/",
   "/index.html",
