@@ -1,10 +1,25 @@
 {
-  "name": "Kanha Kredit",
+  "name": "Kanha Kredit — LSP Platform",
   "short_name": "Kanha Kredit",
-  "start_url": "/",
+  "description": "Kanha Yujalash Private Limited (UDYAM-CG-15-0041488) — Digital LSP Loan Routing & Microfinance BC Portal.",
+  "start_url": "/index.html?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#064e3b",
-  "description": "Digital lending & financial distribution PWA by Kanha Yujalash Pvt. Ltd."
+  "orientation": "portrait",
+  "background_color": "#0b1736",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "https://kanhayujalash.in/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://kanhayujalash.in/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
