@@ -33,6 +33,7 @@
     .hidden { display: none !important; }
     select, input { padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; width: 100%; }
     td select { width: auto; }
+    .toast { font-size: 13px; font-weight: 700; color: var(--royal); margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -113,6 +114,7 @@
           <tbody id="teamBody"></tbody>
         </table>
       </div>
+      <div id="teamToast" class="toast"></div>
     </section>
 
     <section id="secLenders" class="panel hidden">
@@ -127,6 +129,7 @@
         <input id="lUrl" type="url" required placeholder="https://partner-referral-url" />
         <button class="btn btn-gold" type="submit">+ Add Lender</button>
       </form>
+      <div id="lenderToast" class="toast"></div>
       <div style="overflow-x:auto;">
         <table>
           <thead><tr><th>Lender Name</th><th>Category</th><th>URL</th><th>Status</th><th>Actions</th></tr></thead>
@@ -161,10 +164,24 @@
 
     let currentProfile = null;
     let isSuperAdmin = false;
+    let cachedTeamDocs = [];
     let chartCat = null, chartStatus = null;
 
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const safeUrl = (u) => {
+      try {
+        const parsed = new URL(String(u || ""));
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
+      } catch (_) {
+        return "#";
+      }
+    };
+
     getRedirectResult(auth).catch((err) => {
-      document.getElementById("adminErr").textContent = `${err.code || "Error"}: ${err.message}`;
+      if (err?.code) document.getElementById("adminErr").textContent = `${err.code}: ${err.message}`;
     });
 
     document.getElementById("adminGoogleBtn").addEventListener("click", async () => {
@@ -195,6 +212,7 @@
         const teamSnap = await getDocs(collection(db, "users_team"));
         teamDocs = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       } catch (_) {}
+      cachedTeamDocs = teamDocs;
 
       const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
       isSuperAdmin = email === SUPER_ADMIN_EMAIL.toLowerCase() || matched?.level === "super_admin";
@@ -229,7 +247,7 @@
 
       document.getElementById("adminBadges").querySelectorAll(".dynamic-chip").forEach(n => n.remove());
       document.getElementById("adminBadges").insertAdjacentHTML("afterbegin",
-        `<span class="chip dynamic-chip">${user.displayName || email}</span><span class="chip gold dynamic-chip">${currentProfile.label}</span>`
+        `<span class="chip dynamic-chip">${esc(user.displayName || email)}</span><span class="chip gold dynamic-chip">${esc(currentProfile.label)}</span>`
       );
       document.getElementById("kLevel").textContent = currentProfile.label;
       document.getElementById("adminLogin").classList.add("hidden");
@@ -266,11 +284,11 @@
       if (btn) btn.classList.add("active");
     };
 
-    async function hydrateDashboard(teamDocs) {
+    async function hydrateDashboard(teamDocs = cachedTeamDocs) {
       const [appsSnap, usersSnap, lendersSnap] = await Promise.all([
-        getDocs(collection(db, "loan_applications")),
-        getDocs(collection(db, "users_app")),
-        getDocs(collection(db, "partner_lenders"))
+        getDocs(collection(db, "loan_applications")).catch(() => ({ docs: [] })),
+        getDocs(collection(db, "users_app")).catch(() => ({ docs: [] })),
+        getDocs(collection(db, "partner_lenders")).catch(() => ({ docs: [] }))
       ]);
       const apps = appsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -305,31 +323,43 @@
 
       document.getElementById("usersBody").innerHTML = users.map(u =>
         `<tr>
-          <td><strong>${u.name || "-"}</strong></td>
-          <td>${u.phone || "-"}</td>
-          <td>${u.age || "-"}</td>
-          <td>${u.gender || "-"}</td>
-          <td>${u.email || "-"}</td>
-          <td><code>${u.uid || u.id}</code></td>
+          <td><strong>${esc(u.name || "-")}</strong></td>
+          <td>${esc(u.phone || "-")}</td>
+          <td>${esc(u.age || "-")}</td>
+          <td>${esc(u.gender || "-")}</td>
+          <td>${esc(u.email || "-")}</td>
+          <td><code>${esc(u.uid || u.id)}</code></td>
         </tr>`
       ).join("") || `<tr><td colspan="6">No logins yet</td></tr>`;
 
       document.getElementById("opsBody").innerHTML = apps.map(a => {
         const req = a.category === "business"
-          ? `${a.requirements?.businessName || "-"} • ${a.requirements?.vintage || "-"} • ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
-          : `${a.requirements?.employment || "-"} • ₹${Number(a.requirements?.monthlyIncome || 0).toLocaleString("en-IN")}/mo`;
+          ? `${esc(a.requirements?.businessName || "-")} • ${esc(a.requirements?.vintage || "-")} • ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
+          : `${esc(a.requirements?.employment || "-")} • ₹${Number(a.requirements?.monthlyIncome || 0).toLocaleString("en-IN")}/mo`;
         const statusCell = currentProfile.canEditStatus
-          ? `<select onchange="updStatus('${a.id}', this.value)">${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
-          : `<span>${a.status || "New"}</span>`;
+          ? `<select onchange="updStatus('${esc(a.id)}', this.value)">${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
+          : `<span>${esc(a.status || "New")}</span>`;
         return `<tr>
-          <td><strong>${a.applicantName || "-"}</strong><br><span style="font-size:12px;color:var(--muted);">${a.email || ""}</span></td>
-          <td>${(a.category || "").toUpperCase()}</td>
-          <td>${a.phone || "-"}<br>${a.pan || "-"}</td>
+          <td><strong>${esc(a.applicantName || "-")}</strong><br><span style="font-size:12px;color:var(--muted);">${esc(a.email || "")}</span></td>
+          <td>${esc((a.category || "").toUpperCase())}</td>
+          <td>${esc(a.phone || "-")}<br>${esc(a.pan || "-")}</td>
           <td>₹${Number(a.amount || 0).toLocaleString("en-IN")}</td>
           <td style="font-size:12.5px;">${req}</td>
           <td>${statusCell}</td>
         </tr>`;
       }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
+
+      const superRow = `
+        <tr>
+          <td><strong>Super Admin</strong></td>
+          <td><input value="Kanha Yujalash Pvt. Ltd." disabled /></td>
+          <td><input value="${esc(SUPER_ADMIN_EMAIL)}" disabled /></td>
+          <td><input type="checkbox" checked disabled /></td>
+          <td><input type="checkbox" checked disabled /></td>
+          <td><input type="checkbox" checked disabled /></td>
+          <td><input type="checkbox" checked disabled /></td>
+          <td>Full Access</td>
+        </tr>`;
 
       const headSlots = ["head_1", "head_2", "head_3"].map(lvl =>
         teamDocs.find(t => t.level === lvl) || {
@@ -338,60 +368,65 @@
         }
       );
 
-      document.getElementById("teamBody").innerHTML = headSlots.map(h => `
-        <tr data-lvl="${h.level}">
-          <td><strong>${h.label || h.level}</strong></td>
-          <td><input class="t-name" value="${h.name || ""}" placeholder="Name" ${!isSuperAdmin ? "disabled" : ""} /></td>
-          <td><input class="t-email" value="${h.email || ""}" placeholder="head@gmail.com" ${!isSuperAdmin ? "disabled" : ""} /></td>
+      document.getElementById("teamBody").innerHTML = superRow + headSlots.map(h => `
+        <tr data-lvl="${esc(h.level)}">
+          <td><strong>${esc(h.label || h.level)}</strong></td>
+          <td><input class="t-name" value="${esc(h.name || "")}" placeholder="Name" ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input class="t-email" value="${esc(h.email || "")}" placeholder="head@gmail.com" ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-rep" ${h.canViewReports ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-usr" ${h.canViewUsers ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-ops" ${h.canViewOperations ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-edt" ${h.canEditStatus ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
-          <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${h.level}', this.closest('tr'))">Save</button>` : "View Only"}</td>
+          <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${esc(h.level)}', this.closest('tr'))">Save</button>` : "View Only"}</td>
         </tr>
       `).join("");
 
-      document.getElementById("lendersBody").innerHTML = lenders.map(l => `
-        <tr>
-          <td><strong>${l.name || "-"}</strong></td>
-          <td>${(l.category || "both").toUpperCase()}</td>
-          <td style="word-break:break-all;"><a href="${l.url}" target="_blank" rel="noopener">${l.url || "-"}</a></td>
-          <td>${l.active === false ? "Inactive" : "Active"}</td>
-          <td style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-soft" onclick="toggleLender('${l.id}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
-            <button class="btn btn-danger" onclick="removeLender('${l.id}')">Remove</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="5">Abhi koi lender add nahi hua hai.</td></tr>`;
+      document.getElementById("lendersBody").innerHTML = lenders.map(l => {
+        const href = safeUrl(l.url);
+        return `
+          <tr>
+            <td><strong>${esc(l.name || "-")}</strong></td>
+            <td>${esc((l.category || "both").toUpperCase())}</td>
+            <td style="word-break:break-all;"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
+            <td>${l.active === false ? "Inactive" : "Active"}</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-soft" onclick="toggleLender('${esc(l.id)}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
+              <button class="btn btn-danger" onclick="removeLender('${esc(l.id)}')">Remove</button>
+            </td>
+          </tr>`;
+      }).join("") || `<tr><td colspan="5">Abhi koi lender add nahi hua hai.</td></tr>`;
     }
 
     document.getElementById("lenderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isSuperAdmin) return;
+      const url = safeUrl(document.getElementById("lUrl").value.trim());
+      if (url === "#") {
+        document.getElementById("lenderToast").textContent = "Valid http/https URL enter karein.";
+        return;
+      }
       await addDoc(collection(db, "partner_lenders"), {
         name: document.getElementById("lName").value.trim(),
         category: document.getElementById("lCategory").value,
-        url: document.getElementById("lUrl").value.trim(),
+        url,
         active: true,
         createdAt: serverTimestamp()
       });
       e.target.reset();
-      const teamSnap = await getDocs(collection(db, "users_team"));
-      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+      document.getElementById("lenderToast").textContent = "Lender added.";
+      await hydrateDashboard();
     });
 
     window.toggleLender = async (id, nextActive) => {
       if (!isSuperAdmin) return;
       await updateDoc(doc(db, "partner_lenders", id), { active: nextActive });
-      const teamSnap = await getDocs(collection(db, "users_team"));
-      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+      await hydrateDashboard();
     };
 
     window.removeLender = async (id) => {
       if (!isSuperAdmin) return;
       await deleteDoc(doc(db, "partner_lenders", id));
-      const teamSnap = await getDocs(collection(db, "users_team"));
-      await hydrateDashboard(teamSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+      await hydrateDashboard();
     };
 
     window.updStatus = async (id, status) => {
@@ -413,7 +448,10 @@
         active: true
       };
       await setDoc(doc(db, "users_team", level), payload, { merge: true });
-      alert(`${payload.label} permissions saved.`);
+      const idx = cachedTeamDocs.findIndex(d => d.level === level);
+      if (idx >= 0) cachedTeamDocs[idx] = { ...cachedTeamDocs[idx], ...payload };
+      else cachedTeamDocs.push({ id: level, ...payload });
+      document.getElementById("teamToast").textContent = `${payload.label} permissions saved.`;
     };
   </script>
 </body>
