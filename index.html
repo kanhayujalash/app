@@ -6,7 +6,7 @@
   <title>Kanha Kredit | Official LSP Platform</title>
   <meta name="theme-color" content="#07132a" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="https://kanhayujalash.in/logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
   <style>
     :root {
       --navy: #07132a;
@@ -72,7 +72,7 @@
 <body>
   <div id="installGate" class="install-gate">
     <div class="install-card">
-      <img class="install-logo" src="https://kanhayujalash.in/logo.png" alt="Kanha Kredit" />
+      <img class="install-logo" src="/logo.png" alt="Kanha Kredit" />
       <div class="pill" style="margin-bottom:10px;">KANHA YUJALASH PVT. LTD. &bull; LSP</div>
       <h1 style="margin:0 0 8px;font-size:24px;">Install Kanha Kredit App</h1>
       <p style="margin:0 0 18px;color:#dbeafe;font-size:13.5px;">
@@ -86,7 +86,7 @@
 
   <header class="topbar">
     <div class="brand">
-      <img src="https://kanhayujalash.in/logo.png" alt="Logo" />
+      <img src="/logo.png" alt="Logo" />
       <div>
         <div>KANHA KREDIT</div>
         <div style="font-size:10px;color:var(--muted);">UDYAM-CG-15-0041488 &bull; LSP</div>
@@ -146,7 +146,7 @@
           <option value="Other">Other</option>
         </select>
 
-        <button class="btn btn-gold" style="margin-top:16px;" type="submit">Save &amp; Continue to App &rarr;</button>
+        <button id="bdSubmitBtn" class="btn btn-gold" style="margin-top:16px;" type="submit">Save &amp; Continue to App &rarr;</button>
         <div id="bdMsg" class="err"></div>
       </form>
     </section>
@@ -229,7 +229,7 @@
             <span>Explicit consent: Meri details Kanha Yujalash Operations aur category-matched lending partners ko bheji jayein.</span>
           </label>
 
-          <button class="btn btn-royal" style="margin-top:14px;" type="submit">Submit &amp; Unlock Category Links</button>
+          <button id="lspSubmitBtn" class="btn btn-royal" style="margin-top:14px;" type="submit">Submit &amp; Unlock Category Links</button>
           <div id="formStatus" class="ok"></div>
         </form>
 
@@ -294,6 +294,19 @@
       ]
     };
 
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const safeUrl = (u) => {
+      try {
+        const parsed = new URL(String(u || ""));
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
+      } catch (_) {
+        return "#";
+      }
+    };
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js?v=final").catch(() => {});
     }
@@ -341,12 +354,14 @@
       ]);
 
     getRedirectResult(auth).catch((err) => {
-      document.getElementById("authErr").textContent = `${err.code || "Error"}: ${err.message}`;
+      if (err?.code) document.getElementById("authErr").textContent = `${err.code}: ${err.message}`;
     });
 
     document.getElementById("langBtn").addEventListener("click", () => {
       langHi = !langHi;
       document.getElementById("langBtn").textContent = langHi ? "HI / EN" : "EN / HI";
+      document.getElementById("tabPersonal").textContent = langHi ? "पर्सनल लोन" : "Personal Loan";
+      document.getElementById("tabBusiness").textContent = langHi ? "बिज़नेस लोन" : "Business Loan";
     });
 
     document.getElementById("googleSignInBtn").addEventListener("click", async () => {
@@ -374,7 +389,7 @@
       document.getElementById("cName").value = displayName;
       if (profile.phone) document.getElementById("cPhone").value = profile.phone;
       document.getElementById("pMeta").innerHTML =
-        `<strong>${displayName}</strong> &bull; ${userRef.email || ""}<br/>Mobile: ${profile.phone || "-"} &bull; Age: ${profile.age || "-"} &bull; Gender: ${profile.gender || "-"}`;
+        `<strong>${esc(displayName)}</strong> &bull; ${esc(userRef.email || "")}<br/>Mobile: ${esc(profile.phone || "-")} &bull; Age: ${esc(profile.age || "-")} &bull; Gender: ${esc(profile.gender || "-")}`;
       loadHistory();
     }
 
@@ -447,8 +462,10 @@
     document.getElementById("basicDetailsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!userRef) return;
+      const btn = document.getElementById("bdSubmitBtn");
       const msg = document.getElementById("bdMsg");
       msg.textContent = "";
+      btn.disabled = true;
 
       const details = {
         uid: userRef.uid,
@@ -468,6 +485,8 @@
         showMainApp(details);
       } catch (err) {
         msg.textContent = "Save failed: " + (err.code || err.message);
+      } finally {
+        btn.disabled = false;
       }
     });
 
@@ -506,10 +525,10 @@
 
     async function fetchPartnerLinks(category) {
       try {
-        const snap = await getDocs(collection(db, "partner_lenders"));
+        const snap = await getDocs(query(collection(db, "partner_lenders"), where("active", "!=", false)));
         const rows = snap.docs
           .map(d => ({ id: d.id, ...d.data() }))
-          .filter(x => x.active !== false && (x.category === category || x.category === "both"));
+          .filter(x => x.category === category || x.category === "both");
         if (rows.length > 0) {
           return rows.map(r => ({ label: r.name || "Partner Lender", href: r.url }));
         }
@@ -520,6 +539,11 @@
     document.getElementById("lspForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!userRef) return;
+      const btn = document.getElementById("lspSubmitBtn");
+      const statusEl = document.getElementById("formStatus");
+      statusEl.className = "ok";
+      statusEl.textContent = "";
+      btn.disabled = true;
 
       const docData = {
         uid: userRef.uid,
@@ -545,17 +569,24 @@
         createdAt: serverTimestamp()
       };
 
-      await addDoc(collection(db, "loan_applications"), docData);
-      document.getElementById("formStatus").textContent = "Submitted! Category partner links unlocked below.";
+      try {
+        await addDoc(collection(db, "loan_applications"), docData);
+        statusEl.textContent = "Submitted! Category partner links unlocked below.";
 
-      const rows = await fetchPartnerLinks(activeCat);
-      document.getElementById("partnerTitle").textContent =
-        activeCat === "business" ? "Business Loan Partner Links" : "Personal Loan Partner Links";
-      document.getElementById("partnerRows").innerHTML = rows.map(r =>
-        `<div class="partner-row"><span>${r.label}</span><a class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;" href="${r.href}" target="_blank" rel="noopener">Open &rarr;</a></div>`
-      ).join("") || `<div>Abhi koi active link nahi hai.</div>`;
-      document.getElementById("partnerBox").classList.remove("hidden");
-      loadHistory();
+        const rows = await fetchPartnerLinks(activeCat);
+        document.getElementById("partnerTitle").textContent =
+          activeCat === "business" ? "Business Loan Partner Links" : "Personal Loan Partner Links";
+        document.getElementById("partnerRows").innerHTML = rows.map(r =>
+          `<div class="partner-row"><span>${esc(r.label)}</span><a class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;" href="${esc(safeUrl(r.href))}" target="_blank" rel="noopener noreferrer">Open &rarr;</a></div>`
+        ).join("") || `<div>Abhi koi active link nahi hai.</div>`;
+        document.getElementById("partnerBox").classList.remove("hidden");
+        loadHistory();
+      } catch (err) {
+        statusEl.className = "err";
+        statusEl.textContent = "Submit failed: " + (err.code || err.message);
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     window.verifyScore = () => {
@@ -565,7 +596,7 @@
         return;
       }
       document.getElementById("scoreBadge").textContent = "Ready";
-      document.getElementById("scoreMsg").innerHTML = `PAN ${pan} verified. <a href="https://kanhakredit.com/go/credit-score" target="_blank" rel="noopener">Continue to Credit Score Check &rarr;</a>`;
+      document.getElementById("scoreMsg").innerHTML = `PAN ${esc(pan)} verified. <a href="https://kanhakredit.com/go/credit-score" target="_blank" rel="noopener noreferrer">Continue to Credit Score Check &rarr;</a>`;
     };
 
     async function loadHistory() {
@@ -575,7 +606,7 @@
         if (snap.empty) { el.textContent = "No applications yet."; return; }
         el.innerHTML = snap.docs.map(d => {
           const x = d.data();
-          return `<div style="padding:8px 0;border-bottom:1px solid var(--line);"><strong>${(x.category || "").toUpperCase()}</strong> • ₹${Number(x.amount || 0).toLocaleString("en-IN")} • <span class="pill">${x.status || "New"}</span></div>`;
+          return `<div style="padding:8px 0;border-bottom:1px solid var(--line);"><strong>${esc((x.category || "").toUpperCase())}</strong> • ₹${Number(x.amount || 0).toLocaleString("en-IN")} • <span class="pill">${esc(x.status || "New")}</span></div>`;
         }).join("");
       } catch (err) {
         document.getElementById("appsHistory").textContent = "Applications load nahi ho sakein: " + (err.code || err.message);
