@@ -66,6 +66,7 @@
     .bottom-nav button.active { color: var(--navy); border-top: 3px solid var(--gold); background: var(--gold-soft); }
     .err { color: #b91c1c; font-weight: 700; font-size: 13px; margin-top: 10px; }
     .ok { color: var(--royal); font-weight: 700; font-size: 13px; margin-top: 10px; }
+    .status-bar { text-align:center; padding: 24px 12px; color: var(--muted); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -96,6 +97,8 @@
       <button id="logoutBtn" class="hidden" style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer;" type="button">Logout</button>
     </div>
   </header>
+
+  <div id="loadingScreen" class="wrap status-bar">Profile load ho raha hai...</div>
 
   <main id="authScreen" class="wrap hidden">
     <section class="hero">
@@ -292,7 +295,7 @@
     };
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      navigator.serviceWorker.register("/sw.js?v=fix2").catch(() => {});
     }
 
     let deferredPrompt = null;
@@ -331,6 +334,12 @@
     let activeCat = "personal";
     let langHi = false;
 
+    const withTimeout = (promise, ms = 3500) =>
+      Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
+      ]);
+
     getRedirectResult(auth).catch((err) => {
       document.getElementById("authErr").textContent = `${err.code || "Error"}: ${err.message}`;
     });
@@ -355,6 +364,7 @@
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
     function showMainApp(profile) {
+      document.getElementById("loadingScreen").classList.add("hidden");
       document.getElementById("basicDetailsScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("bottomNav").classList.remove("hidden");
@@ -369,6 +379,7 @@
     }
 
     window.openEditBasicDetails = () => {
+      document.getElementById("loadingScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("bottomNav").classList.add("hidden");
       document.getElementById("basicDetailsScreen").classList.remove("hidden");
@@ -380,6 +391,7 @@
 
     onAuthStateChanged(auth, async (user) => {
       userRef = user;
+      const loadingScreen = document.getElementById("loadingScreen");
       const authScreen = document.getElementById("authScreen");
       const bdScreen = document.getElementById("basicDetailsScreen");
       const mainApp = document.getElementById("mainApp");
@@ -388,6 +400,7 @@
       const bdMsg = document.getElementById("bdMsg");
 
       if (!user) {
+        loadingScreen.classList.add("hidden");
         authScreen.classList.remove("hidden");
         bdScreen.classList.add("hidden");
         mainApp.classList.add("hidden");
@@ -398,19 +411,20 @@
 
       authScreen.classList.add("hidden");
       logoutBtn.classList.remove("hidden");
+      loadingScreen.classList.remove("hidden");
       bdMsg.textContent = "";
 
       const ref = doc(db, "users_app", user.uid);
       let existing = {};
 
       try {
-        const snap = await getDoc(ref);
+        const snap = await withTimeout(getDoc(ref), 3500);
         existing = snap.exists() ? snap.data() : {};
-        await setDoc(ref, {
+        await withTimeout(setDoc(ref, {
           uid: user.uid,
           email: user.email || "",
           lastLoginAt: serverTimestamp()
-        }, { merge: true });
+        }, { merge: true }), 3500);
       } catch (err) {
         console.error("Firestore profile check failed:", err);
         bdMsg.textContent = "Firestore sync issue: " + (err.code || err.message);
@@ -419,6 +433,7 @@
       const isProfileComplete = Boolean(existing.name && existing.phone && existing.age && existing.gender);
       userProfile = existing;
 
+      loadingScreen.classList.add("hidden");
       if (!isProfileComplete) {
         mainApp.classList.add("hidden");
         bottomNav.classList.add("hidden");
