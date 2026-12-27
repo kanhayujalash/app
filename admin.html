@@ -6,19 +6,19 @@
   <title>Kanha Kredit Admin — RBAC Console</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
-    :root { --navy:#0b1736; --royal:#143a7b; --gold:#f5b700; --bg:#f4f6fa; --line:#dbe3ef; --muted:#475569; }
+    :root { --navy:#07132a; --royal:#143a7b; --blue-mid:#1f56b5; --gold:#f5b700; --gold-bright:#ffd147; --bg:#f2f5fa; --line:#dbe3ef; --muted:#475569; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--navy); }
-    .hdr { background: var(--navy); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 3px solid var(--gold); }
+    body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--navy); }
+    .hdr { background: linear-gradient(120deg, var(--navy), var(--royal)); color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 3px solid var(--gold); }
     .chip { background: rgba(255,255,255,.14); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .chip.gold { background: var(--gold); color: var(--navy); }
     .wrap { max-width: 1220px; margin: 18px auto; padding: 0 16px; }
     .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--royal); border-radius: 12px; padding: 14px; }
-    .kpi .val { font-size: 24px; font-weight: 900; margin-top: 4px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 12px; padding: 14px; }
+    .kpi .val { font-size: 24px; font-weight: 900; margin-top: 4px; color: var(--navy); }
     .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .nav-tabs button { border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 10px 15px; border-radius: 10px; font-weight: 800; cursor: pointer; }
-    .nav-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .nav-tabs button.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
     .panel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
     .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .lender-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -26,7 +26,7 @@
     th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: #f8fafc; font-size: 12px; text-transform: uppercase; color: var(--muted); }
     .btn { border: 0; border-radius: 9px; padding: 9px 14px; font-weight: 800; cursor: pointer; }
-    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--navy); }
     .btn-dark { background: var(--navy); color: #fff; }
     .btn-danger { background: #fee2e2; color: #991b1b; }
     .btn-soft { background: #e2e8f0; color: var(--navy); }
@@ -39,7 +39,7 @@
   <header class="hdr">
     <div>
       <div style="font-weight:900;font-size:17px;">Kanha Kredit Admin</div>
-      <div style="font-size:11.5px;opacity:.8;">Super Admin + Head 1 / Head 2 / Head 3 + Lenders Manager</div>
+      <div style="font-size:11.5px;opacity:.85;">Super Admin + Head 1 / Head 2 / Head 3 + Lenders Manager</div>
     </div>
     <div id="adminBadges" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button id="adminLogout" class="btn btn-gold hidden" type="button">Logout</button>
@@ -83,7 +83,10 @@
     <section id="secUsers" class="panel hidden">
       <h2 style="margin:0 0 12px;">Users Logged In (<span id="usersTotal">0</span>)</h2>
       <div style="overflow-x:auto;">
-        <table><thead><tr><th>Name</th><th>Email</th><th>UID</th></tr></thead><tbody id="usersBody"></tbody></table>
+        <table>
+          <thead><tr><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Email</th><th>UID</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
       </div>
     </section>
 
@@ -154,6 +157,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
 
     let currentProfile = null;
     let isSuperAdmin = false;
@@ -294,14 +298,21 @@
         type: "doughnut",
         data: {
           labels: statuses,
-          datasets: [{ data: statuses.map(s => apps.filter(a => (a.status || "New") === s).length), backgroundColor: ["#0f766e", "#2563eb", "#16a34a", "#dc2626"] }]
+          datasets: [{ data: statuses.map(s => apps.filter(a => (a.status || "New") === s).length), backgroundColor: ["#07132a", "#1f56b5", "#f5b700", "#dc2626"] }]
         },
         options: { plugins: { title: { display: true, text: "Operations Status" } } }
       });
 
       document.getElementById("usersBody").innerHTML = users.map(u =>
-        `<tr><td>${u.name || "-"}</td><td>${u.email || "-"}</td><td><code>${u.uid || u.id}</code></td></tr>`
-      ).join("") || `<tr><td colspan="3">No logins yet</td></tr>`;
+        `<tr>
+          <td><strong>${u.name || "-"}</strong></td>
+          <td>${u.phone || "-"}</td>
+          <td>${u.age || "-"}</td>
+          <td>${u.gender || "-"}</td>
+          <td>${u.email || "-"}</td>
+          <td><code>${u.uid || u.id}</code></td>
+        </tr>`
+      ).join("") || `<tr><td colspan="6">No logins yet</td></tr>`;
 
       document.getElementById("opsBody").innerHTML = apps.map(a => {
         const req = a.category === "business"
