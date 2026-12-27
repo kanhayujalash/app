@@ -227,7 +227,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, addDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -289,6 +289,10 @@
     let activeCat = "personal";
     let langHi = false;
 
+    getRedirectResult(auth).catch((err) => {
+      document.getElementById("authErr").textContent = `${err.code || "Error"}: ${err.message}`;
+    });
+
     document.getElementById("langBtn").addEventListener("click", () => {
       langHi = !langHi;
       document.getElementById("langBtn").textContent = langHi ? "HI / EN" : "EN / HI";
@@ -296,8 +300,15 @@
 
     document.getElementById("googleSignInBtn").addEventListener("click", async () => {
       document.getElementById("authErr").textContent = "";
-      try { await signInWithPopup(auth, provider); }
-      catch (err) { document.getElementById("authErr").textContent = err.message; }
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          document.getElementById("authErr").textContent = `${err.code || "Error"}: ${err.message}`;
+        }
+      }
     });
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
