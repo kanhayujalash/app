@@ -66,7 +66,7 @@
     .bottom-nav button.active { color: var(--navy); border-top: 3px solid var(--gold); background: var(--gold-soft); }
     .err { color: #b91c1c; font-weight: 700; font-size: 13px; margin-top: 10px; }
     .ok { color: var(--royal); font-weight: 700; font-size: 13px; margin-top: 10px; }
-    .status-bar { text-align:center; padding: 24px 12px; color: var(--muted); font-weight: 700; }
+    .status-bar { text-align: center; padding: 24px 12px; color: var(--muted); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -295,7 +295,7 @@
     };
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js?v=fix2").catch(() => {});
+      navigator.serviceWorker.register("/sw.js?v=final").catch(() => {});
     }
 
     let deferredPrompt = null;
@@ -334,7 +334,7 @@
     let activeCat = "personal";
     let langHi = false;
 
-    const withTimeout = (promise, ms = 3500) =>
+    const withTimeout = (promise, ms = 4000) =>
       Promise.race([
         promise,
         new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
@@ -418,16 +418,10 @@
       let existing = {};
 
       try {
-        const snap = await withTimeout(getDoc(ref), 3500);
+        const snap = await withTimeout(getDoc(ref), 4000);
         existing = snap.exists() ? snap.data() : {};
-        await withTimeout(setDoc(ref, {
-          uid: user.uid,
-          email: user.email || "",
-          lastLoginAt: serverTimestamp()
-        }, { merge: true }), 3500);
       } catch (err) {
-        console.error("Firestore profile check failed:", err);
-        bdMsg.textContent = "Firestore sync issue: " + (err.code || err.message);
+        console.warn("Profile read fallback:", err);
       }
 
       const isProfileComplete = Boolean(existing.name && existing.phone && existing.age && existing.gender);
@@ -443,6 +437,9 @@
         document.getElementById("bdAge").value = existing.age || "";
         document.getElementById("bdGender").value = existing.gender || "";
       } else {
+        try {
+          await setDoc(ref, { uid: user.uid, email: user.email || "", lastLoginAt: serverTimestamp() }, { merge: true });
+        } catch (_) {}
         showMainApp(existing);
       }
     });
@@ -461,6 +458,7 @@
         age: Number(document.getElementById("bdAge").value),
         gender: document.getElementById("bdGender").value,
         profileCompleted: true,
+        createdAt: userProfile?.createdAt || serverTimestamp(),
         updatedAt: serverTimestamp()
       };
 
@@ -469,7 +467,7 @@
         userProfile = details;
         showMainApp(details);
       } catch (err) {
-        msg.textContent = "Save failed: " + err.message;
+        msg.textContent = "Save failed: " + (err.code || err.message);
       }
     });
 
