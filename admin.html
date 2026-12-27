@@ -112,7 +112,6 @@
       </div>
     </section>
 
-    <!-- SUPER ADMIN: LENDERS ADD / TOGGLE / REMOVE -->
     <section id="secLenders" class="panel hidden">
       <h2 style="margin:0 0 12px;">Lenders Manager (Add / Remove Partner Links)</h2>
       <form id="lenderForm" class="lender-form">
@@ -136,7 +135,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -149,7 +148,7 @@
       measurementId: "G-H0GH68M4WN"
     };
 
-    const SUPER_ADMIN_EMAIL = "dewanganyuraj223@gmail.com";
+    const SUPER_ADMIN_EMAIL = "kanhayujalash@gmail.com";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -160,10 +159,21 @@
     let isSuperAdmin = false;
     let chartCat = null, chartStatus = null;
 
+    getRedirectResult(auth).catch((err) => {
+      document.getElementById("adminErr").textContent = `${err.code || "Error"}: ${err.message}`;
+    });
+
     document.getElementById("adminGoogleBtn").addEventListener("click", async () => {
       document.getElementById("adminErr").textContent = "";
-      try { await signInWithPopup(auth, provider); }
-      catch (e) { document.getElementById("adminErr").textContent = e.message; }
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          document.getElementById("adminErr").textContent = `${e.code || "Error"}: ${e.message}`;
+        }
+      }
     });
     document.getElementById("adminLogout").addEventListener("click", () => signOut(auth));
 
@@ -176,14 +186,18 @@
       }
 
       const email = (user.email || "").toLowerCase();
-      const teamSnap = await getDocs(collection(db, "users_team"));
-      const teamDocs = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
+      let teamDocs = [];
+      try {
+        const teamSnap = await getDocs(collection(db, "users_team"));
+        teamDocs = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (_) {}
 
+      const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
       isSuperAdmin = email === SUPER_ADMIN_EMAIL.toLowerCase() || matched?.level === "super_admin";
+
       if (!isSuperAdmin && (!matched || matched.active === false)) {
         await signOut(auth);
-        document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin ya assigned Head 1/2/3 login kar sakte hain.";
+        document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin (kanhayujalash@gmail.com) ya assigned Head 1/2/3 login kar sakte hain.";
         return;
       }
 
