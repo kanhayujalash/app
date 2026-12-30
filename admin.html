@@ -62,7 +62,7 @@
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kVol" class="val">&#8377;0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kUsers" class="val">0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ACTIVE LENDERS</div><div id="kLenders" class="val">0</div></div>
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">YOUR LEVEL</div><div id="kLevel" class="val">—</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ADMIN ID</div><div id="kLevel" class="val">—</div></div>
     </div>
 
     <div class="nav-tabs">
@@ -85,7 +85,7 @@
       <h2 style="margin:0 0 12px;">Users Logged In (<span id="usersTotal">0</span>)</h2>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Email</th><th>UID</th></tr></thead>
+          <thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Email</th><th>Auth UID</th></tr></thead>
           <tbody id="usersBody"></tbody>
         </table>
       </div>
@@ -107,7 +107,7 @@
         <table>
           <thead>
             <tr>
-              <th>Head / Role</th><th>Name</th><th>Email</th>
+              <th>Admin ID / Role</th><th>Name</th><th>Email</th>
               <th>Reports</th><th>Users</th><th>Ops</th><th>Edit Status</th><th>Save</th>
             </tr>
           </thead>
@@ -226,6 +226,7 @@
       currentProfile = isSuperAdmin
         ? {
             level: "super_admin",
+            adminId: "KK-ADM-00",
             label: "Super Admin",
             canViewReports: true,
             canViewUsers: true,
@@ -236,6 +237,7 @@
           }
         : {
             level: matched.level || "head_1",
+            adminId: matched.adminId || "KK-ADM-01",
             label: matched.label || "Head",
             canViewReports: Boolean(matched.canViewReports),
             canViewUsers: Boolean(matched.canViewUsers),
@@ -247,9 +249,9 @@
 
       document.getElementById("adminBadges").querySelectorAll(".dynamic-chip").forEach(n => n.remove());
       document.getElementById("adminBadges").insertAdjacentHTML("afterbegin",
-        `<span class="chip dynamic-chip">${esc(user.displayName || email)}</span><span class="chip gold dynamic-chip">${esc(currentProfile.label)}</span>`
+        `<span class="chip dynamic-chip">${esc(user.displayName || email)}</span><span class="chip gold dynamic-chip">${esc(currentProfile.adminId)} • ${esc(currentProfile.label)}</span>`
       );
-      document.getElementById("kLevel").textContent = currentProfile.label;
+      document.getElementById("kLevel").textContent = currentProfile.adminId;
       document.getElementById("adminLogin").classList.add("hidden");
       document.getElementById("adminShell").classList.remove("hidden");
       document.getElementById("adminLogout").classList.remove("hidden");
@@ -321,16 +323,19 @@
         options: { plugins: { title: { display: true, text: "Operations Status" } } }
       });
 
-      document.getElementById("usersBody").innerHTML = users.map(u =>
-        `<tr>
+      document.getElementById("usersBody").innerHTML = users.map(u => {
+        const uidVal = u.uid || u.id;
+        const userId = u.customerId || `KK-USR-${String(uidVal).slice(-6).toUpperCase()}`;
+        return `<tr>
+          <td><span class="chip gold">${esc(userId)}</span></td>
           <td><strong>${esc(u.name || "-")}</strong></td>
           <td>${esc(u.phone || "-")}</td>
           <td>${esc(u.age || "-")}</td>
           <td>${esc(u.gender || "-")}</td>
           <td>${esc(u.email || "-")}</td>
-          <td><code>${esc(u.uid || u.id)}</code></td>
-        </tr>`
-      ).join("") || `<tr><td colspan="6">No logins yet</td></tr>`;
+          <td><code>${esc(uidVal)}</code></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7">No logins yet</td></tr>`;
 
       document.getElementById("opsBody").innerHTML = apps.map(a => {
         const req = a.category === "business"
@@ -340,7 +345,7 @@
           ? `<select onchange="updStatus('${esc(a.id)}', this.value)">${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
           : `<span>${esc(a.status || "New")}</span>`;
         return `<tr>
-          <td><strong>${esc(a.applicantName || "-")}</strong><br><span style="font-size:12px;color:var(--muted);">${esc(a.email || "")}</span></td>
+          <td><strong>${esc(a.applicantName || "-")}</strong><br><span style="font-size:11.5px;color:var(--muted);">${esc(a.customerId || "")} • ${esc(a.email || "")}</span></td>
           <td>${esc((a.category || "").toUpperCase())}</td>
           <td>${esc(a.phone || "-")}<br>${esc(a.pan || "-")}</td>
           <td>₹${Number(a.amount || 0).toLocaleString("en-IN")}</td>
@@ -351,7 +356,7 @@
 
       const superRow = `
         <tr>
-          <td><strong>Super Admin</strong></td>
+          <td><span class="chip gold">KK-ADM-00</span> <strong>Super Admin</strong></td>
           <td><input value="Kanha Yujalash Pvt. Ltd." disabled /></td>
           <td><input value="${esc(SUPER_ADMIN_EMAIL)}" disabled /></td>
           <td><input type="checkbox" checked disabled /></td>
@@ -361,16 +366,16 @@
           <td>Full Access</td>
         </tr>`;
 
-      const headSlots = ["head_1", "head_2", "head_3"].map(lvl =>
+      const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) =>
         teamDocs.find(t => t.level === lvl) || {
-          id: lvl, level: lvl, label: lvl.replace("_", " ").toUpperCase(),
+          id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`,
           name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false
         }
       );
 
-      document.getElementById("teamBody").innerHTML = superRow + headSlots.map(h => `
+      document.getElementById("teamBody").innerHTML = superRow + headSlots.map((h, i) => `
         <tr data-lvl="${esc(h.level)}">
-          <td><strong>${esc(h.label || h.level)}</strong></td>
+          <td><span class="chip">KK-ADM-0${i + 1}</span> <strong>${esc(h.label || h.level)}</strong></td>
           <td><input class="t-name" value="${esc(h.name || "")}" placeholder="Name" ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input class="t-email" value="${esc(h.email || "")}" placeholder="head@gmail.com" ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-rep" ${h.canViewReports ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
@@ -436,9 +441,11 @@
 
     window.saveHead = async (level, tr) => {
       if (!isSuperAdmin) return;
+      const idxNum = level === "head_1" ? 1 : level === "head_2" ? 2 : 3;
       const payload = {
         level,
-        label: level === "head_1" ? "Head 1" : level === "head_2" ? "Head 2" : "Head 3",
+        adminId: `KK-ADM-0${idxNum}`,
+        label: `Head ${idxNum}`,
         name: tr.querySelector(".t-name").value.trim(),
         email: tr.querySelector(".t-email").value.trim().toLowerCase(),
         canViewReports: tr.querySelector(".t-rep").checked,
@@ -451,7 +458,7 @@
       const idx = cachedTeamDocs.findIndex(d => d.level === level);
       if (idx >= 0) cachedTeamDocs[idx] = { ...cachedTeamDocs[idx], ...payload };
       else cachedTeamDocs.push({ id: level, ...payload });
-      document.getElementById("teamToast").textContent = `${payload.label} permissions saved.`;
+      document.getElementById("teamToast").textContent = `${payload.label} (${payload.adminId}) permissions saved.`;
     };
   </script>
 </body>
