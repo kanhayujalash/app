@@ -23,9 +23,9 @@
       --radius: 16px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 84px; }
+    body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 88px; }
     .hidden { display: none !important; }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 16px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 16px; }
 
     .install-gate {
       position: fixed; inset: 0; z-index: 100;
@@ -41,6 +41,7 @@
     .btn { width: 100%; padding: 13px 16px; border-radius: 12px; border: 0; font-weight: 800; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--navy); }
     .btn-royal { background: linear-gradient(135deg, var(--blue-mid), var(--royal)); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: var(--navy); }
     .btn-google { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
     .web-skip { margin-top: 14px; background: transparent; border: 0; color: #dbeafe; font-size: 12.5px; text-decoration: underline; cursor: pointer; }
 
@@ -49,9 +50,11 @@
     .brand img { width: 38px; height: 38px; border-radius: 10px; background: var(--gold); padding: 3px; object-fit: contain; }
     .pill { font-size: 11.5px; font-weight: 800; padding: 5px 11px; border-radius: 999px; background: var(--gold-soft); color: var(--navy); border: 1px solid var(--gold); }
     .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(7,19,42,.05); }
-    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 65%, var(--blue-mid) 100%); color: #fff; border-radius: var(--radius); padding: 22px; margin-bottom: 14px; border-bottom: 4px solid var(--gold); }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 62%, var(--blue-mid) 100%); color: #fff; border-radius: var(--radius); padding: 22px; margin-bottom: 14px; border-bottom: 4px solid var(--gold); }
+    .stats-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat-box { background: rgba(255,255,255,.11); border: 1px solid rgba(255,209,71,.35); border-radius: 12px; padding: 11px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .grid-2, .stats-3 { grid-template-columns: 1fr; } }
     label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 10px 0 5px; }
     input, select { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; color: var(--ink); background: #fff; }
     input:focus, select:focus { outline: 2px solid #bfdbfe; border-color: var(--royal); }
@@ -61,6 +64,9 @@
     .partner-box { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--gold); }
     .partner-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(201,143,0,.35); }
     .partner-row:last-child { border-bottom: 0; }
+    .app-item { padding: 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fafcff; }
+    .meter { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .meter > div { height: 100%; background: linear-gradient(90deg, var(--royal), var(--gold)); }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40; }
     .bottom-nav button { border: 0; background: transparent; padding: 11px 6px; font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer; }
     .bottom-nav button.active { color: var(--navy); border-top: 3px solid var(--gold); background: var(--gold-soft); }
@@ -74,10 +80,8 @@
     <div class="install-card">
       <img class="install-logo" src="/logo.png" alt="Kanha Kredit" />
       <div class="pill" style="margin-bottom:10px;">KANHA YUJALASH PVT. LTD. &bull; LSP</div>
-      <h1 style="margin:0 0 8px;font-size:24px;">Install Kanha Kredit App</h1>
-      <p style="margin:0 0 18px;color:#dbeafe;font-size:13.5px;">
-        Fast LSP loan routing, EMI planner, aur instant partner links ke liye app install karein.
-      </p>
+      <h1 id="gateTitle" style="margin:0 0 8px;font-size:24px;">Install Kanha Kredit App</h1>
+      <p id="gateDesc" style="margin:0 0 18px;color:#dbeafe;font-size:13.5px;">Fast LSP loan routing, EMI planner, aur instant partner links ke liye app install karein.</p>
       <button id="gateInstallBtn" class="btn btn-gold" type="button">Download / Install App</button>
       <div id="installHint" style="font-size:12px;color:#fde68a;margin-top:10px;"></div>
       <button id="continueWebBtn" class="web-skip" type="button">Continue on Web</button>
@@ -92,7 +96,7 @@
         <div style="font-size:10px;color:var(--muted);">UDYAM-CG-15-0041488 &bull; LSP</div>
       </div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center;">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <span id="custIdBadge" class="pill hidden">USER</span>
       <button id="langBtn" class="pill" style="cursor:pointer;" type="button">EN / HI</button>
       <button id="logoutBtn" class="hidden" style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer;" type="button">Logout</button>
@@ -103,13 +107,18 @@
 
   <main id="authScreen" class="wrap hidden">
     <section class="hero">
-      <div style="font-size:12px;color:var(--gold-bright);font-weight:800;">LSP ELIGIBLE LIMIT</div>
+      <div id="authTag" style="font-size:12px;color:var(--gold-bright);font-weight:800;">LSP ELIGIBLE LIMIT</div>
       <div style="font-size:32px;font-weight:900;margin:4px 0;">Up to &#8377;5,00,000</div>
-      <p style="margin:0;font-size:13.5px;color:#dbeafe;">Partner Bank/NBFC routing with explicit digital consent.</p>
+      <p id="authSub" style="margin:0;font-size:13.5px;color:#dbeafe;">Partner Bank/NBFC routing with explicit digital consent.</p>
+      <div class="stats-3">
+        <div class="stat-box"><div style="font-size:11px;color:#fde68a;">Instant Routing</div><div style="font-weight:800;">Personal &amp; MSME</div></div>
+        <div class="stat-box"><div style="font-size:11px;color:#fde68a;">Draft Save</div><div style="font-weight:800;">Auto Profile Sync</div></div>
+        <div class="stat-box"><div style="font-size:11px;color:#fde68a;">Bureau Check</div><div style="font-weight:800;">Score Tracker</div></div>
+      </div>
     </section>
     <section class="card">
-      <h2 style="margin:0 0 6px;color:var(--navy);">Customer Sign in with Google</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px;">Har naye customer ke liye automatic User ID create hogi.</p>
+      <h2 id="loginTitle" style="margin:0 0 6px;color:var(--navy);">Customer Sign in with Google</h2>
+      <p id="loginDesc" style="margin:0 0 14px;color:var(--muted);font-size:13.5px;">Har naye customer ke liye automatic User ID create hogi.</p>
       <button id="googleSignInBtn" class="btn btn-google" type="button">
         <span style="color:#1f56b5;font-weight:900;">G</span> Continue with Google
       </button>
@@ -127,18 +136,10 @@
       <form id="basicDetailsForm">
         <label>Full Name *</label>
         <input id="bdName" required placeholder="Apna poora naam likhein" />
-
         <div class="grid-2">
-          <div>
-            <label>Mobile Number (10 digits) *</label>
-            <input id="bdPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
-          </div>
-          <div>
-            <label>Age (Years) *</label>
-            <input id="bdAge" type="number" min="18" max="75" required placeholder="25" />
-          </div>
+          <div><label>Mobile Number (10 digits) *</label><input id="bdPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" /></div>
+          <div><label>Age (Years) *</label><input id="bdAge" type="number" min="18" max="75" required placeholder="25" /></div>
         </div>
-
         <label>Gender *</label>
         <select id="bdGender" required>
           <option value="">-- Select Gender --</option>
@@ -146,7 +147,6 @@
           <option value="Female">Female</option>
           <option value="Other">Other</option>
         </select>
-
         <button id="bdSubmitBtn" class="btn btn-gold" style="margin-top:16px;" type="submit">Save &amp; Continue to App &rarr;</button>
         <div id="bdMsg" class="err"></div>
       </form>
@@ -158,23 +158,28 @@
       <div class="hero">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:12px;color:var(--gold-bright);font-weight:700;">WELCOME CUSTOMER</div>
+            <div id="welcomeLabel" style="font-size:12px;color:var(--gold-bright);font-weight:700;">WELCOME CUSTOMER</div>
             <div id="helloUser" style="font-size:22px;font-weight:900;">Customer</div>
           </div>
           <div style="background:rgba(255,255,255,.12);border:1px solid rgba(245,183,0,.45);padding:8px 14px;border-radius:12px;text-align:right;">
-            <div style="font-size:11px;color:#dbeafe;">Credit Score</div>
+            <div id="homeScoreLabel" style="font-size:11px;color:#dbeafe;">Credit Score</div>
             <div id="scoreBadge" style="font-weight:900;color:var(--gold-bright);">Not Checked</div>
           </div>
         </div>
+        <div class="stats-3">
+          <div class="stat-box"><div style="font-size:11px;color:#fde68a;">Applications</div><div id="hAppsCount" style="font-size:18px;font-weight:900;">0</div></div>
+          <div class="stat-box"><div style="font-size:11px;color:#fde68a;">Drafts</div><div id="hDraftsCount" style="font-size:18px;font-weight:900;">0</div></div>
+          <div class="stat-box"><div style="font-size:11px;color:#fde68a;">Profile</div><div id="hProfilePct" style="font-size:18px;font-weight:900;">100%</div></div>
+        </div>
         <div class="grid-2" style="margin-top:16px;">
-          <button class="btn btn-google" type="button" onclick="goLoanForm('personal')">Personal Loan Form &rarr;</button>
-          <button class="btn btn-gold" type="button" onclick="goLoanForm('business')">Business Loan Form &rarr;</button>
+          <button id="btnGoPersonal" class="btn btn-google" type="button" onclick="goLoanForm('personal')">Personal Loan Form &rarr;</button>
+          <button id="btnGoBusiness" class="btn btn-gold" type="button" onclick="goLoanForm('business')">Business Loan Form &rarr;</button>
         </div>
       </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>Loan Amount &amp; EMI Estimator</strong>
+          <strong id="emiTitle">Loan Amount &amp; EMI Estimator</strong>
           <span id="emiPill" class="pill">&#8377;4,584/mo</span>
         </div>
         <div id="loanAmtDisplay" style="font-size:26px;font-weight:900;color:var(--royal);margin:8px 0;">&#8377;50,000</div>
@@ -187,7 +192,7 @@
 
     <section id="viewLoans" class="hidden">
       <div class="card">
-        <h2 style="margin:0 0 6px;color:var(--navy);">Apply for Loan</h2>
+        <h2 id="loanHeading" style="margin:0 0 6px;color:var(--navy);">Apply for Loan</h2>
         <div class="mode-switch">
           <button id="tabPersonal" class="active" type="button" onclick="setCategory('personal')">Personal Loan</button>
           <button id="tabBusiness" type="button" onclick="setCategory('business')">Business Loan</button>
@@ -230,7 +235,10 @@
             <span>Explicit consent: Meri details Kanha Yujalash Operations aur category-matched lending partners ko bheji jayein.</span>
           </label>
 
-          <button id="lspSubmitBtn" class="btn btn-royal" style="margin-top:14px;" type="submit">Submit &amp; Unlock Category Links</button>
+          <div class="grid-2" style="margin-top:14px;">
+            <button id="saveDraftBtn" class="btn btn-soft" type="button" onclick="saveDraftApplication()">Save Draft (Adhura)</button>
+            <button id="lspSubmitBtn" class="btn btn-royal" type="submit">Submit &amp; Unlock Links</button>
+          </div>
           <div id="formStatus" class="ok"></div>
         </form>
 
@@ -243,20 +251,41 @@
 
     <section id="viewScore" class="hidden">
       <div class="card">
-        <h2 style="margin:0 0 8px;color:var(--navy);">Credit Score Check</h2>
+        <h2 id="cbHeading" style="margin:0 0 8px;color:var(--navy);">Credit Bureau (CB) Check</h2>
+        <p id="cbDesc" style="margin:0 0 12px;color:var(--muted);font-size:13.5px;">Admin se add kiya hua CB Check link open karein; wapas aane par apna Credit Score save karein.</p>
+        <div id="cbLinksList" style="margin-bottom:14px;"></div>
+
+        <div id="cbReturnPrompt" class="partner-box hidden" style="margin-bottom:14px;">
+          <strong>CB Check se wapas aaye hain? Apna Credit Score (300-900) save karein:</strong>
+          <div class="grid-2" style="margin-top:8px;">
+            <input id="cbReturnedScore" type="number" min="300" max="900" placeholder="e.g. 765" />
+            <button class="btn btn-gold" type="button" onclick="saveCreditScore(document.getElementById('cbReturnedScore').value)">Save Score</button>
+          </div>
+        </div>
+
         <label>PAN Number</label>
         <input id="sPan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase;" />
-        <button class="btn btn-royal" style="margin-top:12px;" type="button" onclick="verifyScore()">Check Score</button>
+        <div class="grid-2" style="margin-top:12px;">
+          <button class="btn btn-royal" type="button" onclick="verifyScore()">Verify PAN</button>
+          <button class="btn btn-soft" type="button" onclick="document.getElementById('cbReturnPrompt').classList.remove('hidden')">Enter Credit Score</button>
+        </div>
         <div id="scoreMsg" class="ok"></div>
       </div>
     </section>
 
     <section id="viewProfile" class="hidden">
       <div class="card">
-        <h2 style="margin:0 0 6px;color:var(--navy);">Customer Profile &amp; Applications</h2>
-        <div id="pMeta" style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"></div>
-        <button class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;margin-bottom:14px;" type="button" onclick="openEditBasicDetails()">Edit Basic Details</button>
-        <h3 style="margin:0 0 8px;font-size:16px;">My Applications</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 id="profHeading" style="margin:0;color:var(--navy);">Advance Customer Profile</h2>
+          <button class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;" type="button" onclick="openEditBasicDetails()">Edit Profile</button>
+        </div>
+        <div id="pMeta" style="color:var(--muted);font-size:13.5px;margin:10px 0 8px;"></div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--navy);">Profile Completion: <span id="profPctText">100%</span></div>
+        <div class="meter"><div id="profMeter" style="width:100%;"></div></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:16px;">Drafts &amp; Submitted Applications</h3>
         <div id="appsHistory"></div>
       </div>
     </section>
@@ -265,14 +294,14 @@
   <nav id="bottomNav" class="bottom-nav hidden">
     <button class="active" data-v="viewHome" onclick="switchView('viewHome', this)">Home</button>
     <button data-v="viewLoans" onclick="switchView('viewLoans', this)">Loans</button>
-    <button data-v="viewScore" onclick="switchView('viewScore', this)">Score</button>
+    <button data-v="viewScore" onclick="switchView('viewScore', this)">CB Check</button>
     <button data-v="viewProfile" onclick="switchView('viewProfile', this)">Profile</button>
   </nav>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, addDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDOuqEgXCUQzINZuVlz-ymI-Qv524dLCEQ",
@@ -285,63 +314,56 @@
     };
 
     const FALLBACK_PARTNER_URLS = {
-      personal: [
-        { label: "Personal Loan — Instant Partner 1", href: "https://kanhakredit.com/go/personal-1" },
-        { label: "Personal Loan — Partner 2", href: "https://kanhakredit.com/go/personal-2" }
-      ],
-      business: [
-        { label: "Business / MSME Loan — Partner 1", href: "https://kanhakredit.com/go/business-1" },
-        { label: "Udyam / Working Capital — Partner 2", href: "https://kanhakredit.com/go/business-2" }
-      ]
+      personal: [{ label: "Personal Loan — Partner 1", href: "https://kanhakredit.com/go/personal-1" }],
+      business: [{ label: "Business Loan — Partner 1", href: "https://kanhakredit.com/go/business-1" }],
+      cb_check: [{ label: "Official CB Score Check", href: "https://kanhakredit.com/go/credit-score" }]
     };
 
-    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-
-    const safeUrl = (u) => {
-      try {
-        const parsed = new URL(String(u || ""));
-        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
-      } catch (_) {
-        return "#";
+    const I18N = {
+      en: {
+        toggle: "EN / HI",
+        welcome: "WELCOME CUSTOMER",
+        score: "Credit Score",
+        personal: "Personal Loan Form →",
+        business: "Business Loan Form →",
+        emi: "Loan Amount & EMI Estimator",
+        loanH: "Apply for Loan",
+        cbH: "Credit Bureau (CB) Check",
+        profH: "Advance Customer Profile"
+      },
+      hi: {
+        toggle: "HI / EN",
+        welcome: "ग्राहक का स्वागत है",
+        score: "क्रेडिट स्कोर",
+        personal: "पर्सनल लोन फॉर्म →",
+        business: "बिज़नेस लोन फॉर्म →",
+        emi: "लोन राशि और EMI कैलकुलेटर",
+        loanH: "लोन के लिए आवेदन करें",
+        cbH: "क्रेडिट ब्यूरो (CB) चेक",
+        profH: "एडवांस ग्राहक प्रोफ़ाइल"
       }
     };
 
-    const generateCustomerId = (uid = "") => {
-      const clean = String(uid).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(-6);
-      const rand = Math.floor(100000 + Math.random() * 900000);
-      return `KK-USR-${clean || rand}`;
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = (u) => {
+      try {
+        const p = new URL(String(u || ""));
+        return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#";
+      } catch (_) { return "#"; }
     };
+    const generateCustomerId = (uid = "") => `KK-USR-${String(uid).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(-6) || Math.floor(100000 + Math.random() * 900000)}`;
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js?v=final").catch(() => {});
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=final").catch(() => {});
 
     let deferredPrompt = null;
     const gate = document.getElementById("installGate");
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-    if (isStandalone || sessionStorage.getItem("web_bypass") === "1") {
-      gate.classList.add("hidden");
-    }
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
+    if (window.matchMedia("(display-mode: standalone)").matches || sessionStorage.getItem("web_bypass") === "1") gate.classList.add("hidden");
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
     document.getElementById("gateInstallBtn").addEventListener("click", async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-        gate.classList.add("hidden");
-      } else {
-        document.getElementById("installHint").textContent = "Browser menu (⋮) se 'Add to Home screen / Install app' chunein, ya Continue on Web dabayein.";
-      }
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; gate.classList.add("hidden"); }
+      else document.getElementById("installHint").textContent = "Browser menu (⋮) se 'Add to Home screen / Install app' chunein.";
     });
-    document.getElementById("continueWebBtn").addEventListener("click", () => {
-      sessionStorage.setItem("web_bypass", "1");
-      gate.classList.add("hidden");
-    });
+    document.getElementById("continueWebBtn").addEventListener("click", () => { sessionStorage.setItem("web_bypass", "1"); gate.classList.add("hidden"); });
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -349,41 +371,38 @@
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
-    let userRef = null;
-    let userProfile = null;
-    let activeCat = "personal";
-    let langHi = false;
+    let userRef = null, userProfile = null, activeCat = "personal", editingDraftId = null, lang = "en";
 
-    const withTimeout = (promise, ms = 4000) =>
-      Promise.race([
-        promise,
-        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
-      ]);
+    const applyLang = () => {
+      const t = I18N[lang];
+      document.getElementById("langBtn").textContent = t.toggle;
+      document.getElementById("welcomeLabel").textContent = t.welcome;
+      document.getElementById("homeScoreLabel").textContent = t.score;
+      document.getElementById("btnGoPersonal").textContent = t.personal;
+      document.getElementById("btnGoBusiness").textContent = t.business;
+      document.getElementById("emiTitle").textContent = t.emi;
+      document.getElementById("loanHeading").textContent = t.loanH;
+      document.getElementById("cbHeading").textContent = t.cbH;
+      document.getElementById("profHeading").textContent = t.profH;
+      document.getElementById("tabPersonal").textContent = lang === "hi" ? "पर्सनल लोन" : "Personal Loan";
+      document.getElementById("tabBusiness").textContent = lang === "hi" ? "बिज़नेस लोन" : "Business Loan";
+    };
 
-    getRedirectResult(auth).catch((err) => {
-      if (err?.code) document.getElementById("authErr").textContent = `${err.code}: ${err.message}`;
-    });
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      langHi = !langHi;
-      document.getElementById("langBtn").textContent = langHi ? "HI / EN" : "EN / HI";
-      document.getElementById("tabPersonal").textContent = langHi ? "पर्सनल लोन" : "Personal Loan";
-      document.getElementById("tabBusiness").textContent = langHi ? "बिज़नेस लोन" : "Business Loan";
-    });
-
+    document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "en" ? "hi" : "en"; applyLang(); });
+    getRedirectResult(auth).catch(() => {});
     document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-      document.getElementById("authErr").textContent = "";
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
-          await signInWithRedirect(auth, provider);
-        } else {
-          document.getElementById("authErr").textContent = `${err.code || "Error"}: ${err.message}`;
-        }
+      try { await signInWithPopup(auth, provider); }
+      catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") await signInWithRedirect(auth, provider);
+        else document.getElementById("authErr").textContent = `${err.code}: ${err.message}`;
       }
     });
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    function updateScoreUI(score) {
+      if (!score) return;
+      document.getElementById("scoreBadge").textContent = `${score} / 900`;
+    }
 
     function showMainApp(profile) {
       document.getElementById("loadingScreen").classList.add("hidden");
@@ -400,14 +419,23 @@
       document.getElementById("helloUser").textContent = displayName;
       document.getElementById("cName").value = displayName;
       if (profile.phone) document.getElementById("cPhone").value = profile.phone;
+      if (profile.creditScore) updateScoreUI(profile.creditScore);
+
+      const filled = [profile.name, profile.phone, profile.age, profile.gender, profile.creditScore].filter(Boolean).length;
+      const pct = Math.round((filled / 5) * 100);
+      document.getElementById("profPctText").textContent = `${pct}%`;
+      document.getElementById("profMeter").style.width = `${pct}%`;
+      document.getElementById("hProfilePct").textContent = `${pct}%`;
+
       document.getElementById("pMeta").innerHTML =
-        `<strong>${esc(displayName)}</strong> &bull; <span class="pill">${esc(custId)}</span><br/>${esc(userRef.email || "")}<br/>Mobile: ${esc(profile.phone || "-")} &bull; Age: ${esc(profile.age || "-")} &bull; Gender: ${esc(profile.gender || "-")}`;
+        `<strong>${esc(displayName)}</strong> &bull; <span class="pill">${esc(custId)}</span> &bull; <span class="pill">Score: ${esc(profile.creditScore || "Pending")}</span><br/>${esc(userRef.email || "")}<br/>Mobile: ${esc(profile.phone || "-")} &bull; Age: ${esc(profile.age || "-")} &bull; Gender: ${esc(profile.gender || "-")}`;
+
       switchView("viewHome", document.querySelector('#bottomNav button[data-v="viewHome"]'));
+      loadCbLinks();
       loadHistory();
     }
 
     window.openEditBasicDetails = () => {
-      document.getElementById("loadingScreen").classList.add("hidden");
       document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("bottomNav").classList.add("hidden");
       document.getElementById("basicDetailsScreen").classList.remove("hidden");
@@ -419,36 +447,24 @@
 
     onAuthStateChanged(auth, async (user) => {
       userRef = user;
-      const loadingScreen = document.getElementById("loadingScreen");
-      const authScreen = document.getElementById("authScreen");
-      const bdScreen = document.getElementById("basicDetailsScreen");
-      const mainApp = document.getElementById("mainApp");
-      const bottomNav = document.getElementById("bottomNav");
-      const logoutBtn = document.getElementById("logoutBtn");
-      const custIdBadge = document.getElementById("custIdBadge");
-      const bdMsg = document.getElementById("bdMsg");
-
       if (!user) {
-        loadingScreen.classList.add("hidden");
-        authScreen.classList.remove("hidden");
-        bdScreen.classList.add("hidden");
-        mainApp.classList.add("hidden");
-        bottomNav.classList.add("hidden");
-        logoutBtn.classList.add("hidden");
-        custIdBadge.classList.add("hidden");
+        document.getElementById("loadingScreen").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
+        document.getElementById("mainApp").classList.add("hidden");
+        document.getElementById("bottomNav").classList.add("hidden");
+        document.getElementById("logoutBtn").classList.add("hidden");
+        document.getElementById("custIdBadge").classList.add("hidden");
         return;
       }
 
-      authScreen.classList.add("hidden");
-      logoutBtn.classList.remove("hidden");
-      loadingScreen.classList.remove("hidden");
-      bdMsg.textContent = "";
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      document.getElementById("loadingScreen").classList.remove("hidden");
 
       const ref = doc(db, "users_app", user.uid);
       let existing = {};
-
       try {
-        const snap = await withTimeout(getDoc(ref), 4000);
+        const snap = await getDoc(ref);
         existing = snap.exists() ? snap.data() : {};
       } catch (_) {}
 
@@ -458,32 +474,19 @@
           if (cached.name) existing = { ...cached, ...existing };
         } catch (_) {}
       }
-
-      if (!existing.customerId) {
-        existing.customerId = generateCustomerId(user.uid);
-      }
-
-      const isProfileComplete = Boolean(existing.name && existing.phone && existing.age && existing.gender);
+      if (!existing.customerId) existing.customerId = generateCustomerId(user.uid);
       userProfile = existing;
 
-      loadingScreen.classList.add("hidden");
-      if (!isProfileComplete) {
-        mainApp.classList.add("hidden");
-        bottomNav.classList.add("hidden");
-        bdScreen.classList.remove("hidden");
+      document.getElementById("loadingScreen").classList.add("hidden");
+      if (!(existing.name && existing.phone && existing.age && existing.gender)) {
+        document.getElementById("basicDetailsScreen").classList.remove("hidden");
         document.getElementById("bdName").value = existing.name || user.displayName || "";
         document.getElementById("bdPhone").value = existing.phone || "";
         document.getElementById("bdAge").value = existing.age || "";
         document.getElementById("bdGender").value = existing.gender || "";
       } else {
         try {
-          await setDoc(ref, {
-            uid: user.uid,
-            customerId: existing.customerId,
-            accountType: "customer",
-            email: user.email || "",
-            lastLoginAt: serverTimestamp()
-          }, { merge: true });
+          await setDoc(ref, { uid: user.uid, customerId: existing.customerId, accountType: "customer", email: user.email || "", lastLoginAt: serverTimestamp() }, { merge: true });
         } catch (_) {}
         showMainApp(existing);
       }
@@ -492,42 +495,28 @@
     document.getElementById("basicDetailsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!userRef) return;
-      const btn = document.getElementById("bdSubmitBtn");
-      const msg = document.getElementById("bdMsg");
-      msg.textContent = "";
-      btn.disabled = true;
-
-      const customerId = userProfile?.customerId || generateCustomerId(userRef.uid);
       const details = {
         uid: userRef.uid,
-        customerId,
+        customerId: userProfile?.customerId || generateCustomerId(userRef.uid),
         accountType: "customer",
         email: userRef.email || "",
         name: document.getElementById("bdName").value.trim(),
         phone: document.getElementById("bdPhone").value.trim(),
         age: Number(document.getElementById("bdAge").value),
         gender: document.getElementById("bdGender").value,
+        creditScore: userProfile?.creditScore || null,
         profileCompleted: true,
-        createdAt: userProfile?.createdAt || serverTimestamp(),
         updatedAt: serverTimestamp()
       };
-
-      try {
-        await setDoc(doc(db, "users_app", userRef.uid), details, { merge: true });
-      } catch (err) {
-        sessionStorage.setItem("kk_profile_" + userRef.uid, JSON.stringify(details));
-        console.warn("Firestore profile save fallback:", err.code || err.message);
-      } finally {
-        userProfile = details;
-        btn.disabled = false;
-        showMainApp(details);
-      }
+      try { await setDoc(doc(db, "users_app", userRef.uid), details, { merge: true }); }
+      catch (_) { sessionStorage.setItem("kk_profile_" + userRef.uid, JSON.stringify(details)); }
+      userProfile = details;
+      showMainApp(details);
     });
 
     const slider = document.getElementById("loanSlider");
     slider.addEventListener("input", () => {
-      const p = Number(slider.value);
-      const r = 0.18 / 12, n = 12;
+      const p = Number(slider.value), r = 0.18 / 12, n = 12;
       const emi = Math.round((p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
       document.getElementById("loanAmtDisplay").textContent = "₹" + p.toLocaleString("en-IN");
       document.getElementById("emiPill").textContent = "₹" + emi.toLocaleString("en-IN") + "/mo";
@@ -535,18 +524,15 @@
     });
 
     window.switchView = (id, btn) => {
-      ["viewHome", "viewLoans", "viewScore", "viewProfile"].forEach(v =>
-        document.getElementById(v).classList.toggle("hidden", v !== id)
-      );
+      ["viewHome", "viewLoans", "viewScore", "viewProfile"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
       document.querySelectorAll("#bottomNav button").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
+      if (id === "viewScore" && sessionStorage.getItem("kk_cb_pending") === "1") {
+        document.getElementById("cbReturnPrompt").classList.remove("hidden");
+      }
     };
 
-    window.goLoanForm = (cat) => {
-      setCategory(cat);
-      switchView("viewLoans", document.querySelector('#bottomNav button[data-v="viewLoans"]'));
-    };
-
+    window.goLoanForm = (cat) => { setCategory(cat); switchView("viewLoans", document.querySelector('#bottomNav button[data-v="viewLoans"]')); };
     window.setCategory = (cat) => {
       activeCat = cat;
       const isB = cat === "business";
@@ -557,40 +543,19 @@
       document.getElementById("partnerBox").classList.add("hidden");
     };
 
-    async function fetchPartnerLinks(category) {
-      try {
-        const snap = await getDocs(query(collection(db, "partner_lenders"), where("active", "!=", false)));
-        const rows = snap.docs
-          .map(d => ({ id: d.id, ...d.data() }))
-          .filter(x => x.category === category || x.category === "both");
-        if (rows.length > 0) {
-          return rows.map(r => ({ label: r.name || "Partner Lender", href: r.url }));
-        }
-      } catch (_) {}
-      return FALLBACK_PARTNER_URLS[category] || [];
-    }
-
-    document.getElementById("lspForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!userRef) return;
-      const btn = document.getElementById("lspSubmitBtn");
-      const statusEl = document.getElementById("formStatus");
-      statusEl.className = "ok";
-      statusEl.textContent = "";
-      btn.disabled = true;
-
-      const docData = {
+    function collectLoanPayload(status) {
+      return {
         uid: userRef.uid,
         customerId: userProfile?.customerId || generateCustomerId(userRef.uid),
-        email: userRef.email,
-        category: activeCat,
-        applicantName: document.getElementById("cName").value.trim(),
+        email: userRef.email || "",
+        applicantName: document.getElementById("cName").value.trim() || userProfile?.name || "Customer",
         phone: document.getElementById("cPhone").value.trim(),
         pan: document.getElementById("cPan").value.trim().toUpperCase(),
         city: document.getElementById("cCity").value.trim(),
+        category: activeCat,
         amount: Number(document.getElementById("cAmount").value || 0),
-        consent: true,
-        status: "New",
+        consent: status === "New",
+        status,
         requirements: activeCat === "business" ? {
           businessName: document.getElementById("bName").value.trim(),
           vintage: document.getElementById("bVintage").value,
@@ -601,28 +566,93 @@
           monthlyIncome: Number(document.getElementById("pIncome").value || 0),
           organisation: document.getElementById("pOrg").value.trim()
         },
-        createdAt: serverTimestamp()
+        updatedAt: serverTimestamp()
       };
+    }
 
+    window.saveDraftApplication = async () => {
+      if (!userRef) return;
+      const data = { ...collectLoanPayload("Draft"), createdAt: serverTimestamp() };
       try {
-        await addDoc(collection(db, "loan_applications"), docData);
-        statusEl.textContent = "Submitted! Category partner links unlocked below.";
+        if (editingDraftId) await updateDoc(doc(db, "loan_applications", editingDraftId), data);
+        else { const ref = await addDoc(collection(db, "loan_applications"), data); editingDraftId = ref.id; }
+        document.getElementById("formStatus").textContent = "Draft saved! Profile mein dikh raha hai.";
+        loadHistory();
+      } catch (err) {
+        document.getElementById("formStatus").textContent = "Draft save error: " + (err.code || err.message);
+      }
+    };
 
+    window.resumeDraft = (id, raw) => {
+      editingDraftId = id;
+      setCategory(raw.category === "business" ? "business" : "personal");
+      document.getElementById("cName").value = raw.applicantName || "";
+      document.getElementById("cPhone").value = raw.phone || "";
+      document.getElementById("cPan").value = raw.pan || "";
+      document.getElementById("cCity").value = raw.city || "";
+      document.getElementById("cAmount").value = raw.amount || 50000;
+      document.getElementById("bName").value = raw.requirements?.businessName || "";
+      document.getElementById("bTurnover").value = raw.requirements?.annualTurnover || "";
+      document.getElementById("pIncome").value = raw.requirements?.monthlyIncome || "";
+      document.getElementById("pOrg").value = raw.requirements?.organisation || "";
+      switchView("viewLoans", document.querySelector('#bottomNav button[data-v="viewLoans"]'));
+    };
+
+    async function fetchPartnerLinks(category) {
+      try {
+        const snap = await getDocs(collection(db, "partner_lenders"));
+        const rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(x => x.active !== false && (x.category === category || x.category === "both"));
+        if (rows.length > 0) return rows.map(r => ({ label: r.name || "Partner Lender", href: r.url }));
+      } catch (_) {}
+      return FALLBACK_PARTNER_URLS[category] || [];
+    }
+
+    document.getElementById("lspForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!userRef) return;
+      const data = { ...collectLoanPayload("New"), createdAt: serverTimestamp() };
+      try {
+        if (editingDraftId) { await updateDoc(doc(db, "loan_applications", editingDraftId), data); editingDraftId = null; }
+        else await addDoc(collection(db, "loan_applications"), data);
+        document.getElementById("formStatus").textContent = "Submitted! Partner links & Profile updated.";
         const rows = await fetchPartnerLinks(activeCat);
-        document.getElementById("partnerTitle").textContent =
-          activeCat === "business" ? "Business Loan Partner Links" : "Personal Loan Partner Links";
+        document.getElementById("partnerTitle").textContent = activeCat === "business" ? "Business Loan Partner Links" : "Personal Loan Partner Links";
         document.getElementById("partnerRows").innerHTML = rows.map(r =>
           `<div class="partner-row"><span>${esc(r.label)}</span><a class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;" href="${esc(safeUrl(r.href))}" target="_blank" rel="noopener noreferrer">Open &rarr;</a></div>`
-        ).join("") || `<div>Abhi koi active link nahi hai.</div>`;
+        ).join("");
         document.getElementById("partnerBox").classList.remove("hidden");
         loadHistory();
       } catch (err) {
-        statusEl.className = "err";
-        statusEl.textContent = "Submit failed: " + (err.code || err.message);
-      } finally {
-        btn.disabled = false;
+        document.getElementById("formStatus").textContent = "Submit failed: " + (err.code || err.message);
       }
     });
+
+    async function loadCbLinks() {
+      const links = await fetchPartnerLinks("cb_check");
+      document.getElementById("cbLinksList").innerHTML = links.map(l =>
+        `<div class="partner-row"><span><strong>${esc(l.label)}</strong></span><a class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;" href="${esc(safeUrl(l.href))}" target="_blank" rel="noopener noreferrer" onclick="markCbReturn()">Start CB Check &rarr;</a></div>`
+      ).join("");
+    }
+
+    window.markCbReturn = () => {
+      sessionStorage.setItem("kk_cb_pending", "1");
+      document.getElementById("cbReturnPrompt").classList.remove("hidden");
+    };
+
+    window.saveCreditScore = async (val) => {
+      const score = Number(val);
+      if (!userRef || !(score >= 300 && score <= 900)) {
+        document.getElementById("scoreMsg").textContent = "300 se 900 ke beech valid score enter karein.";
+        return;
+      }
+      sessionStorage.removeItem("kk_cb_pending");
+      try { await setDoc(doc(db, "users_app", userRef.uid), { creditScore: score, scoreUpdatedAt: serverTimestamp() }, { merge: true }); } catch (_) {}
+      userProfile = { ...(userProfile || {}), creditScore: score };
+      updateScoreUI(score);
+      document.getElementById("cbReturnPrompt").classList.add("hidden");
+      document.getElementById("scoreMsg").textContent = `Credit Score ${score} saved in Profile & Home!`;
+      showMainApp(userProfile);
+    };
 
     window.verifyScore = () => {
       const pan = document.getElementById("sPan").value.trim().toUpperCase();
@@ -630,21 +660,35 @@
         document.getElementById("scoreMsg").textContent = "Sahi 10-character PAN enter karein.";
         return;
       }
-      document.getElementById("scoreBadge").textContent = "Ready";
-      document.getElementById("scoreMsg").innerHTML = `PAN ${esc(pan)} verified. <a href="https://kanhakredit.com/go/credit-score" target="_blank" rel="noopener noreferrer">Continue to Credit Score Check &rarr;</a>`;
+      document.getElementById("scoreMsg").innerHTML = `PAN ${esc(pan)} verified. Upar CB Check link open karke wapas aayein aur score save karein.`;
     };
 
     async function loadHistory() {
       try {
         const snap = await getDocs(query(collection(db, "loan_applications"), where("uid", "==", userRef.uid)));
+        const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const drafts = docs.filter(x => x.status === "Draft");
+        document.getElementById("hAppsCount").textContent = docs.length;
+        document.getElementById("hDraftsCount").textContent = drafts.length;
+
         const el = document.getElementById("appsHistory");
-        if (snap.empty) { el.textContent = "No applications yet."; return; }
-        el.innerHTML = snap.docs.map(d => {
-          const x = d.data();
-          return `<div style="padding:8px 0;border-bottom:1px solid var(--line);"><strong>${esc((x.category || "").toUpperCase())}</strong> • ₹${Number(x.amount || 0).toLocaleString("en-IN")} • <span class="pill">${esc(x.status || "New")}</span></div>`;
+        if (!docs.length) { el.textContent = "No drafts or applications yet."; return; }
+        el.innerHTML = docs.map(x => {
+          const encoded = encodeURIComponent(JSON.stringify(x));
+          const resumeBtn = x.status === "Draft"
+            ? `<button class="btn btn-gold" style="width:auto;padding:6px 12px;font-size:12px;margin-top:8px;" onclick="resumeDraft('${esc(x.id)}', JSON.parse(decodeURIComponent('${encoded}')))">Resume Draft</button>`
+            : "";
+          return `<div class="app-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong>${esc((x.category || "personal").toUpperCase())} &bull; ₹${Number(x.amount || 0).toLocaleString("en-IN")}</strong>
+              <span class="pill">${esc(x.status || "New")}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${esc(x.applicantName || "-")} &bull; ${esc(x.city || "-")} &bull; PAN: ${esc(x.pan || "-")}</div>
+            ${resumeBtn}
+          </div>`;
         }).join("");
       } catch (err) {
-        document.getElementById("appsHistory").textContent = "Applications load nahi ho sakein: " + (err.code || err.message);
+        document.getElementById("appsHistory").textContent = "History load nahi ho saki: " + (err.code || err.message);
       }
     }
   </script>
