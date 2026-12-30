@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kanha Kredit Admin — RBAC Console</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanha Kredit Admin — Web Console</title>
   <meta name="theme-color" content="#07132a" />
   <link rel="icon" type="image/png" href="/logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -11,217 +11,199 @@
     :root {
       --navy: #07132a; --royal: #143a7b; --blue-mid: #1f56b5;
       --gold: #f5b700; --gold-bright: #ffd147; --gold-soft: #fff8dc;
-      --bg: #e7edf6; --line: #dbe3ef; --muted: #475569; --radius: 18px;
+      --bg: #eef2f7; --line: #dbe3ef; --muted: #475569; --radius: 16px;
       --ok: #0f766e; --err: #b91c1c;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; }
     body {
       margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-      background: radial-gradient(circle at top, #143a7b 0%, #07132a 55%, var(--bg) 55%);
-      min-height: 100vh; color: var(--navy); display: flex; justify-content: center;
-    }
-    .apk-shell {
-      width: 100%; max-width: 460px; min-height: 100vh; background: #f3f6fb;
-      position: relative; box-shadow: 0 24px 60px rgba(7, 19, 42, 0.35); padding-bottom: 78px;
+      background: var(--bg); min-height: 100vh; color: var(--navy);
     }
     .hdr {
       position: sticky; top: 0; z-index: 40;
       background: linear-gradient(120deg, var(--navy), var(--royal)); color: #fff;
-      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 8px; border-bottom: 3px solid var(--gold);
+      padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; border-bottom: 3px solid var(--gold);
     }
-    .hdr-brand { display: flex; align-items: center; gap: 9px; }
-    .hdr-brand img { width: 34px; height: 34px; border-radius: 10px; background: var(--gold); padding: 3px; object-fit: contain; }
-    .chip { background: rgba(255,255,255,.16); color: #fff; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .hdr-brand { display: flex; align-items: center; gap: 11px; }
+    .hdr-brand img { width: 38px; height: 38px; border-radius: 10px; background: var(--gold); padding: 4px; object-fit: contain; }
+    .chip { background: rgba(255,255,255,.16); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; display: inline-block; }
     .chip.gold { background: var(--gold); color: var(--navy); }
     .chip.dark { background: var(--navy); color: var(--gold-bright); }
     .chip.ok { background: #ccfbf1; color: #115e59; }
     .chip.off { background: #fee2e2; color: #991b1b; }
-    .wrap { padding: 12px; }
-    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
-    .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 14px; padding: 12px; }
-    .kpi.full { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
-    .kpi .val { font-size: 20px; font-weight: 900; margin-top: 3px; color: var(--navy); }
-    .nav-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
-    .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 9px 13px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 14px; padding: 14px 16px; }
+    .kpi .val { font-size: 22px; font-weight: 900; margin-top: 4px; color: var(--navy); }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .nav-tabs button { border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .nav-tabs button.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
-    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(7,19,42,.05); }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
-    .toolbar-3 { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-bottom: 10px; }
-    .chart-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .lender-form { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 12px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: 0 8px 20px rgba(7,19,42,.04); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .toolbar input { flex: 1; min-width: 220px; }
+    .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .lender-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: #f8fafc; font-size: 11px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-    .btn { border: 0; border-radius: 11px; padding: 9px 12px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+    .btn { border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--navy); }
     .btn-dark { background: var(--navy); color: #fff; }
     .btn-danger { background: #fee2e2; color: #991b1b; }
     .btn-soft { background: #e2e8f0; color: var(--navy); }
-    select, input { padding: 9px 10px; border-radius: 10px; border: 1px solid #cbd5e1; width: 100%; font-size: 13px; background: #fff; }
+    select, input { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 13.5px; background: #fff; }
     td select { width: auto; }
-    .toast { font-size: 12.5px; font-weight: 700; color: var(--ok); margin-top: 8px; min-height: 18px; }
+    .toast { font-size: 13px; font-weight: 700; color: var(--ok); margin-top: 8px; min-height: 18px; }
     .err-toast { color: var(--err); }
-    .sync-bar { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); z-index: 40; box-shadow: 0 -8px 24px rgba(7,19,42,.08); }
-    .bottom-bar button { border: 0; background: transparent; padding: 11px 6px; font-size: 11.5px; font-weight: 800; color: var(--navy); cursor: pointer; }
-    .hidden { display: none !important; visibility: hidden !important; }
+    .sync-bar { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="apk-shell">
-    <header class="hdr">
-      <div class="hdr-brand">
-        <img src="/logo.png" alt="Logo" />
-        <div>
-          <div style="font-weight:900;font-size:15px;">Kanha Kredit Admin</div>
-          <div style="font-size:10.5px;color:#fde68a;">APK Console &bull; Live Sync v2</div>
-        </div>
+  <header class="hdr">
+    <div class="hdr-brand">
+      <img src="/logo.png" alt="Logo" />
+      <div>
+        <div style="font-weight:900;font-size:17px;">Kanha Kredit Admin</div>
+        <div style="font-size:11.5px;color:#fde68a;">Web Operations Console &bull; Live Sync</div>
       </div>
-      <div id="adminBadges" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <button id="adminLogout" class="btn btn-gold hidden" style="padding:6px 11px;font-size:12px;" type="button">Logout</button>
+    </div>
+    <div id="adminBadges" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button id="adminLogout" class="btn btn-gold hidden" style="padding:7px 13px;font-size:12.5px;" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main id="adminLogin" class="wrap">
+    <div class="panel" style="max-width:460px;margin:48px auto;text-align:center;">
+      <h2 style="margin:0 0 8px;">Admin Google Sign-In</h2>
+      <p style="color:var(--muted);font-size:13.5px;">Super Admin (KK-ADM-00) aur approved Heads (1, 2, 3) login kar sakte hain.</p>
+      <button id="adminGoogleBtn" class="btn btn-dark" style="width:100%;" type="button">Continue with Google</button>
+      <div id="adminErr" style="color:#b91c1c;font-weight:700;margin-top:12px;font-size:13px;"></div>
+    </div>
+  </main>
+
+  <main id="adminShell" class="wrap hidden">
+    <div class="sync-bar">
+      <span id="liveSyncStatus">Live sync: connecting...</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="kLevel" class="chip dark">KK-ADM-00</span>
+        <button class="btn btn-soft" style="padding:6px 12px;font-size:12px;" type="button" onclick="forceRefreshAll()">Refresh</button>
       </div>
-    </header>
+    </div>
 
-    <main id="adminLogin" class="wrap">
-      <div class="panel" style="text-align:center;margin-top:24px;">
-        <h2 style="margin:0 0 8px;">Admin Google Sign-In</h2>
-        <p style="color:var(--muted);font-size:13px;">Super Admin (KK-ADM-00) aur approved Heads (1, 2, 3) login kar sakte hain.</p>
-        <button id="adminGoogleBtn" class="btn btn-dark" style="width:100%;" type="button">Continue with Google</button>
-        <div id="adminErr" style="color:#b91c1c;font-weight:700;margin-top:12px;font-size:13px;"></div>
+    <div class="kpis">
+      <div class="kpi"><div style="font-size:11.5px;color:var(--muted);font-weight:700;">TOTAL RECORDS</div><div id="kApps" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:11.5px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kVol" class="val">&#8377;0</div></div>
+      <div class="kpi"><div style="font-size:11.5px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kUsers" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:11.5px;color:var(--muted);font-weight:700;">ACTIVE LENDERS</div><div id="kLenders" class="val">0</div></div>
+    </div>
+
+    <div class="nav-tabs">
+      <button id="tabReports" data-perm="canViewReports" onclick="openTab('secReports', this)">Reports</button>
+      <button id="tabUsers" data-perm="canViewUsers" onclick="openTab('secUsers', this)">Users</button>
+      <button id="tabOps" data-perm="canViewOperations" onclick="openTab('secOps', this)">Operations</button>
+      <button id="tabTeam" data-perm="canViewTeam" onclick="openTab('secTeam', this)">Team</button>
+      <button id="tabLenders" data-perm="canManageLenders" onclick="openTab('secLenders', this)">Lenders &amp; CB</button>
+    </div>
+
+    <section id="secReports" class="panel hidden">
+      <div class="panel-head">
+        <h2 style="margin:0;font-size:18px;">Reports — Donut Charts</h2>
+        <span id="routedSummary" class="chip gold">Routed: 0</span>
       </div>
-    </main>
-
-    <main id="adminShell" class="wrap hidden">
-      <div class="sync-bar">
-        <span id="liveSyncStatus">Live sync: connecting...</span>
-        <button class="btn btn-soft" style="padding:5px 10px;font-size:11.5px;" type="button" onclick="forceRefreshAll()">Refresh</button>
+      <div class="chart-grid">
+        <div style="max-width:340px;margin:0 auto;width:100%;"><canvas id="donutCat"></canvas></div>
+        <div style="max-width:340px;margin:0 auto;width:100%;"><canvas id="donutStatus"></canvas></div>
       </div>
+    </section>
 
-      <div class="kpis">
-        <div class="kpi"><div style="font-size:11px;color:var(--muted);font-weight:700;">TOTAL RECORDS</div><div id="kApps" class="val">0</div></div>
-        <div class="kpi"><div style="font-size:11px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kVol" class="val">&#8377;0</div></div>
-        <div class="kpi"><div style="font-size:11px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kUsers" class="val">0</div></div>
-        <div class="kpi"><div style="font-size:11px;color:var(--muted);font-weight:700;">ACTIVE LENDERS</div><div id="kLenders" class="val">0</div></div>
-        <div class="kpi full">
-          <span style="font-size:11.5px;color:var(--muted);font-weight:800;">ADMIN ID</span>
-          <span id="kLevel" class="chip dark" style="font-size:13px;">KK-ADM-00</span>
-        </div>
+    <section id="secUsers" class="panel hidden">
+      <div class="panel-head">
+        <h2 style="margin:0;font-size:18px;">Logged-In Users (<span id="usersTotal">0</span>)</h2>
+        <button class="btn btn-soft" type="button" onclick="exportUsersCsv()">Export CSV</button>
       </div>
-
-      <div class="nav-tabs">
-        <button id="tabReports" data-perm="canViewReports" onclick="openTab('secReports', this)">Reports</button>
-        <button id="tabUsers" data-perm="canViewUsers" onclick="openTab('secUsers', this)">Users</button>
-        <button id="tabOps" data-perm="canViewOperations" onclick="openTab('secOps', this)">Operations</button>
-        <button id="tabTeam" data-perm="canViewTeam" onclick="openTab('secTeam', this)">Team</button>
-        <button id="tabLenders" data-perm="canManageLenders" onclick="openTab('secLenders', this)">Lenders &amp; CB</button>
+      <div class="toolbar">
+        <input id="userSearch" placeholder="Search name, phone, email, KK-USR..." oninput="renderUsersTable()" />
+        <button class="btn btn-soft" type="button" onclick="document.getElementById('userSearch').value='';renderUsersTable();">Clear</button>
       </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Score</th><th>Email</th><th>UID</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-      <section id="secReports" class="panel hidden">
-        <div class="panel-head">
-          <h2 style="margin:0;font-size:17px;">Reports — Donut Charts</h2>
-          <span id="routedSummary" class="chip gold">Routed: 0</span>
-        </div>
-        <div class="chart-grid">
-          <div style="max-width:300px;margin:0 auto;width:100%;"><canvas id="donutCat"></canvas></div>
-          <div style="max-width:300px;margin:0 auto;width:100%;"><canvas id="donutStatus"></canvas></div>
-        </div>
-      </section>
+    <section id="secOps" class="panel hidden">
+      <div class="panel-head">
+        <h2 style="margin:0;font-size:18px;">Operations — Drafts &amp; Apps</h2>
+        <button class="btn btn-soft" type="button" onclick="exportOpsCsv()">Export CSV</button>
+      </div>
+      <div class="toolbar">
+        <input id="opsSearch" placeholder="Search applicant, PAN, phone..." oninput="renderOpsTable()" />
+        <select id="opsStatusFilter" onchange="renderOpsTable()">
+          <option value="ALL">All Status</option>
+          <option value="Draft">Draft</option>
+          <option value="New">New</option>
+          <option value="Verified">Verified</option>
+          <option value="Routed">Routed</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+        <button class="btn btn-soft" type="button" onclick="resetOpsFilter()">Reset</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr></thead>
+          <tbody id="opsBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-      <section id="secUsers" class="panel hidden">
-        <div class="panel-head">
-          <h2 style="margin:0;font-size:17px;">Logged-In Users (<span id="usersTotal">0</span>)</h2>
-          <button class="btn btn-soft" type="button" onclick="exportUsersCsv()">CSV</button>
-        </div>
-        <div class="toolbar">
-          <input id="userSearch" placeholder="Search name, phone, email, KK-USR..." oninput="renderUsersTable()" />
-          <button class="btn btn-soft" type="button" onclick="document.getElementById('userSearch').value='';renderUsersTable();">Clear</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Score</th><th>Email</th><th>UID</th></tr></thead>
-            <tbody id="usersBody"></tbody>
-          </table>
-        </div>
-      </section>
+    <section id="secTeam" class="panel hidden">
+      <div class="panel-head">
+        <h2 style="margin:0;font-size:18px;">Hierarchy &amp; Team</h2>
+        <span class="chip dark">RBAC Slots</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role ID</th><th>Name</th><th>Email</th><th>Rep</th><th>Usr</th><th>Ops</th><th>Edit</th><th>Save</th></tr></thead>
+          <tbody id="teamBody"></tbody>
+        </table>
+      </div>
+      <div id="teamToast" class="toast"></div>
+    </section>
 
-      <section id="secOps" class="panel hidden">
-        <div class="panel-head">
-          <h2 style="margin:0;font-size:17px;">Operations — Drafts &amp; Apps</h2>
-          <button class="btn btn-soft" type="button" onclick="exportOpsCsv()">CSV</button>
+    <section id="secLenders" class="panel hidden">
+      <div class="panel-head">
+        <h2 style="margin:0;font-size:18px;">Lenders &amp; CB Check</h2>
+        <span id="lenderCountChip" class="chip gold">0 Links</span>
+      </div>
+      <form id="lenderForm" class="lender-form">
+        <input id="lName" required placeholder="Name (e.g. HDFC / CIBIL CB Check)" />
+        <select id="lCategory">
+          <option value="personal">Personal Loan</option>
+          <option value="business">Business Loan</option>
+          <option value="both">Both (Personal + Business)</option>
+          <option value="cb_check">CB Check (Credit Bureau)</option>
+        </select>
+        <input id="lUrl" required placeholder="https://partner-or-cb-url (ya domain.com/path)" />
+        <div style="display:flex;gap:8px;">
+          <button id="lenderSubmitBtn" class="btn btn-gold" style="flex:1;" type="submit">+ Add Link</button>
+          <button id="lenderCancelEditBtn" class="btn btn-soft hidden" type="button" onclick="cancelLenderEdit()">Cancel</button>
         </div>
-        <div class="toolbar-3">
-          <input id="opsSearch" placeholder="Search applicant, PAN, phone..." oninput="renderOpsTable()" />
-          <select id="opsStatusFilter" onchange="renderOpsTable()">
-            <option value="ALL">All Status</option>
-            <option value="Draft">Draft</option>
-            <option value="New">New</option>
-            <option value="Verified">Verified</option>
-            <option value="Routed">Routed</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-          <button class="btn btn-soft" type="button" onclick="resetOpsFilter()">Reset</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr></thead>
-            <tbody id="opsBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="secTeam" class="panel hidden">
-        <div class="panel-head">
-          <h2 style="margin:0;font-size:17px;">Hierarchy &amp; Team</h2>
-          <span class="chip dark">RBAC Slots</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Role ID</th><th>Name</th><th>Email</th><th>Rep</th><th>Usr</th><th>Ops</th><th>Edit</th><th>Save</th></tr></thead>
-            <tbody id="teamBody"></tbody>
-          </table>
-        </div>
-        <div id="teamToast" class="toast"></div>
-      </section>
-
-      <section id="secLenders" class="panel hidden">
-        <div class="panel-head">
-          <h2 style="margin:0;font-size:17px;">Lenders &amp; CB Check</h2>
-          <span id="lenderCountChip" class="chip gold">0 Links</span>
-        </div>
-        <form id="lenderForm" class="lender-form">
-          <input id="lName" required placeholder="Name (e.g. HDFC / CIBIL CB Check)" />
-          <select id="lCategory">
-            <option value="personal">Personal Loan</option>
-            <option value="business">Business Loan</option>
-            <option value="both">Both (Personal + Business)</option>
-            <option value="cb_check">CB Check (Credit Bureau)</option>
-          </select>
-          <input id="lUrl" required placeholder="https://partner-or-cb-url (ya domain.com/path)" />
-          <div style="display:flex;gap:8px;">
-            <button id="lenderSubmitBtn" class="btn btn-gold" style="flex:1;" type="submit">+ Add Link</button>
-            <button id="lenderCancelEditBtn" class="btn btn-soft hidden" type="button" onclick="cancelLenderEdit()">Cancel</button>
-          </div>
-        </form>
-        <div id="lenderToast" class="toast"></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Name</th><th>Category</th><th>URL</th><th>Status</th><th>Actions</th></tr></thead>
-            <tbody id="lendersBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-
-    <nav id="adminBottomBar" class="bottom-bar hidden">
-      <button type="button" onclick="openTab('secUsers', document.getElementById('tabUsers'))">Users</button>
-      <button type="button" onclick="openTab('secOps', document.getElementById('tabOps'))">Operations</button>
-      <button type="button" onclick="openTab('secLenders', document.getElementById('tabLenders'))">CB Links</button>
-    </nav>
-  </div>
+      </form>
+      <div id="lenderToast" class="toast"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>URL</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="lendersBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -292,7 +274,6 @@
       if (!user) {
         document.getElementById("adminLogin").classList.remove("hidden");
         document.getElementById("adminShell").classList.add("hidden");
-        document.getElementById("adminBottomBar").classList.add("hidden");
         document.getElementById("adminLogout").classList.add("hidden");
         return;
       }
@@ -329,7 +310,6 @@
       document.getElementById("kLevel").textContent = currentProfile.adminId;
       document.getElementById("adminLogin").classList.add("hidden");
       document.getElementById("adminShell").classList.remove("hidden");
-      document.getElementById("adminBottomBar").classList.remove("hidden");
       document.getElementById("adminLogout").classList.remove("hidden");
 
       applyPermissionsToTabs();
