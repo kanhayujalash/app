@@ -57,15 +57,9 @@
     .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 14px; padding: 12px; }
     .kpi.full { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
     .kpi .val { font-size: 20px; font-weight: 900; margin-top: 3px; color: var(--navy); }
-    .nav-tabs {
-      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
-      scrollbar-width: none;
-    }
+    .nav-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; scrollbar-width: none; }
     .nav-tabs::-webkit-scrollbar { display: none; }
-    .nav-tabs button {
-      flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--navy);
-      padding: 9px 13px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
+    .nav-tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 9px 13px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .nav-tabs button.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
     .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(7,19,42,.05); }
     .chart-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -83,13 +77,7 @@
     td select { width: auto; }
     .toast { font-size: 12.5px; font-weight: 700; color: var(--royal); margin-top: 8px; }
     .sync-bar { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 460px;
-      background: #fff; border-top: 2px solid var(--line);
-      display: grid; grid-template-columns: repeat(3, 1fr); z-index: 40;
-      box-shadow: 0 -8px 24px rgba(7,19,42,.08);
-    }
+    .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); z-index: 40; box-shadow: 0 -8px 24px rgba(7,19,42,.08); }
     .bottom-bar button { border: 0; background: transparent; padding: 11px 6px; font-size: 11.5px; font-weight: 800; color: var(--navy); cursor: pointer; }
     .hidden { display: none !important; visibility: hidden !important; }
   </style>
@@ -248,7 +236,7 @@
       measurementId: "G-H0GH68M4WN"
     };
 
-    const SUPER_ADMIN_EMAIL = "kanhayujalash@gmail.com";
+    const SUPER_ADMIN_EMAILS = ["kanhayujalash@gmail.com", "yuvraj.kanhatech@gmail.com"];
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     await setPersistence(auth, browserLocalPersistence).catch(() => {});
@@ -297,7 +285,7 @@
       cachedTeamDocs = teamDocs;
 
       const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
-      isSuperAdmin = email === SUPER_ADMIN_EMAIL.toLowerCase() || matched?.level === "super_admin";
+      isSuperAdmin = SUPER_ADMIN_EMAILS.includes(email) || matched?.level === "super_admin";
       if (!isSuperAdmin && (!matched || matched.active === false)) {
         await signOut(auth);
         document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin ya assigned Head 1/2/3 login kar sakte hain.";
@@ -322,22 +310,20 @@
 
     function startLiveListeners() {
       const statusEl = document.getElementById("liveSyncStatus");
-      let errCount = 0;
 
       unsubs.push(onSnapshot(collection(db, "users_app"), (snap) => {
         latestUsersRaw = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAll();
         statusEl.textContent = "Live sync: connected";
       }, (err) => {
-        errCount++;
         statusEl.textContent = `users_app sync error: ${err.code || err.message}`;
       }));
 
       unsubs.push(onSnapshot(collection(db, "loan_applications"), (snap) => {
         latestApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAll();
+        statusEl.textContent = "Live sync: connected";
       }, (err) => {
-        errCount++;
         statusEl.textContent = `loan_applications sync error: ${err.code || err.message}`;
       }));
 
@@ -345,8 +331,7 @@
         latestLenders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAll();
       }, (err) => {
-        errCount++;
-        if (!errCount) statusEl.textContent = `lenders sync error: ${err.code || err.message}`;
+        statusEl.textContent = `lenders sync error: ${err.code || err.message}`;
       }));
     }
 
@@ -446,7 +431,7 @@
         </tr>`;
       }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
 
-      const superRow = `<tr><td><span class="chip gold">KK-ADM-00</span></td><td><input value="Kanha Yujalash" disabled /></td><td><input value="${esc(SUPER_ADMIN_EMAIL)}" disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td>Full</td></tr>`;
+      const superRow = `<tr><td><span class="chip gold">KK-ADM-00</span></td><td><input value="Kanha Yujalash" disabled /></td><td><input value="kanhayujalash@gmail.com" disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td>Full</td></tr>`;
       const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) => cachedTeamDocs.find(t => t.level === lvl) || { id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`, name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false });
       document.getElementById("teamBody").innerHTML = superRow + headSlots.map((h, i) => `
         <tr data-lvl="${esc(h.level)}">
