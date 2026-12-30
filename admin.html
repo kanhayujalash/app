@@ -12,6 +12,7 @@
       --navy: #07132a; --royal: #143a7b; --blue-mid: #1f56b5;
       --gold: #f5b700; --gold-bright: #ffd147; --gold-soft: #fff8dc;
       --bg: #e7edf6; --line: #dbe3ef; --muted: #475569; --radius: 18px;
+      --ok: #0f766e; --err: #b91c1c;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
@@ -34,6 +35,8 @@
     .chip { background: rgba(255,255,255,.16); color: #fff; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
     .chip.gold { background: var(--gold); color: var(--navy); }
     .chip.dark { background: var(--navy); color: var(--gold-bright); }
+    .chip.ok { background: #ccfbf1; color: #115e59; }
+    .chip.off { background: #fee2e2; color: #991b1b; }
     .wrap { padding: 12px; }
     .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
     .kpi { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 14px; padding: 12px; }
@@ -44,21 +47,24 @@
     .nav-tabs button { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: var(--navy); padding: 9px 13px; border-radius: 12px; font-weight: 800; font-size: 12px; cursor: pointer; }
     .nav-tabs button.active { background: var(--navy); color: var(--gold-bright); border-color: var(--navy); }
     .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 20px rgba(7,19,42,.05); }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .toolbar { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; }
+    .toolbar-3 { display: grid; grid-template-columns: 1fr 120px auto; gap: 8px; margin-bottom: 10px; }
     .chart-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .lender-form { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 12px; }
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
     th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { background: #f8fafc; font-size: 11px; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-    .btn { border: 0; border-radius: 11px; padding: 10px 13px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn { border: 0; border-radius: 11px; padding: 9px 12px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: var(--navy); }
     .btn-dark { background: var(--navy); color: #fff; }
     .btn-danger { background: #fee2e2; color: #991b1b; }
     .btn-soft { background: #e2e8f0; color: var(--navy); }
     select, input { padding: 9px 10px; border-radius: 10px; border: 1px solid #cbd5e1; width: 100%; font-size: 13px; background: #fff; }
     td select { width: auto; }
-    .toast { font-size: 12.5px; font-weight: 700; color: var(--royal); margin-top: 8px; }
-    .err-toast { color: #b91c1c; }
+    .toast { font-size: 12.5px; font-weight: 700; color: var(--ok); margin-top: 8px; min-height: 18px; }
+    .err-toast { color: var(--err); }
     .sync-bar { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); z-index: 40; box-shadow: 0 -8px 24px rgba(7,19,42,.08); }
     .bottom-bar button { border: 0; background: transparent; padding: 11px 6px; font-size: 11.5px; font-weight: 800; color: var(--navy); cursor: pointer; }
@@ -72,7 +78,7 @@
         <img src="/logo.png" alt="Logo" />
         <div>
           <div style="font-weight:900;font-size:15px;">Kanha Kredit Admin</div>
-          <div style="font-size:10.5px;color:#fde68a;">APK Console &bull; Live Sync</div>
+          <div style="font-size:10.5px;color:#fde68a;">APK Console &bull; Live Sync v2</div>
         </div>
       </div>
       <div id="adminBadges" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
@@ -115,7 +121,10 @@
       </div>
 
       <section id="secReports" class="panel hidden">
-        <h2 style="margin:0 0 12px;font-size:17px;">Reports — Donut Charts</h2>
+        <div class="panel-head">
+          <h2 style="margin:0;font-size:17px;">Reports — Donut Charts</h2>
+          <span id="routedSummary" class="chip gold">Routed: 0</span>
+        </div>
         <div class="chart-grid">
           <div style="max-width:300px;margin:0 auto;width:100%;"><canvas id="donutCat"></canvas></div>
           <div style="max-width:300px;margin:0 auto;width:100%;"><canvas id="donutStatus"></canvas></div>
@@ -123,7 +132,14 @@
       </section>
 
       <section id="secUsers" class="panel hidden">
-        <h2 style="margin:0 0 10px;font-size:17px;">Logged-In Users (<span id="usersTotal">0</span>)</h2>
+        <div class="panel-head">
+          <h2 style="margin:0;font-size:17px;">Logged-In Users (<span id="usersTotal">0</span>)</h2>
+          <button class="btn btn-soft" type="button" onclick="exportUsersCsv()">CSV</button>
+        </div>
+        <div class="toolbar">
+          <input id="userSearch" placeholder="Search name, phone, email, KK-USR..." oninput="renderUsersTable()" />
+          <button class="btn btn-soft" type="button" onclick="document.getElementById('userSearch').value='';renderUsersTable();">Clear</button>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Score</th><th>Email</th><th>UID</th></tr></thead>
@@ -133,7 +149,22 @@
       </section>
 
       <section id="secOps" class="panel hidden">
-        <h2 style="margin:0 0 10px;font-size:17px;">Operations — Drafts &amp; Apps</h2>
+        <div class="panel-head">
+          <h2 style="margin:0;font-size:17px;">Operations — Drafts &amp; Apps</h2>
+          <button class="btn btn-soft" type="button" onclick="exportOpsCsv()">CSV</button>
+        </div>
+        <div class="toolbar-3">
+          <input id="opsSearch" placeholder="Search applicant, PAN, phone..." oninput="renderOpsTable()" />
+          <select id="opsStatusFilter" onchange="renderOpsTable()">
+            <option value="ALL">All Status</option>
+            <option value="Draft">Draft</option>
+            <option value="New">New</option>
+            <option value="Verified">Verified</option>
+            <option value="Routed">Routed</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <button class="btn btn-soft" type="button" onclick="resetOpsFilter()">Reset</button>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr></thead>
@@ -143,7 +174,10 @@
       </section>
 
       <section id="secTeam" class="panel hidden">
-        <h2 style="margin:0 0 10px;font-size:17px;">Hierarchy &amp; Team</h2>
+        <div class="panel-head">
+          <h2 style="margin:0;font-size:17px;">Hierarchy &amp; Team</h2>
+          <span class="chip dark">RBAC Slots</span>
+        </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Role ID</th><th>Name</th><th>Email</th><th>Rep</th><th>Usr</th><th>Ops</th><th>Edit</th><th>Save</th></tr></thead>
@@ -154,7 +188,10 @@
       </section>
 
       <section id="secLenders" class="panel hidden">
-        <h2 style="margin:0 0 10px;font-size:17px;">Lenders &amp; CB Check</h2>
+        <div class="panel-head">
+          <h2 style="margin:0;font-size:17px;">Lenders &amp; CB Check</h2>
+          <span id="lenderCountChip" class="chip gold">0 Links</span>
+        </div>
         <form id="lenderForm" class="lender-form">
           <input id="lName" required placeholder="Name (e.g. HDFC / CIBIL CB Check)" />
           <select id="lCategory">
@@ -164,7 +201,10 @@
             <option value="cb_check">CB Check (Credit Bureau)</option>
           </select>
           <input id="lUrl" required placeholder="https://partner-or-cb-url (ya domain.com/path)" />
-          <button id="lenderSubmitBtn" class="btn btn-gold" type="submit">+ Add Link</button>
+          <div style="display:flex;gap:8px;">
+            <button id="lenderSubmitBtn" class="btn btn-gold" style="flex:1;" type="submit">+ Add Link</button>
+            <button id="lenderCancelEditBtn" class="btn btn-soft hidden" type="button" onclick="cancelLenderEdit()">Cancel</button>
+          </div>
         </form>
         <div id="lenderToast" class="toast"></div>
         <div class="table-wrap">
@@ -204,6 +244,7 @@
     };
 
     const SUPER_ADMIN_EMAILS = ["kanhayujalash@gmail.com", "yuvraj.kanhatech@gmail.com"];
+    const STATUSES = ["Draft", "New", "Verified", "Routed", "Rejected"];
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     await setPersistence(auth, browserLocalPersistence).catch(() => {});
@@ -212,7 +253,8 @@
     provider.setCustomParameters({ prompt: "select_account" });
 
     let currentProfile = null, isSuperAdmin = false, cachedTeamDocs = [], chartCat = null, chartStatus = null;
-    let latestApps = [], latestUsersRaw = [], latestLenders = [], unsubs = [];
+    let latestApps = [], latestUsersRaw = [], latestLenders = [], mergedUsersCache = [], unsubs = [];
+    let editingLenderId = null;
 
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const normalizeUrl = (u) => {
@@ -222,6 +264,16 @@
       try { const p = new URL(withProto); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#"; }
       catch (_) { return "#"; }
     };
+    const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+    const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+
+    function downloadCsv(filename, rows) {
+      const blob = new Blob([rows.map(r => r.map(csvCell).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
     getRedirectResult(auth).catch(() => {});
     document.getElementById("adminGoogleBtn").addEventListener("click", async () => {
@@ -303,7 +355,7 @@
             applyPermissionsToTabs();
           }
         }
-        renderAll();
+        renderTeamTable();
       }));
 
       if (currentProfile.canViewUsers) {
@@ -359,56 +411,75 @@
       if (btn) btn.classList.add("active");
     };
 
-    function renderAll() {
-      const mergedUsersMap = new Map();
-      latestUsersRaw.forEach(u => mergedUsersMap.set(u.uid || u.id, { ...u, uid: u.uid || u.id }));
-      latestApps.forEach(a => {
-        if (a.uid && !mergedUsersMap.has(a.uid)) {
-          mergedUsersMap.set(a.uid, { uid: a.uid, customerId: a.customerId, name: a.applicantName, phone: a.phone, email: a.email });
-        }
+    function upsertCharts(pl, bl) {
+      const catEl = document.getElementById("donutCat");
+      const stEl = document.getElementById("donutStatus");
+      if (!chartCat && catEl) {
+        chartCat = new Chart(catEl, {
+          type: "doughnut",
+          data: { labels: ["Personal Loan", "Business Loan"], datasets: [{ data: [pl, bl], backgroundColor: ["#143a7b", "#f5b700"] }] },
+          options: { plugins: { title: { display: true, text: "Personal vs Business" } } }
+        });
+      } else if (chartCat) {
+        chartCat.data.datasets[0].data = [pl, bl];
+        chartCat.update();
+      }
+
+      const counts = STATUSES.map(s => latestApps.filter(a => (a.status || "New") === s).length);
+      if (!chartStatus && stEl) {
+        chartStatus = new Chart(stEl, {
+          type: "doughnut",
+          data: { labels: STATUSES, datasets: [{ data: counts, backgroundColor: ["#64748b", "#07132a", "#1f56b5", "#f5b700", "#dc2626"] }] },
+          options: { plugins: { title: { display: true, text: "Operations Status" } } }
+        });
+      } else if (chartStatus) {
+        chartStatus.data.datasets[0].data = counts;
+        chartStatus.update();
+      }
+    }
+
+    window.renderUsersTable = () => {
+      const q = (document.getElementById("userSearch")?.value || "").trim().toLowerCase();
+      const filtered = mergedUsersCache.filter(u => {
+        if (!q) return true;
+        const uidVal = u.uid || u.id || "";
+        const userId = u.customerId || `KK-USR-${String(uidVal).slice(-6).toUpperCase()}`;
+        return [userId, u.name, u.phone, u.email, uidVal].some(v => String(v || "").toLowerCase().includes(q));
       });
-      const users = Array.from(mergedUsersMap.values());
-
-      const vol = latestApps.reduce((s, x) => s + Number(x.amount || 0), 0);
-      document.getElementById("kApps").textContent = latestApps.length;
-      document.getElementById("kVol").textContent = "₹" + vol.toLocaleString("en-IN");
-      document.getElementById("kUsers").textContent = users.length;
-      document.getElementById("kLenders").textContent = latestLenders.filter(l => l.active !== false).length;
-      document.getElementById("usersTotal").textContent = users.length;
-
-      const pl = latestApps.filter(x => x.category === "personal").length;
-      const bl = latestApps.filter(x => x.category === "business").length;
-      if (chartCat) chartCat.destroy();
-      chartCat = new Chart(document.getElementById("donutCat"), {
-        type: "doughnut",
-        data: { labels: ["Personal Loan", "Business Loan"], datasets: [{ data: [pl, bl], backgroundColor: ["#143a7b", "#f5b700"] }] },
-        options: { plugins: { title: { display: true, text: "Personal vs Business" } } }
-      });
-
-      const statuses = ["Draft", "New", "Verified", "Routed", "Rejected"];
-      if (chartStatus) chartStatus.destroy();
-      chartStatus = new Chart(document.getElementById("donutStatus"), {
-        type: "doughnut",
-        data: { labels: statuses, datasets: [{ data: statuses.map(s => latestApps.filter(a => (a.status || "New") === s).length), backgroundColor: ["#64748b", "#07132a", "#1f56b5", "#f5b700", "#dc2626"] }] },
-        options: { plugins: { title: { display: true, text: "Operations Status" } } }
-      });
-
-      document.getElementById("usersBody").innerHTML = users.map(u => {
+      document.getElementById("usersBody").innerHTML = filtered.map(u => {
         const uidVal = u.uid || u.id;
         const userId = u.customerId || `KK-USR-${String(uidVal).slice(-6).toUpperCase()}`;
         return `<tr><td><span class="chip gold">${esc(userId)}</span></td><td><strong>${esc(u.name || "-")}</strong></td><td>${esc(u.phone || "-")}</td><td>${esc(u.age || "-")}</td><td>${esc(u.gender || "-")}</td><td>${esc(u.creditScore || "Pending")}</td><td>${esc(u.email || "-")}</td><td><code>${esc(uidVal)}</code></td></tr>`;
-      }).join("") || `<tr><td colspan="8">No logins yet</td></tr>`;
+      }).join("") || `<tr><td colspan="8">No matching logins</td></tr>`;
+    };
 
-      document.getElementById("opsBody").innerHTML = latestApps.map(a => {
+    window.resetOpsFilter = () => {
+      document.getElementById("opsSearch").value = "";
+      document.getElementById("opsStatusFilter").value = "ALL";
+      renderOpsTable();
+    };
+
+    window.renderOpsTable = () => {
+      const q = (document.getElementById("opsSearch")?.value || "").trim().toLowerCase();
+      const st = document.getElementById("opsStatusFilter")?.value || "ALL";
+      const filtered = latestApps.filter(a => {
+        const statusVal = a.status || "New";
+        if (st !== "ALL" && statusVal !== st) return false;
+        if (!q) return true;
+        return [a.applicantName, a.customerId, a.phone, a.pan, a.category].some(v => String(v || "").toLowerCase().includes(q));
+      });
+      document.getElementById("opsBody").innerHTML = filtered.map(a => {
         const req = a.category === "business"
           ? `${esc(a.requirements?.businessName || "-")} • ₹${Number(a.requirements?.annualTurnover || 0).toLocaleString("en-IN")}`
           : `${esc(a.requirements?.employment || "-")} • ₹${Number(a.requirements?.monthlyIncome || 0).toLocaleString("en-IN")}/mo`;
         const statusCell = currentProfile?.canEditStatus
-          ? `<select onchange="updStatus('${esc(a.id)}', this.value)">${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
+          ? `<select onchange="updStatus('${esc(a.id)}', this.value)">${STATUSES.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
           : `<span>${esc(a.status || "New")}</span>`;
         return `<tr><td><strong>${esc(a.applicantName || "-")}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(a.customerId || "")}</span></td><td>${esc((a.category || "").toUpperCase())}</td><td>${esc(a.phone || "-")}<br>${esc(a.pan || "-")}</td><td>₹${Number(a.amount || 0).toLocaleString("en-IN")}</td><td>${req}</td><td>${statusCell}</td></tr>`;
-      }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
+      }).join("") || `<tr><td colspan="6">No matching submissions</td></tr>`;
+    };
 
+    function renderTeamTable() {
       const superRow = `<tr><td><span class="chip gold">KK-ADM-00</span></td><td><input value="Kanha Yujalash" disabled /></td><td><input value="kanhayujalash@gmail.com" disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td>Full</td></tr>`;
       const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) => cachedTeamDocs.find(t => t.level === lvl || t.id === lvl) || { id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`, name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: true, canEditStatus: false });
       document.getElementById("teamBody").innerHTML = superRow + headSlots.map((h, i) => `
@@ -422,37 +493,105 @@
           <td><input type="checkbox" class="t-edt" ${h.canEditStatus ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${esc(h.level)}', this.closest('tr'))">Save</button>` : "View"}</td>
         </tr>`).join("");
+    }
 
-      document.getElementById("lendersBody").innerHTML = latestLenders.map(l => `
-        <tr>
+    function renderAll() {
+      const mergedUsersMap = new Map();
+      latestUsersRaw.forEach(u => mergedUsersMap.set(u.uid || u.id, { ...u, uid: u.uid || u.id }));
+      latestApps.forEach(a => {
+        if (a.uid && !mergedUsersMap.has(a.uid)) {
+          mergedUsersMap.set(a.uid, { uid: a.uid, customerId: a.customerId, name: a.applicantName, phone: a.phone, email: a.email });
+        }
+      });
+      mergedUsersCache = Array.from(mergedUsersMap.values());
+
+      const vol = latestApps.reduce((s, x) => s + Number(x.amount || 0), 0);
+      const routed = latestApps.filter(x => x.status === "Routed").length;
+      const activeLendersCount = latestLenders.filter(l => l.active !== false).length;
+
+      document.getElementById("kApps").textContent = latestApps.length;
+      document.getElementById("kVol").textContent = "₹" + vol.toLocaleString("en-IN");
+      document.getElementById("kUsers").textContent = mergedUsersCache.length;
+      document.getElementById("kLenders").textContent = activeLendersCount;
+      document.getElementById("usersTotal").textContent = mergedUsersCache.length;
+      document.getElementById("routedSummary").textContent = `Routed: ${routed}`;
+      document.getElementById("lenderCountChip").textContent = `${latestLenders.length} Links`;
+
+      upsertCharts(
+        latestApps.filter(x => x.category === "personal").length,
+        latestApps.filter(x => x.category === "business").length
+      );
+      renderUsersTable();
+      renderOpsTable();
+      renderTeamTable();
+
+      document.getElementById("lendersBody").innerHTML = latestLenders.map(l => {
+        const cleanUrl = normalizeUrl(l.url);
+        const isActive = l.active !== false;
+        return `<tr>
           <td><strong>${esc(l.name || "-")}</strong></td>
           <td><span class="chip dark">${esc((l.category || "both").toUpperCase())}</span></td>
-          <td style="word-break:break-all;"><a href="${esc(normalizeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
-          <td>${l.active === false ? "Inactive" : "Active"}</td>
-          <td style="display:flex;gap:5px;">
-            <button class="btn btn-soft" onclick="toggleLender('${esc(l.id)}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
+          <td style="word-break:break-all;"><a href="${esc(cleanUrl)}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
+          <td><span class="chip ${isActive ? "ok" : "off"}">${isActive ? "Active" : "Inactive"}</span></td>
+          <td style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="copyLink('${esc(cleanUrl)}')">Copy</button>
+            <button class="btn btn-soft" onclick="startEditLender('${esc(l.id)}')">Edit</button>
+            <button class="btn btn-soft" onclick="toggleLender('${esc(l.id)}', ${!isActive})">${isActive ? "Disable" : "Enable"}</button>
             <button class="btn btn-danger" onclick="removeLender('${esc(l.id)}')">Del</button>
           </td>
-        </tr>`).join("") || `<tr><td colspan="5">Abhi koi link add nahi hua hai.</td></tr>`;
+        </tr>`;
+      }).join("") || `<tr><td colspan="5">Abhi koi link add nahi hua hai.</td></tr>`;
     }
+
+    window.copyLink = async (url) => {
+      const toast = document.getElementById("lenderToast");
+      toast.classList.remove("err-toast");
+      try { await navigator.clipboard.writeText(url); toast.textContent = "Link copied!"; }
+      catch (_) { toast.textContent = url; }
+    };
+
+    window.startEditLender = (id) => {
+      const item = latestLenders.find(x => x.id === id);
+      if (!item) return;
+      editingLenderId = id;
+      document.getElementById("lName").value = item.name || "";
+      document.getElementById("lCategory").value = item.category || "both";
+      document.getElementById("lUrl").value = item.url || "";
+      document.getElementById("lenderSubmitBtn").textContent = "Update Link";
+      document.getElementById("lenderCancelEditBtn").classList.remove("hidden");
+    };
+
+    window.cancelLenderEdit = () => {
+      editingLenderId = null;
+      document.getElementById("lenderForm").reset();
+      document.getElementById("lenderSubmitBtn").textContent = "+ Add Link";
+      document.getElementById("lenderCancelEditBtn").classList.add("hidden");
+    };
 
     document.getElementById("lenderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const toast = document.getElementById("lenderToast");
       toast.classList.remove("err-toast");
-      if (!isSuperAdmin) { toast.classList.add("err-toast"); toast.textContent = "Sirf Super Admin link add kar sakta hai."; return; }
+      if (!isSuperAdmin) { toast.classList.add("err-toast"); toast.textContent = "Sirf Super Admin link add/edit kar sakta hai."; return; }
       const url = normalizeUrl(document.getElementById("lUrl").value);
       if (url === "#") { toast.classList.add("err-toast"); toast.textContent = "Valid URL enter karein."; return; }
       const btn = document.getElementById("lenderSubmitBtn");
       btn.disabled = true;
+      const payload = {
+        name: document.getElementById("lName").value.trim(),
+        category: document.getElementById("lCategory").value,
+        url,
+        updatedAt: serverTimestamp()
+      };
       try {
-        await addDoc(collection(db, "partner_lenders"), {
-          name: document.getElementById("lName").value.trim(),
-          category: document.getElementById("lCategory").value,
-          url, active: true, createdAt: serverTimestamp()
-        });
-        e.target.reset();
-        toast.textContent = "Link saved & live!";
+        if (editingLenderId) {
+          await updateDoc(doc(db, "partner_lenders", editingLenderId), payload);
+          toast.textContent = "Link updated!";
+        } else {
+          await addDoc(collection(db, "partner_lenders"), { ...payload, active: true, createdAt: serverTimestamp() });
+          toast.textContent = "Link saved & live!";
+        }
+        cancelLenderEdit();
       } catch (err) {
         toast.classList.add("err-toast");
         toast.textContent = `Save failed: ${err.code || err.message}`;
@@ -461,33 +600,41 @@
 
     window.toggleLender = async (id, nextActive) => {
       if (!isSuperAdmin) return;
-      try { await updateDoc(doc(db, "partner_lenders", id), { active: nextActive }); }
+      try { await updateDoc(doc(db, "partner_lenders", id), { active: nextActive, updatedAt: serverTimestamp() }); }
       catch (err) { alert(`Toggle error: ${err.code || err.message}`); }
     };
     window.removeLender = async (id) => {
       if (!isSuperAdmin) return;
-      try { await deleteDoc(doc(db, "partner_lenders", id)); }
-      catch (err) { alert(`Delete error: ${err.code || err.message}`); }
+      try {
+        await deleteDoc(doc(db, "partner_lenders", id));
+        if (editingLenderId === id) cancelLenderEdit();
+      } catch (err) { alert(`Delete error: ${err.code || err.message}`); }
     };
     window.updStatus = async (id, status) => {
       if (!currentProfile?.canEditStatus) return;
-      try { await updateDoc(doc(db, "loan_applications", id), { status }); }
+      try { await updateDoc(doc(db, "loan_applications", id), { status, updatedAt: serverTimestamp() }); }
       catch (err) { alert(`Status error: ${err.code || err.message}`); }
     };
     window.saveHead = async (level, tr) => {
       const toast = document.getElementById("teamToast");
       toast.classList.remove("err-toast");
       if (!isSuperAdmin) return;
+      const email = tr.querySelector(".t-email").value.trim().toLowerCase();
+      if (email && !isValidEmail(email)) {
+        toast.classList.add("err-toast");
+        toast.textContent = "Valid Gmail/email enter karein.";
+        return;
+      }
       const idxNum = level === "head_1" ? 1 : level === "head_2" ? 2 : 3;
       const payload = {
         level, adminId: `KK-ADM-0${idxNum}`, label: `Head ${idxNum}`,
         name: tr.querySelector(".t-name").value.trim(),
-        email: tr.querySelector(".t-email").value.trim().toLowerCase(),
+        email,
         canViewReports: tr.querySelector(".t-rep").checked,
         canViewUsers: tr.querySelector(".t-usr").checked,
         canViewOperations: tr.querySelector(".t-ops").checked,
         canEditStatus: tr.querySelector(".t-edt").checked,
-        active: true, updatedAt: serverTimestamp()
+        active: Boolean(email), updatedAt: serverTimestamp()
       };
       try {
         await setDoc(doc(db, "users_team", level), payload, { merge: true });
@@ -499,6 +646,21 @@
         toast.classList.add("err-toast");
         toast.textContent = `Team save error: ${err.code || err.message}`;
       }
+    };
+
+    window.exportUsersCsv = () => {
+      const rows = [["User ID", "Name", "Mobile", "Age", "Gender", "Score", "Email", "UID"]];
+      mergedUsersCache.forEach(u => {
+        const uidVal = u.uid || u.id || "";
+        rows.push([u.customerId || `KK-USR-${String(uidVal).slice(-6).toUpperCase()}`, u.name || "", u.phone || "", u.age || "", u.gender || "", u.creditScore || "Pending", u.email || "", uidVal]);
+      });
+      downloadCsv("kanha-kredit-users.csv", rows);
+    };
+
+    window.exportOpsCsv = () => {
+      const rows = [["Applicant", "Customer ID", "Category", "Phone", "PAN", "Amount", "Status"]];
+      latestApps.forEach(a => rows.push([a.applicantName || "", a.customerId || "", a.category || "", a.phone || "", a.pan || "", a.amount || 0, a.status || "New"]));
+      downloadCsv("kanha-kredit-operations.csv", rows);
     };
   </script>
 </body>
