@@ -296,7 +296,6 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
     import {
       getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence,
       signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut
@@ -346,10 +345,6 @@
     document.getElementById("continueWebBtn").addEventListener("click", () => { localStorage.setItem("kk_web_bypass", "1"); gate.classList.add("hidden"); });
 
     const app = initializeApp(firebaseConfig);
-    initializeAppCheck(app, {
-      provider: new ReCaptchaEnterpriseProvider("6LdtF1UuAAAAANFXgtvf0_ZU_7MOr6Km4OJNsUuD"),
-      isTokenAutoRefreshEnabled: true
-    });
     const auth = getAuth(app);
     await setPersistence(auth, browserLocalPersistence).catch(() => {});
     const db = getFirestore(app);
