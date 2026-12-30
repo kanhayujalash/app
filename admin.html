@@ -40,7 +40,7 @@
   <header class="hdr">
     <div>
       <div style="font-weight:900;font-size:17px;">Kanha Kredit Admin</div>
-      <div style="font-size:11.5px;opacity:.85;">Super Admin + Head 1 / Head 2 / Head 3 + Lenders Manager</div>
+      <div style="font-size:11.5px;opacity:.85;">Super Admin + Head 1 / Head 2 / Head 3 + Lenders &amp; CB Check Manager</div>
     </div>
     <div id="adminBadges" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button id="adminLogout" class="btn btn-gold hidden" type="button">Logout</button>
@@ -58,10 +58,10 @@
 
   <main id="adminShell" class="wrap hidden">
     <div class="kpis">
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL APPLICATIONS</div><div id="kApps" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL RECORDS</div><div id="kApps" class="val">0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">TOTAL VOLUME</div><div id="kVol" class="val">&#8377;0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">LOGGED-IN USERS</div><div id="kUsers" class="val">0</div></div>
-      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ACTIVE LENDERS</div><div id="kLenders" class="val">0</div></div>
+      <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ACTIVE LENDERS &amp; CB</div><div id="kLenders" class="val">0</div></div>
       <div class="kpi"><div style="font-size:12px;color:var(--muted);font-weight:700;">ADMIN ID</div><div id="kLevel" class="val">—</div></div>
     </div>
 
@@ -70,7 +70,7 @@
       <button id="tabUsers" data-perm="canViewUsers" onclick="openTab('secUsers', this)">Users</button>
       <button id="tabOps" data-perm="canViewOperations" onclick="openTab('secOps', this)">Operations</button>
       <button id="tabTeam" data-perm="canViewTeam" onclick="openTab('secTeam', this)">Hierarchy &amp; Team</button>
-      <button id="tabLenders" data-perm="canManageLenders" onclick="openTab('secLenders', this)">Lenders</button>
+      <button id="tabLenders" data-perm="canManageLenders" onclick="openTab('secLenders', this)">Lenders &amp; CB Check</button>
     </div>
 
     <section id="secReports" class="panel hidden">
@@ -85,14 +85,14 @@
       <h2 style="margin:0 0 12px;">Users Logged In (<span id="usersTotal">0</span>)</h2>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Email</th><th>Auth UID</th></tr></thead>
+          <thead><tr><th>User ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Gender</th><th>Credit Score</th><th>Email</th><th>Auth UID</th></tr></thead>
           <tbody id="usersBody"></tbody>
         </table>
       </div>
     </section>
 
     <section id="secOps" class="panel hidden">
-      <h2 style="margin:0 0 12px;">Operations — Form Submissions</h2>
+      <h2 style="margin:0 0 12px;">Operations — Drafts &amp; Submissions</h2>
       <div style="overflow-x:auto;">
         <table>
           <thead><tr><th>Applicant</th><th>Category</th><th>Phone &amp; PAN</th><th>Amount</th><th>Requirements</th><th>Status</th></tr></thead>
@@ -118,21 +118,22 @@
     </section>
 
     <section id="secLenders" class="panel hidden">
-      <h2 style="margin:0 0 12px;">Lenders Manager (Add / Remove Partner Links)</h2>
+      <h2 style="margin:0 0 12px;">Lenders &amp; CB Check Manager</h2>
       <form id="lenderForm" class="lender-form">
-        <input id="lName" required placeholder="Lender Name (e.g. HDFC / Bajaj)" />
+        <input id="lName" required placeholder="Name (e.g. HDFC / CIBIL CB Check)" />
         <select id="lCategory">
           <option value="personal">Personal Loan</option>
           <option value="business">Business Loan</option>
           <option value="both">Both (Personal + Business)</option>
+          <option value="cb_check">CB Check (Credit Bureau)</option>
         </select>
-        <input id="lUrl" type="url" required placeholder="https://partner-referral-url" />
-        <button class="btn btn-gold" type="submit">+ Add Lender</button>
+        <input id="lUrl" type="url" required placeholder="https://partner-or-cb-url" />
+        <button class="btn btn-gold" type="submit">+ Add Link</button>
       </form>
       <div id="lenderToast" class="toast"></div>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Lender Name</th><th>Category</th><th>URL</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Name</th><th>Category</th><th>URL</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="lendersBody"></tbody>
         </table>
       </div>
@@ -155,45 +156,25 @@
     };
 
     const SUPER_ADMIN_EMAIL = "kanhayujalash@gmail.com";
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
-    let currentProfile = null;
-    let isSuperAdmin = false;
-    let cachedTeamDocs = [];
-    let chartCat = null, chartStatus = null;
-
-    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-
+    let currentProfile = null, isSuperAdmin = false, cachedTeamDocs = [], chartCat = null, chartStatus = null;
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const safeUrl = (u) => {
-      try {
-        const parsed = new URL(String(u || ""));
-        return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "#";
-      } catch (_) {
-        return "#";
-      }
+      try { const p = new URL(String(u || "")); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#"; }
+      catch (_) { return "#"; }
     };
 
-    getRedirectResult(auth).catch((err) => {
-      if (err?.code) document.getElementById("adminErr").textContent = `${err.code}: ${err.message}`;
-    });
-
+    getRedirectResult(auth).catch(() => {});
     document.getElementById("adminGoogleBtn").addEventListener("click", async () => {
-      document.getElementById("adminErr").textContent = "";
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
-          await signInWithRedirect(auth, provider);
-        } else {
-          document.getElementById("adminErr").textContent = `${e.code || "Error"}: ${e.message}`;
-        }
+      try { await signInWithPopup(auth, provider); }
+      catch (e) {
+        if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") await signInWithRedirect(auth, provider);
+        else document.getElementById("adminErr").textContent = `${e.code}: ${e.message}`;
       }
     });
     document.getElementById("adminLogout").addEventListener("click", () => signOut(auth));
@@ -205,83 +186,46 @@
         document.getElementById("adminLogout").classList.add("hidden");
         return;
       }
-
       const email = (user.email || "").toLowerCase();
       let teamDocs = [];
-      try {
-        const teamSnap = await getDocs(collection(db, "users_team"));
-        teamDocs = teamSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      } catch (_) {}
+      try { const snap = await getDocs(collection(db, "users_team")); teamDocs = snap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (_) {}
       cachedTeamDocs = teamDocs;
 
       const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
       isSuperAdmin = email === SUPER_ADMIN_EMAIL.toLowerCase() || matched?.level === "super_admin";
-
       if (!isSuperAdmin && (!matched || matched.active === false)) {
         await signOut(auth);
-        document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin (kanhayujalash@gmail.com) ya assigned Head 1/2/3 login kar sakte hain.";
+        document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin ya assigned Head 1/2/3 login kar sakte hain.";
         return;
       }
 
       currentProfile = isSuperAdmin
-        ? {
-            level: "super_admin",
-            adminId: "KK-ADM-00",
-            label: "Super Admin",
-            canViewReports: true,
-            canViewUsers: true,
-            canViewOperations: true,
-            canViewTeam: true,
-            canManageLenders: true,
-            canEditStatus: true
-          }
-        : {
-            level: matched.level || "head_1",
-            adminId: matched.adminId || "KK-ADM-01",
-            label: matched.label || "Head",
-            canViewReports: Boolean(matched.canViewReports),
-            canViewUsers: Boolean(matched.canViewUsers),
-            canViewOperations: Boolean(matched.canViewOperations),
-            canViewTeam: false,
-            canManageLenders: false,
-            canEditStatus: Boolean(matched.canEditStatus)
-          };
+        ? { level: "super_admin", adminId: "KK-ADM-00", label: "Super Admin", canViewReports: true, canViewUsers: true, canViewOperations: true, canViewTeam: true, canManageLenders: true, canEditStatus: true }
+        : { level: matched.level || "head_1", adminId: matched.adminId || "KK-ADM-01", label: matched.label || "Head", canViewReports: Boolean(matched.canViewReports), canViewUsers: Boolean(matched.canViewUsers), canViewOperations: Boolean(matched.canViewOperations), canViewTeam: false, canManageLenders: false, canEditStatus: Boolean(matched.canEditStatus) };
 
       document.getElementById("adminBadges").querySelectorAll(".dynamic-chip").forEach(n => n.remove());
-      document.getElementById("adminBadges").insertAdjacentHTML("afterbegin",
-        `<span class="chip dynamic-chip">${esc(user.displayName || email)}</span><span class="chip gold dynamic-chip">${esc(currentProfile.adminId)} • ${esc(currentProfile.label)}</span>`
-      );
+      document.getElementById("adminBadges").insertAdjacentHTML("afterbegin", `<span class="chip dynamic-chip">${esc(user.displayName || email)}</span><span class="chip gold dynamic-chip">${esc(currentProfile.adminId)} • ${esc(currentProfile.label)}</span>`);
       document.getElementById("kLevel").textContent = currentProfile.adminId;
       document.getElementById("adminLogin").classList.add("hidden");
       document.getElementById("adminShell").classList.remove("hidden");
       document.getElementById("adminLogout").classList.remove("hidden");
-
       applyPermissionsToTabs();
       await hydrateDashboard(teamDocs);
     });
 
     function applyPermissionsToTabs() {
-      const targetMap = {
-        tabReports: "secReports",
-        tabUsers: "secUsers",
-        tabOps: "secOps",
-        tabTeam: "secTeam",
-        tabLenders: "secLenders"
-      };
-      let firstVisibleBtn = null;
+      const targetMap = { tabReports: "secReports", tabUsers: "secUsers", tabOps: "secOps", tabTeam: "secTeam", tabLenders: "secLenders" };
+      let firstBtn = null;
       document.querySelectorAll(".nav-tabs button").forEach(btn => {
-        const key = btn.dataset.perm;
-        const allowed = Boolean(currentProfile[key]);
-        btn.classList.toggle("hidden", !allowed);
-        if (allowed && !firstVisibleBtn) firstVisibleBtn = btn;
+        const ok = Boolean(currentProfile[btn.dataset.perm]);
+        btn.classList.toggle("hidden", !ok);
+        if (ok && !firstBtn) firstBtn = btn;
       });
-      if (firstVisibleBtn) openTab(targetMap[firstVisibleBtn.id], firstVisibleBtn);
+      if (firstBtn) openTab(targetMap[firstBtn.id], firstBtn);
     }
 
     window.openTab = (secId, btn) => {
-      ["secReports", "secUsers", "secOps", "secTeam", "secLenders"].forEach(id =>
-        document.getElementById(id).classList.toggle("hidden", id !== secId)
-      );
+      ["secReports", "secUsers", "secOps", "secTeam", "secLenders"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== secId));
       document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
     };
@@ -293,8 +237,17 @@
         getDocs(collection(db, "partner_lenders")).catch(() => ({ docs: [] }))
       ]);
       const apps = appsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const users = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const usersRaw = usersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       const lenders = lendersSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+      const mergedUsersMap = new Map();
+      usersRaw.forEach(u => mergedUsersMap.set(u.uid || u.id, { ...u, uid: u.uid || u.id }));
+      apps.forEach(a => {
+        if (a.uid && !mergedUsersMap.has(a.uid)) {
+          mergedUsersMap.set(a.uid, { uid: a.uid, customerId: a.customerId, name: a.applicantName, phone: a.phone, email: a.email });
+        }
+      });
+      const users = Array.from(mergedUsersMap.values());
 
       const vol = apps.reduce((s, x) => s + Number(x.amount || 0), 0);
       document.getElementById("kApps").textContent = apps.length;
@@ -312,14 +265,11 @@
         options: { plugins: { title: { display: true, text: "Personal vs Business" } } }
       });
 
-      const statuses = ["New", "Verified", "Routed", "Rejected"];
+      const statuses = ["Draft", "New", "Verified", "Routed", "Rejected"];
       if (chartStatus) chartStatus.destroy();
       chartStatus = new Chart(document.getElementById("donutStatus"), {
         type: "doughnut",
-        data: {
-          labels: statuses,
-          datasets: [{ data: statuses.map(s => apps.filter(a => (a.status || "New") === s).length), backgroundColor: ["#07132a", "#1f56b5", "#f5b700", "#dc2626"] }]
-        },
+        data: { labels: statuses, datasets: [{ data: statuses.map(s => apps.filter(a => (a.status || "New") === s).length), backgroundColor: ["#64748b", "#07132a", "#1f56b5", "#f5b700", "#dc2626"] }] },
         options: { plugins: { title: { display: true, text: "Operations Status" } } }
       });
 
@@ -332,10 +282,11 @@
           <td>${esc(u.phone || "-")}</td>
           <td>${esc(u.age || "-")}</td>
           <td>${esc(u.gender || "-")}</td>
+          <td>${esc(u.creditScore || "Pending")}</td>
           <td>${esc(u.email || "-")}</td>
           <td><code>${esc(uidVal)}</code></td>
         </tr>`;
-      }).join("") || `<tr><td colspan="7">No logins yet</td></tr>`;
+      }).join("") || `<tr><td colspan="8">No logins yet</td></tr>`;
 
       document.getElementById("opsBody").innerHTML = apps.map(a => {
         const req = a.category === "business"
@@ -354,25 +305,8 @@
         </tr>`;
       }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
 
-      const superRow = `
-        <tr>
-          <td><span class="chip gold">KK-ADM-00</span> <strong>Super Admin</strong></td>
-          <td><input value="Kanha Yujalash Pvt. Ltd." disabled /></td>
-          <td><input value="${esc(SUPER_ADMIN_EMAIL)}" disabled /></td>
-          <td><input type="checkbox" checked disabled /></td>
-          <td><input type="checkbox" checked disabled /></td>
-          <td><input type="checkbox" checked disabled /></td>
-          <td><input type="checkbox" checked disabled /></td>
-          <td>Full Access</td>
-        </tr>`;
-
-      const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) =>
-        teamDocs.find(t => t.level === lvl) || {
-          id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`,
-          name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false
-        }
-      );
-
+      const superRow = `<tr><td><span class="chip gold">KK-ADM-00</span> <strong>Super Admin</strong></td><td><input value="Kanha Yujalash Pvt. Ltd." disabled /></td><td><input value="${esc(SUPER_ADMIN_EMAIL)}" disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td>Full Access</td></tr>`;
+      const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) => teamDocs.find(t => t.level === lvl) || { id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`, name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false });
       document.getElementById("teamBody").innerHTML = superRow + headSlots.map((h, i) => `
         <tr data-lvl="${esc(h.level)}">
           <td><span class="chip">KK-ADM-0${i + 1}</span> <strong>${esc(h.label || h.level)}</strong></td>
@@ -383,69 +317,44 @@
           <td><input type="checkbox" class="t-ops" ${h.canViewOperations ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-edt" ${h.canEditStatus ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${esc(h.level)}', this.closest('tr'))">Save</button>` : "View Only"}</td>
-        </tr>
-      `).join("");
+        </tr>`).join("");
 
-      document.getElementById("lendersBody").innerHTML = lenders.map(l => {
-        const href = safeUrl(l.url);
-        return `
-          <tr>
-            <td><strong>${esc(l.name || "-")}</strong></td>
-            <td>${esc((l.category || "both").toUpperCase())}</td>
-            <td style="word-break:break-all;"><a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
-            <td>${l.active === false ? "Inactive" : "Active"}</td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="btn btn-soft" onclick="toggleLender('${esc(l.id)}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
-              <button class="btn btn-danger" onclick="removeLender('${esc(l.id)}')">Remove</button>
-            </td>
-          </tr>`;
-      }).join("") || `<tr><td colspan="5">Abhi koi lender add nahi hua hai.</td></tr>`;
+      document.getElementById("lendersBody").innerHTML = lenders.map(l => `
+        <tr>
+          <td><strong>${esc(l.name || "-")}</strong></td>
+          <td><span class="chip">${esc((l.category || "both").toUpperCase())}</span></td>
+          <td style="word-break:break-all;"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
+          <td>${l.active === false ? "Inactive" : "Active"}</td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-soft" onclick="toggleLender('${esc(l.id)}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
+            <button class="btn btn-danger" onclick="removeLender('${esc(l.id)}')">Remove</button>
+          </td>
+        </tr>`).join("") || `<tr><td colspan="5">Abhi koi lender/CB link add nahi hua hai.</td></tr>`;
     }
 
     document.getElementById("lenderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isSuperAdmin) return;
       const url = safeUrl(document.getElementById("lUrl").value.trim());
-      if (url === "#") {
-        document.getElementById("lenderToast").textContent = "Valid http/https URL enter karein.";
-        return;
-      }
+      if (url === "#") { document.getElementById("lenderToast").textContent = "Valid http/https URL enter karein."; return; }
       await addDoc(collection(db, "partner_lenders"), {
         name: document.getElementById("lName").value.trim(),
         category: document.getElementById("lCategory").value,
-        url,
-        active: true,
-        createdAt: serverTimestamp()
+        url, active: true, createdAt: serverTimestamp()
       });
       e.target.reset();
-      document.getElementById("lenderToast").textContent = "Lender added.";
+      document.getElementById("lenderToast").textContent = "Link saved.";
       await hydrateDashboard();
     });
 
-    window.toggleLender = async (id, nextActive) => {
-      if (!isSuperAdmin) return;
-      await updateDoc(doc(db, "partner_lenders", id), { active: nextActive });
-      await hydrateDashboard();
-    };
-
-    window.removeLender = async (id) => {
-      if (!isSuperAdmin) return;
-      await deleteDoc(doc(db, "partner_lenders", id));
-      await hydrateDashboard();
-    };
-
-    window.updStatus = async (id, status) => {
-      if (!currentProfile?.canEditStatus) return;
-      await updateDoc(doc(db, "loan_applications", id), { status });
-    };
-
+    window.toggleLender = async (id, nextActive) => { if (!isSuperAdmin) return; await updateDoc(doc(db, "partner_lenders", id), { active: nextActive }); await hydrateDashboard(); };
+    window.removeLender = async (id) => { if (!isSuperAdmin) return; await deleteDoc(doc(db, "partner_lenders", id)); await hydrateDashboard(); };
+    window.updStatus = async (id, status) => { if (!currentProfile?.canEditStatus) return; await updateDoc(doc(db, "loan_applications", id), { status }); };
     window.saveHead = async (level, tr) => {
       if (!isSuperAdmin) return;
       const idxNum = level === "head_1" ? 1 : level === "head_2" ? 2 : 3;
       const payload = {
-        level,
-        adminId: `KK-ADM-0${idxNum}`,
-        label: `Head ${idxNum}`,
+        level, adminId: `KK-ADM-0${idxNum}`, label: `Head ${idxNum}`,
         name: tr.querySelector(".t-name").value.trim(),
         email: tr.querySelector(".t-email").value.trim().toLowerCase(),
         canViewReports: tr.querySelector(".t-rep").checked,
@@ -455,10 +364,7 @@
         active: true
       };
       await setDoc(doc(db, "users_team", level), payload, { merge: true });
-      const idx = cachedTeamDocs.findIndex(d => d.level === level);
-      if (idx >= 0) cachedTeamDocs[idx] = { ...cachedTeamDocs[idx], ...payload };
-      else cachedTeamDocs.push({ id: level, ...payload });
-      document.getElementById("teamToast").textContent = `${payload.label} (${payload.adminId}) permissions saved.`;
+      document.getElementById("teamToast").textContent = `${payload.label} (${payload.adminId}) saved.`;
     };
   </script>
 </body>
