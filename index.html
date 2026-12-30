@@ -41,7 +41,7 @@
       box-shadow: 0 24px 60px rgba(7, 19, 42, 0.35);
       padding-bottom: 84px;
     }
-    .hidden { display: none !important; }
+    main:not(.hidden) { display: block; }
     .wrap { padding: 14px; }
 
     .install-gate {
@@ -114,6 +114,7 @@
     .err { color: #b91c1c; font-weight: 700; font-size: 12.5px; margin-top: 8px; }
     .ok { color: var(--royal); font-weight: 700; font-size: 12.5px; margin-top: 8px; }
     .status-bar { text-align: center; padding: 28px 14px; color: var(--muted); font-weight: 700; }
+    .hidden { display: none !important; visibility: hidden !important; }
   </style>
 </head>
 <body>
@@ -386,6 +387,12 @@
 
     let userRef = null, userProfile = null, activeCat = "personal", editingDraftId = null, lang = "en";
 
+    const setScreen = (activeId) => {
+      ["loadingScreen", "authScreen", "basicDetailsScreen", "mainApp"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== activeId);
+      });
+    };
+
     const applyLang = () => {
       const hi = lang === "hi";
       document.getElementById("langBtn").textContent = hi ? "HI / EN" : "EN / HI";
@@ -413,9 +420,7 @@
     function updateScoreUI(score) { if (score) document.getElementById("scoreBadge").textContent = `${score} / 900`; }
 
     function showMainApp(profile) {
-      document.getElementById("loadingScreen").classList.add("hidden");
-      document.getElementById("basicDetailsScreen").classList.add("hidden");
-      document.getElementById("mainApp").classList.remove("hidden");
+      setScreen("mainApp");
       document.getElementById("bottomNav").classList.remove("hidden");
 
       const custId = profile.customerId || generateCustomerId(userRef.uid);
@@ -444,9 +449,8 @@
     }
 
     window.openEditBasicDetails = () => {
-      document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("bottomNav").classList.add("hidden");
-      document.getElementById("basicDetailsScreen").classList.remove("hidden");
+      setScreen("basicDetailsScreen");
       document.getElementById("bdName").value = userProfile?.name || userRef?.displayName || "";
       document.getElementById("bdPhone").value = userProfile?.phone || "";
       document.getElementById("bdAge").value = userProfile?.age || "";
@@ -456,18 +460,15 @@
     onAuthStateChanged(auth, async (user) => {
       userRef = user;
       if (!user) {
-        document.getElementById("loadingScreen").classList.add("hidden");
-        document.getElementById("authScreen").classList.remove("hidden");
-        document.getElementById("mainApp").classList.add("hidden");
         document.getElementById("bottomNav").classList.add("hidden");
         document.getElementById("logoutBtn").classList.add("hidden");
         document.getElementById("custIdBadge").classList.add("hidden");
+        setScreen("authScreen");
         return;
       }
 
-      document.getElementById("authScreen").classList.add("hidden");
       document.getElementById("logoutBtn").classList.remove("hidden");
-      document.getElementById("loadingScreen").classList.remove("hidden");
+      setScreen("loadingScreen");
 
       const ref = doc(db, "users_app", user.uid);
       let existing = {};
@@ -488,9 +489,9 @@
       existing = { ...loginRecord, ...existing, customerId };
       userProfile = existing;
 
-      document.getElementById("loadingScreen").classList.add("hidden");
       if (!(existing.name && existing.phone && existing.age && existing.gender)) {
-        document.getElementById("basicDetailsScreen").classList.remove("hidden");
+        document.getElementById("bottomNav").classList.add("hidden");
+        setScreen("basicDetailsScreen");
         document.getElementById("bdName").value = existing.name || user.displayName || "";
         document.getElementById("bdPhone").value = existing.phone || "";
         document.getElementById("bdAge").value = existing.age || "";
