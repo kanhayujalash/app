@@ -93,6 +93,7 @@
       </div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
+      <span id="custIdBadge" class="pill hidden">USER</span>
       <button id="langBtn" class="pill" style="cursor:pointer;" type="button">EN / HI</button>
       <button id="logoutBtn" class="hidden" style="border:0;background:#fee2e2;color:#991b1b;font-weight:800;padding:6px 10px;border-radius:8px;cursor:pointer;" type="button">Logout</button>
     </div>
@@ -107,8 +108,8 @@
       <p style="margin:0;font-size:13.5px;color:#dbeafe;">Partner Bank/NBFC routing with explicit digital consent.</p>
     </section>
     <section class="card">
-      <h2 style="margin:0 0 6px;color:var(--navy);">Sign in with Google</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px;">Apne Google account se secure sign in karein.</p>
+      <h2 style="margin:0 0 6px;color:var(--navy);">Customer Sign in with Google</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px;">Har naye customer ke liye automatic User ID create hogi.</p>
       <button id="googleSignInBtn" class="btn btn-google" type="button">
         <span style="color:#1f56b5;font-weight:900;">G</span> Continue with Google
       </button>
@@ -118,9 +119,9 @@
 
   <main id="basicDetailsScreen" class="wrap hidden">
     <section class="hero">
-      <div style="font-size:12px;color:var(--gold-bright);font-weight:800;">STEP 1 OF 1 &bull; PROFILE SETUP</div>
+      <div style="font-size:12px;color:var(--gold-bright);font-weight:800;">STEP 1 OF 1 &bull; CUSTOMER ID SETUP</div>
       <h2 style="margin:6px 0 4px;font-size:24px;">Apni Basic Details Save Karein</h2>
-      <p style="margin:0;font-size:13.5px;color:#dbeafe;">Aage badhne se pehle apna naam, mobile number, umar aur gender enter karein.</p>
+      <p style="margin:0;font-size:13.5px;color:#dbeafe;">Save karte hi aapki Customer ID banegi aur seedha Home page khulega.</p>
     </section>
     <section class="card">
       <form id="basicDetailsForm">
@@ -157,7 +158,7 @@
       <div class="hero">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:12px;color:var(--gold-bright);font-weight:700;">WELCOME</div>
+            <div style="font-size:12px;color:var(--gold-bright);font-weight:700;">WELCOME CUSTOMER</div>
             <div id="helloUser" style="font-size:22px;font-weight:900;">Customer</div>
           </div>
           <div style="background:rgba(255,255,255,.12);border:1px solid rgba(245,183,0,.45);padding:8px 14px;border-radius:12px;text-align:right;">
@@ -252,7 +253,7 @@
 
     <section id="viewProfile" class="hidden">
       <div class="card">
-        <h2 style="margin:0 0 6px;color:var(--navy);">Profile &amp; Applications</h2>
+        <h2 style="margin:0 0 6px;color:var(--navy);">Customer Profile &amp; Applications</h2>
         <div id="pMeta" style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"></div>
         <button class="btn btn-gold" style="width:auto;padding:8px 14px;font-size:13px;margin-bottom:14px;" type="button" onclick="openEditBasicDetails()">Edit Basic Details</button>
         <h3 style="margin:0 0 8px;font-size:16px;">My Applications</h3>
@@ -305,6 +306,12 @@
       } catch (_) {
         return "#";
       }
+    };
+
+    const generateCustomerId = (uid = "") => {
+      const clean = String(uid).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(-6);
+      const rand = Math.floor(100000 + Math.random() * 900000);
+      return `KK-USR-${clean || rand}`;
     };
 
     if ("serviceWorker" in navigator) {
@@ -384,12 +391,18 @@
       document.getElementById("mainApp").classList.remove("hidden");
       document.getElementById("bottomNav").classList.remove("hidden");
 
+      const custId = profile.customerId || generateCustomerId(userRef.uid);
       const displayName = profile.name || userRef.displayName || "Customer";
+      const badge = document.getElementById("custIdBadge");
+      badge.textContent = custId;
+      badge.classList.remove("hidden");
+
       document.getElementById("helloUser").textContent = displayName;
       document.getElementById("cName").value = displayName;
       if (profile.phone) document.getElementById("cPhone").value = profile.phone;
       document.getElementById("pMeta").innerHTML =
-        `<strong>${esc(displayName)}</strong> &bull; ${esc(userRef.email || "")}<br/>Mobile: ${esc(profile.phone || "-")} &bull; Age: ${esc(profile.age || "-")} &bull; Gender: ${esc(profile.gender || "-")}`;
+        `<strong>${esc(displayName)}</strong> &bull; <span class="pill">${esc(custId)}</span><br/>${esc(userRef.email || "")}<br/>Mobile: ${esc(profile.phone || "-")} &bull; Age: ${esc(profile.age || "-")} &bull; Gender: ${esc(profile.gender || "-")}`;
+      switchView("viewHome", document.querySelector('#bottomNav button[data-v="viewHome"]'));
       loadHistory();
     }
 
@@ -412,6 +425,7 @@
       const mainApp = document.getElementById("mainApp");
       const bottomNav = document.getElementById("bottomNav");
       const logoutBtn = document.getElementById("logoutBtn");
+      const custIdBadge = document.getElementById("custIdBadge");
       const bdMsg = document.getElementById("bdMsg");
 
       if (!user) {
@@ -421,6 +435,7 @@
         mainApp.classList.add("hidden");
         bottomNav.classList.add("hidden");
         logoutBtn.classList.add("hidden");
+        custIdBadge.classList.add("hidden");
         return;
       }
 
@@ -435,8 +450,17 @@
       try {
         const snap = await withTimeout(getDoc(ref), 4000);
         existing = snap.exists() ? snap.data() : {};
-      } catch (err) {
-        console.warn("Profile read fallback:", err);
+      } catch (_) {}
+
+      if (!existing.name) {
+        try {
+          const cached = JSON.parse(sessionStorage.getItem("kk_profile_" + user.uid) || "{}");
+          if (cached.name) existing = { ...cached, ...existing };
+        } catch (_) {}
+      }
+
+      if (!existing.customerId) {
+        existing.customerId = generateCustomerId(user.uid);
       }
 
       const isProfileComplete = Boolean(existing.name && existing.phone && existing.age && existing.gender);
@@ -453,7 +477,13 @@
         document.getElementById("bdGender").value = existing.gender || "";
       } else {
         try {
-          await setDoc(ref, { uid: user.uid, email: user.email || "", lastLoginAt: serverTimestamp() }, { merge: true });
+          await setDoc(ref, {
+            uid: user.uid,
+            customerId: existing.customerId,
+            accountType: "customer",
+            email: user.email || "",
+            lastLoginAt: serverTimestamp()
+          }, { merge: true });
         } catch (_) {}
         showMainApp(existing);
       }
@@ -467,8 +497,11 @@
       msg.textContent = "";
       btn.disabled = true;
 
+      const customerId = userProfile?.customerId || generateCustomerId(userRef.uid);
       const details = {
         uid: userRef.uid,
+        customerId,
+        accountType: "customer",
         email: userRef.email || "",
         name: document.getElementById("bdName").value.trim(),
         phone: document.getElementById("bdPhone").value.trim(),
@@ -481,12 +514,13 @@
 
       try {
         await setDoc(doc(db, "users_app", userRef.uid), details, { merge: true });
-        userProfile = details;
-        showMainApp(details);
       } catch (err) {
-        msg.textContent = "Save failed: " + (err.code || err.message);
+        sessionStorage.setItem("kk_profile_" + userRef.uid, JSON.stringify(details));
+        console.warn("Firestore profile save fallback:", err.code || err.message);
       } finally {
+        userProfile = details;
         btn.disabled = false;
+        showMainApp(details);
       }
     });
 
@@ -547,6 +581,7 @@
 
       const docData = {
         uid: userRef.uid,
+        customerId: userProfile?.customerId || generateCustomerId(userRef.uid),
         email: userRef.email,
         category: activeCat,
         applicantName: document.getElementById("cName").value.trim(),
