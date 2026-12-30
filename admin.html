@@ -9,43 +9,25 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --navy: #07132a;
-      --royal: #143a7b;
-      --blue-mid: #1f56b5;
-      --gold: #f5b700;
-      --gold-bright: #ffd147;
-      --gold-soft: #fff8dc;
-      --bg: #e7edf6;
-      --line: #dbe3ef;
-      --muted: #475569;
-      --radius: 18px;
+      --navy: #07132a; --royal: #143a7b; --blue-mid: #1f56b5;
+      --gold: #f5b700; --gold-bright: #ffd147; --gold-soft: #fff8dc;
+      --bg: #e7edf6; --line: #dbe3ef; --muted: #475569; --radius: 18px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif;
       background: radial-gradient(circle at top, #143a7b 0%, #07132a 55%, var(--bg) 55%);
-      min-height: 100vh;
-      color: var(--navy);
-      display: flex;
-      justify-content: center;
+      min-height: 100vh; color: var(--navy); display: flex; justify-content: center;
     }
     .apk-shell {
-      width: 100%;
-      max-width: 460px;
-      min-height: 100vh;
-      background: #f3f6fb;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(7, 19, 42, 0.35);
-      padding-bottom: 78px;
+      width: 100%; max-width: 460px; min-height: 100vh; background: #f3f6fb;
+      position: relative; box-shadow: 0 24px 60px rgba(7, 19, 42, 0.35); padding-bottom: 78px;
     }
     .hdr {
       position: sticky; top: 0; z-index: 40;
-      background: linear-gradient(120deg, var(--navy), var(--royal));
-      color: #fff;
-      padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-      border-bottom: 3px solid var(--gold);
+      background: linear-gradient(120deg, var(--navy), var(--royal)); color: #fff;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; border-bottom: 3px solid var(--gold);
     }
     .hdr-brand { display: flex; align-items: center; gap: 9px; }
     .hdr-brand img { width: 34px; height: 34px; border-radius: 10px; background: var(--gold); padding: 3px; object-fit: contain; }
@@ -76,6 +58,7 @@
     select, input { padding: 9px 10px; border-radius: 10px; border: 1px solid #cbd5e1; width: 100%; font-size: 13px; background: #fff; }
     td select { width: auto; }
     .toast { font-size: 12.5px; font-weight: 700; color: var(--royal); margin-top: 8px; }
+    .err-toast { color: #b91c1c; }
     .sync-bar { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .bottom-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: #fff; border-top: 2px solid var(--line); display: grid; grid-template-columns: repeat(3, 1fr); z-index: 40; box-shadow: 0 -8px 24px rgba(7,19,42,.08); }
     .bottom-bar button { border: 0; background: transparent; padding: 11px 6px; font-size: 11.5px; font-weight: 800; color: var(--navy); cursor: pointer; }
@@ -180,8 +163,8 @@
             <option value="both">Both (Personal + Business)</option>
             <option value="cb_check">CB Check (Credit Bureau)</option>
           </select>
-          <input id="lUrl" type="url" required placeholder="https://partner-or-cb-url" />
-          <button class="btn btn-gold" type="submit">+ Add Link</button>
+          <input id="lUrl" required placeholder="https://partner-or-cb-url (ya domain.com/path)" />
+          <button id="lenderSubmitBtn" class="btn btn-gold" type="submit">+ Add Link</button>
         </form>
         <div id="lenderToast" class="toast"></div>
         <div class="table-wrap">
@@ -203,27 +186,11 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getAuth,
-      GoogleAuthProvider,
-      setPersistence,
-      browserLocalPersistence,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      onAuthStateChanged,
-      signOut
+      getAuth, GoogleAuthProvider, setPersistence, browserLocalPersistence,
+      signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import {
-      getFirestore,
-      collection,
-      doc,
-      getDocs,
-      addDoc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      onSnapshot,
-      serverTimestamp
+      getFirestore, collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -245,12 +212,14 @@
     provider.setCustomParameters({ prompt: "select_account" });
 
     let currentProfile = null, isSuperAdmin = false, cachedTeamDocs = [], chartCat = null, chartStatus = null;
-    let latestApps = [], latestUsersRaw = [], latestLenders = [];
-    let unsubs = [];
+    let latestApps = [], latestUsersRaw = [], latestLenders = [], unsubs = [];
 
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const safeUrl = (u) => {
-      try { const p = new URL(String(u || "")); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#"; }
+    const normalizeUrl = (u) => {
+      const raw = String(u || "").trim();
+      if (!raw) return "#";
+      const withProto = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+      try { const p = new URL(withProto); return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "#"; }
       catch (_) { return "#"; }
     };
 
@@ -264,10 +233,7 @@
     });
     document.getElementById("adminLogout").addEventListener("click", () => signOut(auth));
 
-    function cleanupListeners() {
-      unsubs.forEach((fn) => { try { fn(); } catch (_) {} });
-      unsubs = [];
-    }
+    function cleanupListeners() { unsubs.forEach((fn) => { try { fn(); } catch (_) {} }); unsubs = []; }
 
     onAuthStateChanged(auth, async (user) => {
       cleanupListeners();
@@ -284,17 +250,27 @@
       try { const snap = await getDocs(collection(db, "users_team")); teamDocs = snap.docs.map(d => ({ id: d.id, ...d.data() })); } catch (_) {}
       cachedTeamDocs = teamDocs;
 
-      const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email);
+      const matched = teamDocs.find(m => (m.email || "").toLowerCase() === email && m.active !== false);
       isSuperAdmin = SUPER_ADMIN_EMAILS.includes(email) || matched?.level === "super_admin";
-      if (!isSuperAdmin && (!matched || matched.active === false)) {
+      if (!isSuperAdmin && !matched) {
         await signOut(auth);
-        document.getElementById("adminErr").textContent = "Access denied: Sirf Super Admin ya assigned Head 1/2/3 login kar sakte hain.";
+        document.getElementById("adminErr").textContent = "Access denied: Super Admin ya assigned Head 1/2/3 se login karein.";
         return;
       }
 
       currentProfile = isSuperAdmin
         ? { level: "super_admin", adminId: "KK-ADM-00", label: "Super Admin", canViewReports: true, canViewUsers: true, canViewOperations: true, canViewTeam: true, canManageLenders: true, canEditStatus: true }
-        : { level: matched.level || "head_1", adminId: matched.adminId || "KK-ADM-01", label: matched.label || "Head", canViewReports: Boolean(matched.canViewReports), canViewUsers: Boolean(matched.canViewUsers), canViewOperations: Boolean(matched.canViewOperations), canViewTeam: false, canManageLenders: false, canEditStatus: Boolean(matched.canEditStatus) };
+        : {
+            level: matched.level || "head_1",
+            adminId: matched.adminId || "KK-ADM-01",
+            label: matched.label || "Head",
+            canViewReports: matched.canViewReports !== false,
+            canViewUsers: matched.canViewUsers !== false,
+            canViewOperations: matched.canViewOperations !== false,
+            canViewTeam: false,
+            canManageLenders: false,
+            canEditStatus: Boolean(matched.canEditStatus)
+          };
 
       document.getElementById("adminBadges").querySelectorAll(".dynamic-chip").forEach(n => n.remove());
       document.getElementById("adminBadges").insertAdjacentHTML("afterbegin", `<span class="chip gold dynamic-chip">${esc(currentProfile.adminId)} • ${esc(currentProfile.label)}</span>`);
@@ -311,39 +287,55 @@
     function startLiveListeners() {
       const statusEl = document.getElementById("liveSyncStatus");
 
-      unsubs.push(onSnapshot(collection(db, "users_app"), (snap) => {
-        latestUsersRaw = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      unsubs.push(onSnapshot(collection(db, "users_team"), (snap) => {
+        cachedTeamDocs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (!isSuperAdmin && currentProfile && auth.currentUser) {
+          const email = (auth.currentUser.email || "").toLowerCase();
+          const m = cachedTeamDocs.find(x => (x.email || "").toLowerCase() === email && x.active !== false);
+          if (m) {
+            currentProfile = {
+              ...currentProfile,
+              canViewReports: m.canViewReports !== false,
+              canViewUsers: m.canViewUsers !== false,
+              canViewOperations: m.canViewOperations !== false,
+              canEditStatus: Boolean(m.canEditStatus)
+            };
+            applyPermissionsToTabs();
+          }
+        }
         renderAll();
-        statusEl.textContent = "Live sync: connected";
-      }, (err) => {
-        statusEl.textContent = `users_app sync error: ${err.code || err.message}`;
       }));
 
-      unsubs.push(onSnapshot(collection(db, "loan_applications"), (snap) => {
-        latestApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderAll();
-        statusEl.textContent = "Live sync: connected";
-      }, (err) => {
-        statusEl.textContent = `loan_applications sync error: ${err.code || err.message}`;
-      }));
+      if (currentProfile.canViewUsers) {
+        unsubs.push(onSnapshot(collection(db, "users_app"), (snap) => {
+          latestUsersRaw = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAll();
+          statusEl.textContent = "Live sync: connected";
+        }, (err) => { statusEl.textContent = `users_app error: ${err.code || err.message}`; }));
+      }
+
+      if (currentProfile.canViewOperations || currentProfile.canViewReports) {
+        unsubs.push(onSnapshot(collection(db, "loan_applications"), (snap) => {
+          latestApps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAll();
+          statusEl.textContent = "Live sync: connected";
+        }, (err) => { statusEl.textContent = `loan_applications error: ${err.code || err.message}`; }));
+      }
 
       unsubs.push(onSnapshot(collection(db, "partner_lenders"), (snap) => {
         latestLenders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderAll();
-      }, (err) => {
-        statusEl.textContent = `lenders sync error: ${err.code || err.message}`;
-      }));
+      }, (err) => { statusEl.textContent = `lenders error: ${err.code || err.message}`; }));
     }
 
     window.forceRefreshAll = async () => {
-      const [u, a, l] = await Promise.all([
-        getDocs(collection(db, "users_app")).catch(() => null),
-        getDocs(collection(db, "loan_applications")).catch(() => null),
-        getDocs(collection(db, "partner_lenders")).catch(() => null)
-      ]);
+      const reads = [getDocs(collection(db, "partner_lenders")).catch(() => null)];
+      if (currentProfile?.canViewUsers) reads.push(getDocs(collection(db, "users_app")).catch(() => null));
+      if (currentProfile?.canViewOperations || currentProfile?.canViewReports) reads.push(getDocs(collection(db, "loan_applications")).catch(() => null));
+      const [l, u, a] = await Promise.all(reads);
+      if (l) latestLenders = l.docs.map(d => ({ id: d.id, ...d.data() }));
       if (u) latestUsersRaw = u.docs.map(d => ({ id: d.id, ...d.data() }));
       if (a) latestApps = a.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (l) latestLenders = l.docs.map(d => ({ id: d.id, ...d.data() }));
       renderAll();
       document.getElementById("liveSyncStatus").textContent = "Live sync: refreshed";
     };
@@ -356,10 +348,12 @@
         btn.classList.toggle("hidden", !ok);
         if (ok && !firstBtn) firstBtn = btn;
       });
-      if (firstBtn) openTab(targetMap[firstBtn.id], firstBtn);
+      const currentVisible = document.querySelector(".nav-tabs button.active:not(.hidden)");
+      if (!currentVisible && firstBtn) openTab(targetMap[firstBtn.id], firstBtn);
     }
 
     window.openTab = (secId, btn) => {
+      if (btn && btn.classList.contains("hidden")) return;
       ["secReports", "secUsers", "secOps", "secTeam", "secLenders"].forEach(id => document.getElementById(id).classList.toggle("hidden", id !== secId));
       document.querySelectorAll(".nav-tabs button").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
@@ -402,16 +396,7 @@
       document.getElementById("usersBody").innerHTML = users.map(u => {
         const uidVal = u.uid || u.id;
         const userId = u.customerId || `KK-USR-${String(uidVal).slice(-6).toUpperCase()}`;
-        return `<tr>
-          <td><span class="chip gold">${esc(userId)}</span></td>
-          <td><strong>${esc(u.name || "-")}</strong></td>
-          <td>${esc(u.phone || "-")}</td>
-          <td>${esc(u.age || "-")}</td>
-          <td>${esc(u.gender || "-")}</td>
-          <td>${esc(u.creditScore || "Pending")}</td>
-          <td>${esc(u.email || "-")}</td>
-          <td><code>${esc(uidVal)}</code></td>
-        </tr>`;
+        return `<tr><td><span class="chip gold">${esc(userId)}</span></td><td><strong>${esc(u.name || "-")}</strong></td><td>${esc(u.phone || "-")}</td><td>${esc(u.age || "-")}</td><td>${esc(u.gender || "-")}</td><td>${esc(u.creditScore || "Pending")}</td><td>${esc(u.email || "-")}</td><td><code>${esc(uidVal)}</code></td></tr>`;
       }).join("") || `<tr><td colspan="8">No logins yet</td></tr>`;
 
       document.getElementById("opsBody").innerHTML = latestApps.map(a => {
@@ -421,26 +406,19 @@
         const statusCell = currentProfile?.canEditStatus
           ? `<select onchange="updStatus('${esc(a.id)}', this.value)">${statuses.map(s => `<option value="${s}" ${(a.status || "New") === s ? "selected" : ""}>${s}</option>`).join("")}</select>`
           : `<span>${esc(a.status || "New")}</span>`;
-        return `<tr>
-          <td><strong>${esc(a.applicantName || "-")}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(a.customerId || "")}</span></td>
-          <td>${esc((a.category || "").toUpperCase())}</td>
-          <td>${esc(a.phone || "-")}<br>${esc(a.pan || "-")}</td>
-          <td>₹${Number(a.amount || 0).toLocaleString("en-IN")}</td>
-          <td>${req}</td>
-          <td>${statusCell}</td>
-        </tr>`;
+        return `<tr><td><strong>${esc(a.applicantName || "-")}</strong><br><span style="font-size:11px;color:var(--muted);">${esc(a.customerId || "")}</span></td><td>${esc((a.category || "").toUpperCase())}</td><td>${esc(a.phone || "-")}<br>${esc(a.pan || "-")}</td><td>₹${Number(a.amount || 0).toLocaleString("en-IN")}</td><td>${req}</td><td>${statusCell}</td></tr>`;
       }).join("") || `<tr><td colspan="6">No submissions yet</td></tr>`;
 
       const superRow = `<tr><td><span class="chip gold">KK-ADM-00</span></td><td><input value="Kanha Yujalash" disabled /></td><td><input value="kanhayujalash@gmail.com" disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td><input type="checkbox" checked disabled /></td><td>Full</td></tr>`;
-      const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) => cachedTeamDocs.find(t => t.level === lvl) || { id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`, name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: false, canEditStatus: false });
+      const headSlots = ["head_1", "head_2", "head_3"].map((lvl, i) => cachedTeamDocs.find(t => t.level === lvl || t.id === lvl) || { id: lvl, level: lvl, adminId: `KK-ADM-0${i + 1}`, label: `Head ${i + 1}`, name: "", email: "", active: true, canViewReports: true, canViewUsers: true, canViewOperations: true, canEditStatus: false });
       document.getElementById("teamBody").innerHTML = superRow + headSlots.map((h, i) => `
         <tr data-lvl="${esc(h.level)}">
           <td><span class="chip dark">KK-ADM-0${i + 1}</span></td>
           <td><input class="t-name" value="${esc(h.name || "")}" placeholder="Name" ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input class="t-email" value="${esc(h.email || "")}" placeholder="head@gmail.com" ${!isSuperAdmin ? "disabled" : ""} /></td>
-          <td><input type="checkbox" class="t-rep" ${h.canViewReports ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
-          <td><input type="checkbox" class="t-usr" ${h.canViewUsers ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
-          <td><input type="checkbox" class="t-ops" ${h.canViewOperations ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-rep" ${h.canViewReports !== false ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-usr" ${h.canViewUsers !== false ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
+          <td><input type="checkbox" class="t-ops" ${h.canViewOperations !== false ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td><input type="checkbox" class="t-edt" ${h.canEditStatus ? "checked" : ""} ${!isSuperAdmin ? "disabled" : ""} /></td>
           <td>${isSuperAdmin ? `<button class="btn btn-gold" onclick="saveHead('${esc(h.level)}', this.closest('tr'))">Save</button>` : "View"}</td>
         </tr>`).join("");
@@ -449,7 +427,7 @@
         <tr>
           <td><strong>${esc(l.name || "-")}</strong></td>
           <td><span class="chip dark">${esc((l.category || "both").toUpperCase())}</span></td>
-          <td style="word-break:break-all;"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
+          <td style="word-break:break-all;"><a href="${esc(normalizeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.url || "-")}</a></td>
           <td>${l.active === false ? "Inactive" : "Active"}</td>
           <td style="display:flex;gap:5px;">
             <button class="btn btn-soft" onclick="toggleLender('${esc(l.id)}', ${l.active === false})">${l.active === false ? "Enable" : "Disable"}</button>
@@ -460,22 +438,45 @@
 
     document.getElementById("lenderForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isSuperAdmin) return;
-      const url = safeUrl(document.getElementById("lUrl").value.trim());
-      if (url === "#") { document.getElementById("lenderToast").textContent = "Valid http/https URL enter karein."; return; }
-      await addDoc(collection(db, "partner_lenders"), {
-        name: document.getElementById("lName").value.trim(),
-        category: document.getElementById("lCategory").value,
-        url, active: true, createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      document.getElementById("lenderToast").textContent = "Link saved.";
+      const toast = document.getElementById("lenderToast");
+      toast.classList.remove("err-toast");
+      if (!isSuperAdmin) { toast.classList.add("err-toast"); toast.textContent = "Sirf Super Admin link add kar sakta hai."; return; }
+      const url = normalizeUrl(document.getElementById("lUrl").value);
+      if (url === "#") { toast.classList.add("err-toast"); toast.textContent = "Valid URL enter karein."; return; }
+      const btn = document.getElementById("lenderSubmitBtn");
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, "partner_lenders"), {
+          name: document.getElementById("lName").value.trim(),
+          category: document.getElementById("lCategory").value,
+          url, active: true, createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        toast.textContent = "Link saved & live!";
+      } catch (err) {
+        toast.classList.add("err-toast");
+        toast.textContent = `Save failed: ${err.code || err.message}`;
+      } finally { btn.disabled = false; }
     });
 
-    window.toggleLender = async (id, nextActive) => { if (isSuperAdmin) await updateDoc(doc(db, "partner_lenders", id), { active: nextActive }); };
-    window.removeLender = async (id) => { if (isSuperAdmin) await deleteDoc(doc(db, "partner_lenders", id)); };
-    window.updStatus = async (id, status) => { if (currentProfile?.canEditStatus) await updateDoc(doc(db, "loan_applications", id), { status }); };
+    window.toggleLender = async (id, nextActive) => {
+      if (!isSuperAdmin) return;
+      try { await updateDoc(doc(db, "partner_lenders", id), { active: nextActive }); }
+      catch (err) { alert(`Toggle error: ${err.code || err.message}`); }
+    };
+    window.removeLender = async (id) => {
+      if (!isSuperAdmin) return;
+      try { await deleteDoc(doc(db, "partner_lenders", id)); }
+      catch (err) { alert(`Delete error: ${err.code || err.message}`); }
+    };
+    window.updStatus = async (id, status) => {
+      if (!currentProfile?.canEditStatus) return;
+      try { await updateDoc(doc(db, "loan_applications", id), { status }); }
+      catch (err) { alert(`Status error: ${err.code || err.message}`); }
+    };
     window.saveHead = async (level, tr) => {
+      const toast = document.getElementById("teamToast");
+      toast.classList.remove("err-toast");
       if (!isSuperAdmin) return;
       const idxNum = level === "head_1" ? 1 : level === "head_2" ? 2 : 3;
       const payload = {
@@ -486,13 +487,18 @@
         canViewUsers: tr.querySelector(".t-usr").checked,
         canViewOperations: tr.querySelector(".t-ops").checked,
         canEditStatus: tr.querySelector(".t-edt").checked,
-        active: true
+        active: true, updatedAt: serverTimestamp()
       };
-      await setDoc(doc(db, "users_team", level), payload, { merge: true });
-      const idx = cachedTeamDocs.findIndex(d => d.level === level);
-      if (idx >= 0) cachedTeamDocs[idx] = { ...cachedTeamDocs[idx], ...payload };
-      else cachedTeamDocs.push({ id: level, ...payload });
-      document.getElementById("teamToast").textContent = `${payload.label} (${payload.adminId}) saved.`;
+      try {
+        await setDoc(doc(db, "users_team", level), payload, { merge: true });
+        const idx = cachedTeamDocs.findIndex(d => d.level === level || d.id === level);
+        if (idx >= 0) cachedTeamDocs[idx] = { ...cachedTeamDocs[idx], ...payload };
+        else cachedTeamDocs.push({ id: level, ...payload });
+        toast.textContent = `${payload.label} (${payload.adminId}) saved & authority active.`;
+      } catch (err) {
+        toast.classList.add("err-toast");
+        toast.textContent = `Team save error: ${err.code || err.message}`;
+      }
     };
   </script>
 </body>
